@@ -13,7 +13,6 @@ from fastapi import APIRouter, Depends, FastAPI, Header, Query, Request, Respons
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from psycopg.conninfo import make_conninfo
 from starlette.exceptions import HTTPException
 
 from . import source
@@ -30,6 +29,7 @@ from .models import (
     Source,
 )
 from .ontology import ontology_router, page
+from .runtime_env import workspace_dsn, workspace_secrets
 from .store import Store, StoreError
 
 
@@ -187,23 +187,17 @@ def application():
     root = Path(os.getenv("ANCHOR_SECRETS_DIR", "/run/anchor"))
     if not root.is_absolute():
         raise RuntimeError("ANCHOR_SECRETS_DIR must be absolute.")
-    dsn = make_conninfo(
-        host=os.environ["POSTGRES_HOST"],
-        port=os.environ["POSTGRES_PORT"],
-        user=os.environ["POSTGRES_USER"],
-        dbname=os.environ["POSTGRES_DB"],
-        password=(root / "db_password").read_text().strip(),
-        connect_timeout=5,
-    )
-    store = Store(dsn, (root / "encryption_key").read_bytes().strip())
-    return create_app(store, (root / "api_key").read_text().strip(), Engine(store, dsn))
+    dsn = workspace_dsn(root)
+    encryption_key, api_key = workspace_secrets(root)
+    store = Store(dsn, encryption_key)
+    return create_app(store, api_key, Engine(store, dsn))
 
 
 if __name__ == "__main__":
     uvicorn.run(
         application(),
         host="0.0.0.0",
-        port=8000,
+        port=int(os.getenv("PORT", "8000")),
         access_log=False,
         proxy_headers=False,
         timeout_graceful_shutdown=max(

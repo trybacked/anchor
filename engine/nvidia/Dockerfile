@@ -24,14 +24,12 @@ RUN revision=48dd4938aacaa8d8a80b87399cb5247abed94058 \
     && test "$(git rev-parse HEAD)" = "$revision" \
     && mkdir /licenses \
     && cp LICENSE THIRD_PARTY_NOTICES.md CONTAINER_THIRD_PARTY_NOTICES.md OPEN_SOURCE_NOTICE* /licenses/
-RUN --mount=type=cache,target=/root/.cache/uv \
-    uv python install "$UV_PYTHON" \
+RUN uv python install "$UV_PYTHON" \
     && UV_PROJECT_ENVIRONMENT=/opt/venv uv sync --frozen --no-dev --no-install-project --extra kumo
 
 WORKDIR /app
 COPY apps/api/requirements.txt apps/api/requirements.txt
-RUN --mount=type=cache,target=/root/.cache/uv \
-    uv venv /app/.venv \
+RUN uv venv /app/.venv \
     && uv pip install --python /app/.venv/bin/python -r apps/api/requirements.txt
 
 FROM base AS runtime

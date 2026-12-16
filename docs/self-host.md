@@ -2,6 +2,8 @@
 
 For a guided setup with TypeScript, [start with the local quickstart](local-quickstart.md). It includes PowerShell and Bash commands, local SDK installation and a sample database. This guide covers operating the server independently of Anchor Cloud.
 
+For Railway (single API container, env-based config), see [railway.md](railway.md).
+
 Use Docker Engine with Linux containers, BuildKit and current Docker Compose.
 From the repository root, with port 8000 free:
 
