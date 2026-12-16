@@ -42,6 +42,5 @@ jobs:
         run: |
           test -f packages/typescript/dist/index.js
           AO_SOURCE="$RUNNER_TEMP/ao" .venv/bin/python -m pytest tests -q
-      - uses: docker/setup-buildx-action@v3
       - name: Fresh install and native catalog (no inference)
         run: .venv/bin/python tests/acceptance.py --startup
