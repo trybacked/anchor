@@ -12,7 +12,7 @@ The nonroot runtime starts only `python -m apps.api.main` in `/app`. `python` us
 
 ## Initialize every engine database
 
-Create a **blank, dedicated database** on a ready PostgreSQL server with pgvector available (for example `pgvector/pgvector:pg17`). Do not point migrations at a customer data source. Supply these runtime variables in a private env file outside the build context:
+Create a **blank, dedicated database** on a ready PostgreSQL server with pgvector available (for local Compose, build `engine/postgres` or use any pgvector-enabled PostgreSQL 17 image). Do not point migrations at a customer data source. Supply these runtime variables in a private env file outside the build context:
 
 - `POSTGRES_HOST` and `POSTGRES_PORT`: reachable from the container, e.g. `postgres` and `5432` on a shared Docker network.
 - `POSTGRES_USER` and `POSTGRES_PASSWORD`: a dedicated role with permission to create schemas and tables. Have an administrator enable `vector` and `pg_trgm` in `public` first if the role cannot create extensions. Upstream Alembic also attempts to set the role's default search path to `public`.
