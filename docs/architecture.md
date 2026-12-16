@@ -1,5 +1,19 @@
 # One workspace, one model
 
+The TypeScript and Python SDKs, CLI and MCP all speak [REST v1](api-reference.md).
+The planned Cloud gateway routes requests to isolated instances of this same
+engine. Self-hosted clients connect directly. Neither mode needs a separate
+NVIDIA HTTP service.
+
+## Runtime
+
+Docker Compose runs the API, a private PostgreSQL/pgvector cluster for metadata
+and build databases, and an optional demo database. The API embeds
+[NVIDIA Auto Ontology](../engine/nvidia/README.md) in private Python processes.
+The operator configures [chat, embedding and reranking providers](engine-install.md#configure-inference-at-runtime)
+on the server. Inference is disabled by default. See [execution limits](configuration.md#engine-settings)
+for concurrency and deadlines.
+
 Anchor is a single FastAPI application with a PostgreSQL-backed worker. One
 workspace key authorizes all operations, including source deletion and exports.
 Only use it within a single trust boundary. The system is not multi-tenant.
@@ -59,15 +73,19 @@ changing the pin. Run the [acceptance tests](acceptance.md) on each change.
    events and the final result, not a reasoning trace or token stream.
 
 The worker retires tracked, inactive engine databases periodically. Allow
-storage for overlapping builds and snapshot history. A hard stop between
-database creation and registration can leave an orphan; inspect backups
-and catalog ownership manually before any maintenance. Removing a source
+storage for overlapping builds and snapshot history. The worker registers
+the database before creating it so recovery can retire partial builds.
+Inspect backups and ownership before manual maintenance. Removing a source
 deletes its registration, jobs and retained exports. It never changes the
 reporting database. Existing queries can finish. Save needed exports first.
 Comparisons require compatible IDs; fresh engine IDs can cause apparent
 additions/removals or incompatible scopes. A snapshot is not live enforcement.
 
 ## Integration boundary
+
+Self-hosting is independent of Backed. The [private gateway contract](cloud-integration.md)
+defines external authentication, isolated provisioning and routing without changing
+the engine's single-workspace trust boundary.
 
 PostgreSQL is the only source admitted today. NVIDIA includes other connectors
 but each needs its own permission, network, discovery and query tests before

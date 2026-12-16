@@ -1,4 +1,8 @@
-export interface PageOptions {
+export interface RequestOptions {
+  signal?: AbortSignal;
+}
+
+export interface PageOptions extends RequestOptions {
   skip?: number;
   limit?: number;
 }
@@ -33,7 +37,7 @@ export interface Build {
   digest: string | null;
 }
 
-export interface WaitOptions {
+export interface WaitOptions extends RequestOptions {
   timeoutMs?: number;
   pollIntervalMs?: number;
 }

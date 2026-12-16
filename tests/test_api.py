@@ -1,6 +1,7 @@
 """Real PostgreSQL control plane, explicitly simulated engine and source validator."""
 
 import base64
+import json
 import secrets
 from pathlib import Path
 
@@ -10,8 +11,10 @@ from cryptography.fernet import Fernet
 from fastapi.testclient import TestClient
 
 from apps.api import source
+from apps.api.contract import API_SPEC, VERSION
 from apps.api.engine import Engine, database
-from apps.api.main import create_app
+from apps.api.main import application, create_app
+from apps.api.openapi import schema
 from apps.api.store import Store
 
 NATIVE = (
@@ -41,6 +44,53 @@ def api(dsn, monkeypatch):
         store.migrate()
         client.headers["Authorization"] = "Bearer " + key
         yield client, store, engine
+
+
+def test_runtime_contract_and_private_logs(api, monkeypatch, capsys):
+    client, store, engine = api
+    assert API_SPEC.read_text(encoding="utf8") == schema()
+    assert client.get("/openapi.json").json() == json.loads(schema())
+    assert not capsys.readouterr().out
+    monkeypatch.setenv("ANCHOR_USAGE_LOGS", "true")
+    app = create_app(store, "anchor_" + secrets.token_hex(32), engine, worker=False)
+    with TestClient(app) as logged:
+        response = logged.get(
+            "/v1/sources/private?secret=private",
+            headers={
+                "X-Request-ID": "private",
+                "X-Workspace-ID": "private",
+                "Authorization": "Bearer private",
+            },
+        )
+        assert response.status_code == 401
+        assert response.headers["X-Anchor-Version"] == VERSION
+        output = capsys.readouterr().out
+        assert "private" not in output
+        record = json.loads(output)
+        assert record["request_id"] == response.headers["X-Request-ID"]
+        assert record["operation"] == "get_source"
+        assert record["time_to_headers_ms"] >= 0
+
+
+def test_initialization(monkeypatch, tmp_path):
+    monkeypatch.setenv("ANCHOR_SECRETS_DIR", str(tmp_path))
+    for name, value in {
+        "api_key": "anchor_local_" + secrets.token_urlsafe(32),
+        "db_password": "fixture",
+        "encryption_key": Fernet.generate_key().decode(),
+    }.items():
+        (tmp_path / name).write_text(value)
+    for name, value in {
+        "HOST": "localhost",
+        "PORT": "5432",
+        "DB": "fixture",
+        "USER": "fixture",
+    }.items():
+        monkeypatch.setenv("POSTGRES_" + name, value)
+    assert application().version == VERSION
+    monkeypatch.setenv("ANCHOR_SHUTDOWN_SECONDS", "0")
+    with pytest.raises((RuntimeError, ValueError)):
+        application()
 
 
 def test_auth_and_schema(api):
@@ -92,9 +142,9 @@ def test_mock_engine_lifecycle(api, monkeypatch, dsn):
     monkeypatch.setenv("ANCHOR_MODELS_ENABLED", "true")
     monkeypatch.setenv("DEFAULT_MODELS_API_KEY", secrets.token_hex())
     monkeypatch.setattr(engine, "_environment", lambda _: {})
-    monkeypatch.setattr("apps.api.engine.subprocess.run", lambda *a, **kw: None)
+    monkeypatch.setattr(engine, "_migrate", lambda *args: None)
 
-    def simulated(env, request, cancelled):
+    def simulated(env, request, cancelled, deadline):
         yield {"stage": "compiling"}
         yield {"stage": "validating"}
         yield {"native": base64.b64encode(NATIVE).decode()}

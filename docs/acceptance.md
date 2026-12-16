@@ -13,9 +13,12 @@ The first command skips without contacting Docker. The second builds and
 starts a new UUID-named project with fresh volumes. It disables models,
 clears provider settings and ignores Compose `.env` files. Startup has a
 30-minute overall bound including a 240-second Compose health wait. The
-test checks anonymous health, rejection of missing and invalid tokens,
+test compares the running OpenAPI contract and version to the checked-in
+artifact. It checks anonymous health, rejection of missing and invalid tokens,
 authenticated unpublished readiness, an empty workspace and registration,
-lookup and listing of the [demo source](../examples/README.md). It checks
+lookup and listing of the [demo source](../examples/README.md). It exercises
+the CLI and, if built, the TypeScript quickstart (Node 22.24+, run `pnpm build`
+in `packages/typescript` beforehand). It checks
 that a build is rejected when providers are disabled, runs the reference SQL,
 then executes real NVIDIA migrations, catalog discovery, five foreign-key
 checks and scoped export in a disposable engine database. It removes the

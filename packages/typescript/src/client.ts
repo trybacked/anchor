@@ -1,6 +1,9 @@
 import { createHash } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { AnchorError, readEvents } from "./stream.js";
+import { type Options, resolveOptions } from "./config.js";
+import { AnchorError, failure, httpError } from "./errors.js";
+import { RequestScope } from "./request.js";
+import { readEvents } from "./stream.js";
 import type {
   Answer,
   Build,
@@ -9,34 +12,11 @@ import type {
   Page,
   PageOptions,
   Relationship,
+  RequestOptions,
   Source,
   Term,
   WaitOptions,
 } from "./types.js";
-
-export interface Options {
-  apiKey?: string;
-  baseUrl?: string;
-  fetch?: typeof fetch;
-}
-
-function origin(value: string) {
-  const url = URL.canParse(value) ? new URL(value) : null;
-  const local =
-    url && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
-  if (
-    !url ||
-    url.username ||
-    url.password ||
-    url.pathname !== "/" ||
-    url.search ||
-    url.hash ||
-    !(url.protocol === "https:" || (local && url.protocol === "http:"))
-  ) {
-    throw new AnchorError("Use an HTTPS origin (HTTP only on loopback)");
-  }
-  return url.origin;
-}
 
 function segment(id: string) {
   if (!id.trim() || id === "." || id === "..")
@@ -47,35 +27,31 @@ function segment(id: string) {
 async function waitForBuild(
   initial: Promise<BuildHandle>,
   poll: (id: string, signal: AbortSignal) => Promise<Build>,
-  { timeoutMs = 900_000, pollIntervalMs = 1000 }: WaitOptions = {},
+  {
+    timeoutMs = 900_000,
+    pollIntervalMs = 1000,
+    signal: caller,
+  }: WaitOptions = {},
 ) {
+  // Submission is already running even if wait validation or cancellation wins.
+  void initial.catch(() => {});
   for (const ms of [timeoutMs, pollIntervalMs]) {
     if (!Number.isInteger(ms) || ms < 1 || ms > 2_147_483_647)
       throw new AnchorError("Invalid wait duration");
   }
-  const controller = new AbortController();
-  const timer = setTimeout(
-    () => controller.abort(new AnchorError("Build wait timed out")),
-    timeoutMs,
-  );
-  const { signal } = controller;
+  const scope = new RequestScope(timeoutMs, caller);
+  const { signal } = scope;
   try {
-    const deadline = new Promise<never>((_, reject) => {
-      signal.addEventListener("abort", () => reject(signal.reason), {
-        once: true,
-      });
-    });
-    async function run(): Promise<Build> {
+    return await scope.run(async () => {
       let current: Build = await initial;
       while (!["ready", "failed", "cancelled"].includes(current.status)) {
         await delay(pollIntervalMs, undefined, { signal });
         current = await poll(current.id, signal);
       }
       return current;
-    }
-    return await Promise.race([run(), deadline]);
+    });
   } finally {
-    clearTimeout(timer);
+    scope.close();
   }
 }
 
@@ -83,82 +59,119 @@ export class Anchor {
   readonly #origin: string;
   readonly #key: string;
   readonly #send: typeof fetch;
+  readonly #timeoutMs: number;
+  readonly #signal?: AbortSignal;
 
   constructor(options: Options = {}) {
-    this.#origin = origin(
-      options.baseUrl ?? process.env.ANCHOR_BASE_URL ?? "http://localhost:8000",
-    );
-    this.#key = (options.apiKey ?? process.env.ANCHOR_API_KEY ?? "").trim();
-    if (!this.#key) throw new AnchorError("Missing ANCHOR_API_KEY");
+    const { key, origin, timeoutMs } = resolveOptions(options);
+    this.#origin = origin;
+    this.#key = key;
+    this.#timeoutMs = timeoutMs;
+    this.#signal = options.signal;
     this.#send = options.fetch ?? fetch;
   }
 
-  async #request(path: string, init: RequestInit = {}) {
-    const headers = new Headers(init.headers);
-    headers.set("Authorization", `Bearer ${this.#key}`);
-    if (init.body) headers.set("Content-Type", "application/json");
-    const response = await this.#send(`${this.#origin}/v1${path}`, {
-      ...init,
-      headers,
-      redirect: "error",
-    });
-    if (!response.ok) {
-      const payload = await response.json().catch(() => null);
-      const error = payload?.error;
-      throw new AnchorError(
-        error?.message ?? `Anchor HTTP ${response.status}`,
-        response.status,
-        error?.code,
-        error?.request_id ?? response.headers.get("x-request-id") ?? undefined,
-      );
-    }
+  async #request(scope: RequestScope, path: string, init: RequestInit) {
+    const response = await scope.run(() => {
+      const headers = new Headers(init.headers);
+      headers.set("Authorization", `Bearer ${this.#key}`);
+      if (init.body) headers.set("Content-Type", "application/json");
+      return this.#send(`${this.#origin}/v1${path}`, {
+        ...init,
+        signal: scope.signal,
+        headers,
+        redirect: "error",
+      });
+    }, true);
+    if (
+      response.redirected ||
+      (response.status >= 300 && response.status < 400)
+    )
+      throw failure("http_error", response.status);
+    if (!response.ok)
+      throw await scope.run(() => httpError(response, this.#key));
     return response;
   }
 
-  async #json<T>(path: string, init?: RequestInit): Promise<T> {
-    return (await this.#request(path, init)).json();
+  async #consume<T>(
+    path: string,
+    init: RequestInit,
+    read: (response: Response) => Promise<T>,
+  ) {
+    const scope = new RequestScope(this.#timeoutMs, this.#signal, init.signal);
+    try {
+      const response = await this.#request(scope, path, init);
+      return await scope.run(() => read(response));
+    } finally {
+      scope.close();
+    }
   }
 
-  #post<T>(path: string, body: unknown, headers?: HeadersInit) {
+  #json<T>(path: string, init: RequestInit = {}): Promise<T> {
+    return this.#consume(path, init, (response) => response.json());
+  }
+
+  #post<T>(
+    path: string,
+    body: unknown,
+    signal?: AbortSignal,
+    headers?: HeadersInit,
+  ) {
     return this.#json<T>(path, {
       method: "POST",
       body: JSON.stringify(body),
+      signal,
       headers,
     });
   }
 
-  #page<T>(path: string, { skip = 0, limit = 50 }: PageOptions = {}) {
-    return this.#json<Page<T>>(`${path}?skip=${skip}&limit=${limit}`);
+  #page<T>(path: string, { skip = 0, limit = 50, signal }: PageOptions = {}) {
+    return this.#json<Page<T>>(`${path}?skip=${skip}&limit=${limit}`, {
+      signal,
+    });
   }
 
-  connect({ url }: { url: string }) {
-    return this.#post<Source>("/sources", { url });
+  connect({ url, signal }: { url: string } & RequestOptions) {
+    return this.#post<Source>("/sources", { url }, signal);
   }
 
   sources(options?: PageOptions) {
     return this.#page<Source>("/sources", options);
   }
 
-  source(id: string) {
-    return this.#json<Source>(`/sources/${segment(id)}`);
+  source(id: string, { signal }: RequestOptions = {}) {
+    return this.#json<Source>(`/sources/${segment(id)}`, { signal });
   }
 
-  async removeSource(id: string) {
-    await this.#request(`/sources/${segment(id)}`, { method: "DELETE" });
+  async removeSource(id: string, { signal }: RequestOptions = {}) {
+    await this.#consume(
+      `/sources/${segment(id)}`,
+      { method: "DELETE", signal },
+      async () => {},
+    );
   }
 
   build({
     sourceId,
     idempotencyKey,
-  }: {
+    signal,
+  }: RequestOptions & {
     sourceId: string;
     idempotencyKey?: string;
   }) {
     const wait = (options?: WaitOptions): Promise<Build> =>
-      waitForBuild(submitted, (id, signal) => this.status(id, signal), options);
+      waitForBuild(submitted, (id, pollSignal) => this.status(id, pollSignal), {
+        ...options,
+        signal: AbortSignal.any(
+          [this.#signal, signal, options?.signal].filter(
+            (s) => s !== undefined,
+          ),
+        ),
+      });
     const submitted: Promise<BuildHandle> = this.#post<Build>(
       "/builds",
       { source_id: sourceId },
+      signal,
       idempotencyKey ? { "Idempotency-Key": idempotencyKey } : undefined,
     ).then((build) => ({ ...build, wait }));
     return Object.assign(submitted, { wait });
@@ -168,34 +181,41 @@ export class Anchor {
     return this.#json<Build>(`/builds/${segment(id)}`, { signal });
   }
 
-  cancel(id: string) {
-    return this.#json<Build>(`/builds/${segment(id)}`, { method: "DELETE" });
+  cancel(id: string, { signal }: RequestOptions = {}) {
+    return this.#json<Build>(`/builds/${segment(id)}`, {
+      method: "DELETE",
+      signal,
+    });
   }
 
-  search(query: string, limit = 50) {
-    return this.#post<Page<Term>>("/search", { query, limit });
+  search(query: string, limit = 50, { signal }: RequestOptions = {}) {
+    return this.#post<Page<Term>>("/search", { query, limit }, signal);
   }
 
-  get(termId: string) {
-    return this.#json<Term>(`/ontology/terms/${segment(termId)}`);
+  get(termId: string, { signal }: RequestOptions = {}) {
+    return this.#json<Term>(`/ontology/terms/${segment(termId)}`, { signal });
   }
 
-  ask(question: string) {
-    return this.#post<Answer>("/ask", { question, stream: false });
+  ask(question: string, { signal }: RequestOptions = {}) {
+    return this.#post<Answer>("/ask", { question, stream: false }, signal);
   }
 
-  async *stream(question: string) {
-    yield* readEvents(
-      await this.#request("/ask", {
+  async *stream(question: string, { signal }: RequestOptions = {}) {
+    const scope = new RequestScope(this.#timeoutMs, this.#signal, signal);
+    try {
+      const response = await this.#request(scope, "/ask", {
         method: "POST",
         headers: { Accept: "text/event-stream" },
         body: JSON.stringify({ question, stream: true }),
-      }),
-    );
+      });
+      yield* readEvents(response, scope);
+    } finally {
+      scope.close();
+    }
   }
 
-  ontology() {
-    return this.#json<Ontology>("/ontology");
+  ontology({ signal }: RequestOptions = {}) {
+    return this.#json<Ontology>("/ontology", { signal });
   }
 
   terms(options?: PageOptions) {
@@ -206,21 +226,32 @@ export class Anchor {
     return this.#page<Relationship>("/ontology/relationships", options);
   }
 
-  readiness() {
+  readiness({ signal }: RequestOptions = {}) {
     return this.#json<{ ready: boolean; build_id: string | null }>(
       "/readiness",
+      { signal },
     );
   }
 
-  async export(digest?: string): Promise<Buffer> {
-    const response = await this.#request("/export", {
-      method: "POST",
-      body: JSON.stringify({ digest }),
-    });
-    const bytes = Buffer.from(await response.arrayBuffer());
+  async export(
+    digest?: string,
+    { signal }: RequestOptions = {},
+  ): Promise<Buffer> {
+    const { bytes, headers } = await this.#consume(
+      "/export",
+      {
+        method: "POST",
+        signal,
+        body: JSON.stringify({ digest }),
+      },
+      async (response) => ({
+        bytes: Buffer.from(await response.arrayBuffer()),
+        headers: response.headers,
+      }),
+    );
     const hash = createHash("sha256").update(bytes).digest("hex");
     if (
-      response.headers.get("x-content-sha256") !== hash ||
+      headers.get("x-content-sha256") !== hash ||
       (digest !== undefined && digest !== hash)
     ) {
       throw new AnchorError("Export SHA-256 verification failed");

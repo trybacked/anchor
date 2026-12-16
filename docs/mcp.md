@@ -1,5 +1,9 @@
 # Anchor MCP over stdio
 
+**[Anchor Cloud](cloud.md) (Coming Soon).** Forward only a live `ANCHOR_API_KEY` for the planned managed service. Today use your [self-hosted workspace](local-quickstart.md#get-api-key) and forward its `ANCHOR_BASE_URL` for non-default origins.
+
+## Local package installation
+
 Install both local packages from the repository root with Python 3.11+:
 
 ```sh
@@ -7,8 +11,10 @@ uv venv
 uv pip install ./packages/python ./packages/mcp
 ```
 
-Configure a trusted MCP client to launch the installed executable. Example for
-clients supporting `${env:NAME}` substitution (replace the absolute path):
+## Cursor
+
+In `.cursor/mcp.json` or your user MCP settings, use the installed executable's
+absolute path. Start Cursor with the key injected into its environment:
 
 ```json
 {
@@ -16,21 +22,49 @@ clients supporting `${env:NAME}` substitution (replace the absolute path):
     "anchor": {
       "command": "/absolute/path/to/anchor-platform/.venv/bin/anchor-mcp",
       "env": {
-        "ANCHOR_API_KEY": "${env:ANCHOR_API_KEY}",
-        "ANCHOR_BASE_URL": "http://localhost:8000"
+        "ANCHOR_API_KEY": "${env:ANCHOR_API_KEY}"
       }
     }
   }
 }
 ```
 
+## Claude Desktop
+
+In Settings → Developer → Edit Config (`claude_desktop_config.json`), point
+Claude at a local launcher that reads `ANCHOR_API_KEY` from your secret manager,
+sets it in the child environment and executes `anchor-mcp` without writing to
+stdout. Do not assume Claude expands Cursor's variable syntax. Restart Claude.
+
+```json
+{
+  "mcpServers": {
+    "anchor": { "command": "/absolute/path/to/your-secure-anchor-launcher" }
+  }
+}
+```
+
+## Generic stdio clients
+
+For a client with secure environment forwarding, configure the equivalent of:
+
+```json
+{
+  "command": "/absolute/path/to/anchor-platform/.venv/bin/anchor-mcp",
+  "args": []
+}
+```
+
 On Windows use `C:/path/to/anchor-platform/.venv/Scripts/anchor-mcp.exe`.
-Inject `ANCHOR_API_KEY` into the client environment from your secret manager.
-If the client lacks variable substitution, use its secure environment forwarding
-or secret input feature. Never put the key in arguments, JSON, prompts or logs.
-The optional base URL is the trusted Anchor origin without `/v1`; use HTTPS
-outside loopback. No database URL, provider credentials or OAuth setup is needed
-in the MCP process.
+Forward `ANCHOR_API_KEY` securely. Never put the key in arguments, JSON, prompts or logs.
+The [SDK routing rules](python.md) apply to every call: live uses HTTPS and defaults
+to `https://api.backed.app`; test requires an explicit non-production `ANCHOR_BASE_URL`;
+local and legacy default to `http://localhost:8000` and cannot target Backed domains.
+For test or custom endpoints also forward `ANCHOR_BASE_URL` (optional `/v1` suffix).
+Forward `ANCHOR_TIMEOUT` to override the request timeout in seconds. No database URL,
+provider credentials or OAuth setup is needed in the MCP process.
+
+## Tools
 
 The client starts the server and owns its stdin/stdout. Discovery needs no
 credentials. Each tool call uses the authenticated [Python SDK](python.md):

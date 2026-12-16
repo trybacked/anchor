@@ -1,5 +1,6 @@
 """Opt-in live Compose checks. See docs/acceptance.md for prerequisites."""
 
+import json
 import os
 import re
 import subprocess
@@ -29,7 +30,9 @@ def require(condition: bool) -> None:
 
 
 def environment(e2e: bool) -> dict[str, str]:
-    env = {k: v for k, v in os.environ.items() if not k.startswith("COMPOSE_")}
+    env = {
+        k: v for k, v in os.environ.items() if not k.startswith(("COMPOSE_", "ANCHOR_"))
+    }
     env.update(
         COMPOSE_DISABLE_ENV_FILE="1",
         ANCHOR_ALLOWED_SOURCES="demo:5432",
@@ -121,8 +124,41 @@ def check_startup() -> None:
     with httpx.Client(base_url=ORIGIN, timeout=5, trust_env=False) as http:
         health = http.get("/v1/health")
         require(health.status_code == 200 and health.json()["status"] == "ok")
+        spec = json.loads((ROOT / "docs/openapi.json").read_text(encoding="utf8"))
+        require(health.headers["X-Anchor-Version"] == spec["info"]["version"])
+        require(http.get("/openapi.json").json() == spec)
         for headers in ({}, {"Authorization": "Bearer invalid"}):
             require(http.get("/v1/readiness", headers=headers).status_code == 401)
+
+
+def check_clients(key: str) -> None:
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if k.upper() in {"PATH", "SYSTEMROOT", "TEMP", "TMP"}
+    }
+    env.update(ANCHOR_API_KEY=key, ANCHOR_BASE_URL=ORIGIN)
+
+    def run(*args):
+        return subprocess.run(
+            args,
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=True,
+        ).stdout
+
+    doctor = json.loads(run(sys.executable, "-m", "anchor.cli", "doctor"))
+    require(doctor == {"authenticated": True, "ready": False})
+    if (ROOT / "packages/typescript/dist/index.js").is_file():
+        result = run(
+            "node",
+            "--experimental-strip-types",
+            "packages/typescript/examples/quickstart.ts",
+        )
+        require("Connected: anchor_demo" in result and key not in result)
 
 
 def check_models(client: Anchor, source_id: str, expected: Decimal) -> None:
@@ -181,6 +217,8 @@ def run(e2e: bool) -> None:
             )
             require(source.status == "connected" and client.source(source.id) == source)
             require(client.sources().items == [source])
+            print("Checking installed CLI and available TypeScript build", flush=True)
+            check_clients(stack.secret("api_key"))
             if e2e:
                 check_models(client, source.id, stack.reference())
             else:

@@ -31,10 +31,13 @@ try {
     "add",
     "--offline",
     "--ignore-scripts",
-    "./trybacked-anchor-0.0.0.tgz",
+    `./trybacked-anchor-${manifest.version}.tgz`,
     `typescript@${devDependencies.typescript}`,
     `@types/node@${devDependencies["@types/node"]}`,
   ]);
+  const installed = join(cwd, "node_modules", manifest.name);
+  for (const file of ["CHANGELOG.md", "LICENSE", "NOTICE", manifest.types])
+    assert.ok(readFileSync(join(installed, file)).length);
   const base = "node_modules/@trybacked/anchor/examples";
   const a = `${base}/net.yaml`;
   const b = `${base}/regression.yaml`;
@@ -43,9 +46,18 @@ try {
   assert.equal(JSON.parse(check(a, 0)).risky, false);
   assert.match(check(b, 2), /sql-changed/);
   check("missing.yaml", 1);
-  const readme = readFileSync(new URL("../../../README.md", import.meta.url), "utf8");
-  const snippets = [...readme.matchAll(/```ts\r?\n([\s\S]*?)```/g)];
-  assert.ok(snippets.length >= 3);
+  const snippets = [
+    new URL("../../../README.md", import.meta.url),
+    new URL("../../../docs/cloud.md", import.meta.url),
+    new URL("../../../docs/local-quickstart.md", import.meta.url),
+    new URL("../../../docs/typescript.md", import.meta.url),
+    join(installed, "README.md"),
+  ].flatMap((file) => {
+    const readme = readFileSync(file, "utf8");
+    const blocks = [...readme.matchAll(/```(?:ts|typescript)\r?\n([\s\S]*?)```/g)];
+    assert.ok(blocks.length, "Missing TypeScript README example");
+    return blocks;
+  });
   const examples = snippets.map(([, code], index) => {
     const name = `readme-${index}.ts`;
     writeFileSync(join(cwd, name), code);

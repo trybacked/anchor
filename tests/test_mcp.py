@@ -4,7 +4,7 @@ import sys
 
 import httpx
 import pytest
-from anchor import Anchor
+from anchor import Anchor, cli
 from anchor_mcp import build_server
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -86,3 +86,69 @@ def test_tools_use_authenticated_sdk(monkeypatch, caplog):
         ("POST", f"{origin}/ask", {"question": "How much?", "stream": False}),
     ]
     assert "offline-test-key" not in caplog.text
+
+
+def test_mcp_uses_sdk_routing(monkeypatch):
+    monkeypatch.delenv("ANCHOR_BASE_URL", raising=False)
+    monkeypatch.setenv("ANCHOR_API_KEY", "anchor_live_fixture")
+    calls = []
+
+    def respond(request):
+        calls.append(str(request.url))
+        return httpx.Response(200, json={"ready": False, "build_id": None})
+
+    server = build_server(lambda: Anchor(transport=httpx.MockTransport(respond)))
+
+    async def exercise():
+        await server.call_tool("check_readiness", {})
+        monkeypatch.setenv("ANCHOR_API_KEY", "anchor_test_fixture")
+        with pytest.raises(ToolError, match="ANCHOR_BASE_URL") as exc:
+            await server.call_tool("check_readiness", {})
+        assert "anchor_test_fixture" not in str(exc.value)
+        monkeypatch.setenv("ANCHOR_BASE_URL", "https://sandbox.example/v1")
+        await server.call_tool("check_readiness", {})
+
+    asyncio.run(exercise())
+    assert calls == [
+        "https://api.backed.app/v1/readiness",
+        "https://sandbox.example/v1/readiness",
+    ]
+
+
+@pytest.mark.parametrize(
+    "key,base,expected",
+    [
+        ("anchor_live_fixture", None, "https://api.backed.app"),
+        ("legacy", None, "http://localhost:8000"),
+        ("anchor_local_fixture", "https://self.example/v1/", "https://self.example"),
+        ("anchor_test_fixture", "http://127.0.0.1:8001", "http://127.0.0.1:8001"),
+        ("anchor_test_fixture", "https://api.backed.app", None),
+        ("anchor_local_fixture", "https://api.backed.app", None),
+        ("anchor_live_fixture", "http://localhost", None),
+    ],
+)
+def test_cli_and_mcp_share_routing(monkeypatch, key, base, expected):
+    monkeypatch.setenv("ANCHOR_API_KEY", key)
+    if base is None:
+        monkeypatch.delenv("ANCHOR_BASE_URL", raising=False)
+    else:
+        monkeypatch.setenv("ANCHOR_BASE_URL", base)
+    calls = []
+
+    def respond(request):
+        calls.append(str(request.url))
+        return httpx.Response(200, json={"ready": False, "build_id": None})
+
+    def client():
+        return Anchor(transport=httpx.MockTransport(respond))
+
+    monkeypatch.setattr(cli, "Anchor", client)
+    assert cli.main(["doctor"]) == (0 if expected else 1)
+    request = build_server(client).call_tool("check_readiness", {})
+    if expected:
+        asyncio.run(request)
+        assert calls == [expected + "/v1/readiness"] * 2
+    else:
+        with pytest.raises(ToolError):
+            asyncio.run(request)
+        assert calls == []

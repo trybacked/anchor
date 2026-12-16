@@ -28,7 +28,9 @@ def _parser() -> Parser:
     commands.add_parser("connect", help="Register DATABASE_URL from the environment")
     for name in ("ontology", "readiness"):
         commands.add_parser(name)
-    for name in ("source", "remove-source", "status", "cancel", "get"):
+    commands.add_parser("doctor", help="Check authenticated API access and readiness")
+    commands.add_parser("status").add_argument("id", nargs="?")
+    for name in ("source", "remove-source", "cancel", "get"):
         commands.add_parser(name).add_argument("id")
     for name in ("sources", "terms", "relationships", "search"):
         page = commands.add_parser(name)
@@ -38,7 +40,7 @@ def _parser() -> Parser:
             page.add_argument("--skip", type=int, default=0)
         page.add_argument("--limit", type=int, default=50)
     build = commands.add_parser("build")
-    build.add_argument("source_id")
+    build.add_argument("source_id", nargs="?")
     build.add_argument("--wait", action="store_true")
     build.add_argument("--timeout", type=float, default=300)
     for name in ("ask", "stream"):
@@ -47,7 +49,12 @@ def _parser() -> Parser:
         ask.add_argument("--show-sql", action="store_true")
         ask.add_argument("--show-rows", action="store_true")
     export = commands.add_parser("export")
-    export.add_argument("output", help="New file in a private directory")
+    export.add_argument(
+        "output",
+        nargs="?",
+        default="ontology.yaml",
+        help="New file in a private directory (default: ontology.yaml)",
+    )
     export.add_argument("--digest")
     return parser
 
@@ -64,7 +71,23 @@ def _emit(value: Any, args: argparse.Namespace) -> None:
         value = value.model_dump(
             exclude={"error"} if isinstance(value, Build) else None
         )
-    print(json.dumps(value), flush=True)
+    output = json.dumps(value)
+    for name in ("ANCHOR_API_KEY", "DATABASE_URL", "ANCHOR_IDEMPOTENCY_KEY"):
+        secret = os.getenv(name)
+        if secret and json.dumps(secret)[1:-1] in output:
+            raise AnchorError(
+                "Output withheld because it contains a configured secret."
+            )
+    print(output, flush=True)
+
+
+def _only_source(client: Anchor) -> str:
+    sources = client.sources(limit=2)
+    if sources.total == 0:
+        raise ConfigurationError("No sources. Run anchor connect first.")
+    if sources.total != 1 or len(sources.items) != 1:
+        raise ConfigurationError("Run anchor sources, then anchor build SOURCE_ID.")
+    return sources.items[0].id
 
 
 def _execute(client: Anchor, args: argparse.Namespace) -> int:
@@ -75,9 +98,15 @@ def _execute(client: Anchor, args: argparse.Namespace) -> int:
         if not url:
             raise ConfigurationError("Set DATABASE_URL.")
         value = client.connect(url)
+    elif command == "doctor":
+        readiness = client.readiness()
+        value = {"authenticated": True, "ready": readiness.ready}
+    elif command == "status" and args.id is None:
+        value = client.readiness()
     elif command == "build":
         job = client.build(
-            args.source_id, idempotency_key=os.getenv("ANCHOR_IDEMPOTENCY_KEY")
+            args.source_id if args.source_id is not None else _only_source(client),
+            idempotency_key=os.getenv("ANCHOR_IDEMPOTENCY_KEY"),
         )
         value = job.wait(args.timeout) if args.wait else job
     elif command == "export":

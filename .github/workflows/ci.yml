@@ -22,8 +22,7 @@ jobs:
           git init "$AO_SOURCE"
           git -C "$AO_SOURCE" fetch --depth=1 https://github.com/NVIDIA/auto-ontology.git 48dd4938aacaa8d8a80b87399cb5247abed94058
           git -C "$AO_SOURCE" switch --detach FETCH_HEAD
-          .venv/bin/ruff check apps engine tests
-          .venv/bin/python -m pytest tests -q
+          .venv/bin/ruff check apps engine tests packages/python/src packages/mcp/src
           docker compose config --quiet
       - uses: pnpm/action-setup@v4
         with:
@@ -39,5 +38,9 @@ jobs:
           pnpm test
           pnpm smoke
           pnpm demo
+      - name: Regression and cross-language gateway contract
+        run: |
+          test -f packages/typescript/dist/index.js
+          AO_SOURCE="$RUNNER_TEMP/ao" .venv/bin/python -m pytest tests -q
       - name: Fresh install and native catalog (no inference)
         run: .venv/bin/python tests/acceptance.py --startup

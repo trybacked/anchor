@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import { isAlias, parseDocument, visit } from "yaml";
-import { AnchorError } from "./stream.js";
+import { AnchorError } from "./errors.js";
 
 export const maxSize = 8 * 1024 * 1024;
 type Fields = Record<string, unknown>;

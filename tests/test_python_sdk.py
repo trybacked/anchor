@@ -3,6 +3,7 @@ import json
 import os
 import stat
 
+import anchor
 import httpx
 import pytest
 from anchor import (
@@ -226,3 +227,226 @@ def test_export(mock, tmp_path):
     assert cli.main(args) == 1
     with pytest.raises(IntegrityError):
         sdk.export(digest="0" * 64)
+
+
+@pytest.mark.parametrize(
+    "key,origin",
+    [
+        ("anchor_live_fixture", "https://api.backed.app"),
+        ("anchor_local_fixture", "http://localhost:8000"),
+        ("anchor_live_" + "x" * 38, "http://localhost:8000"),
+        ("anchor_test_" + "y" * 38, "http://localhost:8000"),
+        ("opaque+/=!", "http://localhost:8000"),
+    ],
+)
+def test_default_routing(monkeypatch, key, origin):
+    monkeypatch.delenv("ANCHOR_BASE_URL", raising=False)
+    monkeypatch.setenv("ANCHOR_API_KEY", key)
+    monkeypatch.setenv("ANCHOR_TIMEOUT", "8")
+
+    def respond(request):
+        assert str(request.url) == origin + "/v1/readiness"
+        assert request.extensions["timeout"]["read"] == 8
+        return httpx.Response(200, json={"ready": False, "build_id": None})
+
+    with Anchor(transport=httpx.MockTransport(respond)) as client:
+        assert not client.readiness().ready
+
+
+@pytest.mark.parametrize(
+    "key", ["anchor_local_fixture", "legacy", "anchor_live_" + "x" * 38]
+)
+def test_registration_never_falls_back_to_cloud(monkeypatch, key):
+    monkeypatch.setenv("ANCHOR_API_KEY", key)
+    monkeypatch.delenv("ANCHOR_BASE_URL", raising=False)
+    calls = []
+
+    def offline(request):
+        calls.append((str(request.url), json.loads(request.content)))
+        raise httpx.ConnectError("offline")
+
+    with (
+        Anchor(transport=httpx.MockTransport(offline)) as client,
+        pytest.raises(TransportError),
+    ):
+        client.connect("synthetic-source")
+    assert calls == [("http://localhost:8000/v1/sources", {"url": "synthetic-source"})]
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "anchor_local_fixture",
+        "legacy",
+        "anchor_test_fixture",
+        "anchor_live_" + "x" * 38,
+    ],
+)
+def test_stale_production_environment(monkeypatch, key):
+    monkeypatch.setenv("ANCHOR_BASE_URL", "https://api.backed.app/v1/")
+    monkeypatch.setenv("ANCHOR_API_KEY", key)
+    with pytest.raises(ConfigurationError):
+        Anchor()
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "https://custom.example/v1",
+        "https://custom.example/v1/",
+        "http://[::1]/",
+        "http://127.0.0.1",
+    ],
+)
+def test_explicit_options_override_env(monkeypatch, origin):
+    monkeypatch.setenv("ANCHOR_API_KEY", "anchor_live_fixture")
+    monkeypatch.setenv("ANCHOR_BASE_URL", "https://api.backed.app")
+    monkeypatch.setenv("ANCHOR_TIMEOUT", "bad")
+
+    def respond(request):
+        assert request.headers["authorization"] == "Bearer anchor_test_fixture"
+        assert request.url.path == "/v1/builds/b"
+        assert request.url.host == httpx.URL(origin).host
+        assert request.extensions["timeout"]["read"] == 2.5
+        return httpx.Response(200, json=JOB)
+
+    with Anchor(
+        "anchor_test_fixture",
+        origin,
+        timeout=2.5,
+        transport=httpx.MockTransport(respond),
+    ) as sdk:
+        assert sdk.status("b").id == "b"
+
+
+@pytest.mark.parametrize(
+    "key,origin",
+    [
+        ("anchor_live_fixture", "http://localhost"),
+        ("anchor_test_fixture", None),
+        ("anchor_test_fixture", "https://API.backed.app:443/v1"),
+        ("anchor_local_fixture", "https://staging.backed.app"),
+        ("opaque!", "https://backed.app"),
+        ("anchor_live_" + "x" * 38, "https://api.backed.app"),
+        *[
+            (key, "https://custom.example")
+            for key in (
+                "",
+                " ",
+                "a b",
+                "bad\n",
+                "anchor_",
+                "anchor_live",
+                "ANCHOR_TEST_bad",
+                "anchor_live_",
+                "anchor_local_!",
+                "anchor_test_?",
+            )
+        ],
+        *[
+            ("legacy", url)
+            for url in (
+                "",
+                "https://example.org?",
+                "https://example.org/#",
+                "https://example.org/abc/../v1",
+                "https://example.org/v2",
+                "https://example.org:0",
+                "https://example.org:65536",
+                "http://127.0.0.2",
+                "https://api.backed.app.",
+                "https://api%2ebacked.app",
+                "https://@host",
+                "https://foo..example",
+                "https://0.0.0.0",
+                "https://[::]",
+            )
+        ],
+    ],
+)
+def test_invalid_configuration(monkeypatch, key, origin):
+    monkeypatch.delenv("ANCHOR_BASE_URL", raising=False)
+    monkeypatch.setenv("ANCHOR_API_KEY", "valid")
+    with pytest.raises(ConfigurationError):
+        Anchor(key, origin)
+
+
+@pytest.mark.parametrize("timeout", [0, -1, float("inf"), float("nan"), True])
+def test_invalid_timeout(timeout):
+    with pytest.raises(ConfigurationError):
+        Anchor("legacy", "https://custom.example", timeout=timeout)
+
+
+@pytest.mark.parametrize(
+    "status,code,error",
+    [
+        (400, None, anchor.BadRequestError),
+        (401, None, anchor.AuthenticationError),
+        (402, None, anchor.PaymentRequiredError),
+        (403, None, anchor.PermissionDeniedError),
+        (404, None, anchor.NotFoundError),
+        (409, None, anchor.ConflictError),
+        (422, None, anchor.ValidationError),
+        (429, None, anchor.RateLimitError),
+        (503, None, anchor.ServerError),
+        (429, "usage_limit_exceeded", anchor.UsageLimitExceededError),
+        (402, "insufficient_credits", anchor.InsufficientCreditsError),
+        (503, "workspace_unavailable", anchor.WorkspaceUnavailableError),
+    ],
+)
+def test_typed_errors(mock, status, code, error):
+    sdk, _, replies = mock
+    replies.append(
+        httpx.Response(status, json={"error": {"code": code, "message": "private"}})
+    )
+    with pytest.raises(error) as exc:
+        sdk.readiness()
+    assert exc.value.status == status and exc.value.code == code
+    assert "private" not in str(exc.value)
+
+
+def test_gateway_cannot_echo_credentials_in_error_fields():
+    key = "anchor_test_example"
+    transport = httpx.MockTransport(
+        lambda _: httpx.Response(
+            401,
+            json={"error": {"message": key, "code": key, "request_id": "req_" + key}},
+        )
+    )
+    with (
+        Anchor(key, "http://localhost", transport=transport) as client,
+        pytest.raises(APIError) as error,
+    ):
+        client.readiness()
+    assert error.value.code is None and error.value.request_id is None
+    assert key not in str(error.value)
+
+
+def test_cli_shortcuts(mock, tmp_path, monkeypatch, capsys):
+    _, requests, replies = mock
+    monkeypatch.chdir(tmp_path)
+    readiness = {"ready": False, "build_id": None}
+    replies.extend(
+        [
+            readiness,
+            readiness,
+            page(SOURCE),
+            JOB,
+            dict(page(SOURCE), total=2),
+            {"items": [], "total": 0, "skip": 0, "limit": 2},
+            httpx.Response(200, content=DATA, headers={"X-Content-SHA256": SHA}),
+        ]
+    )
+    assert cli.main(["doctor"]) == 0
+    assert json.loads(capsys.readouterr().out) == {
+        "authenticated": True,
+        "ready": False,
+    }
+    assert cli.main(["status"]) == 0
+    assert json.loads(capsys.readouterr().out) == readiness
+    assert cli.main(["build"]) == 0
+    assert json.loads(requests[-1].content) == {"source_id": "s"}
+    assert cli.main(["build"]) == cli.main(["build"]) == 1
+    assert sum(r.method == "POST" for r in requests) == 1
+    assert cli.main(["export"]) == 0
+    assert (tmp_path / "ontology.yaml").read_bytes() == DATA

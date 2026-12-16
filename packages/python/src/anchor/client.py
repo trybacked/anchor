@@ -2,16 +2,16 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
+import re
 from collections.abc import Iterator
 from contextlib import contextmanager
-from ipaddress import ip_address
 from typing import Any, Self, TypeVar
 from urllib.parse import quote
 
 import httpx
 from pydantic import BaseModel, ValidationError
 
+from .config import resolve, timeout_seconds
 from .errors import (
     AnchorError,
     AnchorTimeout,
@@ -20,6 +20,7 @@ from .errors import (
     IntegrityError,
     ProtocolError,
     TransportError,
+    api_error,
 )
 from .models import (
     Answer,
@@ -35,31 +36,6 @@ from .models import (
 )
 
 M = TypeVar("M", bound=BaseModel)
-DEFAULT_TIMEOUT = 915.0
-
-
-def _origin(value: str) -> httpx.URL:
-    try:
-        url = httpx.URL(value)
-        valid_origin = (
-            url.host
-            and not url.userinfo
-            and url.raw_path == b"/"
-            and not url.fragment
-            and "\\" not in value
-            and "@" not in value
-        )
-        if valid_origin and (
-            url.scheme == "https"
-            or (
-                url.scheme == "http"
-                and (url.host == "localhost" or ip_address(url.host).is_loopback)
-            )
-        ):
-            return url
-    except (httpx.InvalidURL, ValueError):
-        pass
-    raise ConfigurationError("Expected an HTTPS origin or HTTP loopback origin.")
 
 
 def _segment(value: str) -> str:
@@ -78,10 +54,19 @@ def _api_error(response: httpx.Response) -> APIError:
         error = {}
     code = error.get("code")
     request_id = response.headers.get("X-Request-ID") or error.get("request_id")
-    return APIError(
+    key = response.request.headers.get("authorization", "").removeprefix("Bearer ")
+
+    def safe_field(value: object, pattern: str) -> str | None:
+        if isinstance(value, str) and re.fullmatch(pattern, value) and not (
+            value.lower().startswith("anchor_") or (key and key in value)
+        ):
+            return value
+        return None
+
+    return api_error(
         response.status_code,
-        code if isinstance(code, str) else None,
-        request_id if isinstance(request_id, str) else None,
+        safe_field(code, r"[a-z][a-z0-9_]{0,63}"),
+        safe_field(request_id, r"[A-Za-z0-9_-]{1,80}"),
     )
 
 
@@ -90,9 +75,13 @@ def _safe_response() -> Iterator[None]:
     try:
         yield
     except httpx.TimeoutException:
-        raise AnchorTimeout("Anchor request timed out.") from None
+        raise AnchorTimeout(
+            "Anchor request timed out. Check connectivity or increase the timeout."
+        ) from None
     except (httpx.HTTPError, httpx.InvalidURL):
-        raise TransportError("Anchor transport failed.") from None
+        raise TransportError(
+            "Cannot reach Anchor. Check ANCHOR_BASE_URL and connectivity."
+        ) from None
     except (ValidationError, ValueError, TypeError):
         raise ProtocolError("Invalid Anchor response.") from None
 
@@ -103,23 +92,18 @@ class Anchor:
         api_key: str | None = None,
         base_url: str | None = None,
         *,
+        timeout: float | None = None,
         transport: httpx.BaseTransport | None = None,
     ):
-        key = os.getenv("ANCHOR_API_KEY") if api_key is None else api_key
-        origin = (
-            os.getenv("ANCHOR_BASE_URL", "http://localhost:8000")
-            if base_url is None
-            else base_url
-        )
-        if not key or not key.isascii() or not key.isprintable() or " " in key:
-            raise ConfigurationError("Set a valid ANCHOR_API_KEY.")
+        key, endpoint = resolve(api_key, base_url)
+        self.timeout = timeout_seconds(timeout)
         self._http = httpx.Client(
-            base_url=_origin(origin).join("/v1/"),
+            base_url=endpoint,
             headers={"Authorization": f"Bearer {key}"},
             follow_redirects=False,
             trust_env=False,
             transport=transport,
-            timeout=DEFAULT_TIMEOUT,
+            timeout=self.timeout,
         )
 
     def __enter__(self) -> Self:
@@ -170,11 +154,11 @@ class Anchor:
 
     def _status(self, id: str, remaining: float) -> Build:
         return self._job(
-            "GET", f"builds/{_segment(id)}", timeout=min(DEFAULT_TIMEOUT, remaining)
+            "GET", f"builds/{_segment(id)}", timeout=min(self.timeout, remaining)
         )
 
     def status(self, id: str) -> Build:
-        return self._status(id, DEFAULT_TIMEOUT)
+        return self._status(id, self.timeout)
 
     def cancel(self, id: str) -> Build:
         return self._job("DELETE", f"builds/{_segment(id)}")

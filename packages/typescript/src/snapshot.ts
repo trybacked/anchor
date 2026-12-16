@@ -13,8 +13,8 @@ import {
 } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 import { promisify } from "node:util";
+import { AnchorError } from "./errors.js";
 import { checkScope, compare, maxSize, model } from "./model.js";
-import { AnchorError } from "./stream.js";
 
 export { checkScope, maxSize };
 

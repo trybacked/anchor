@@ -8,7 +8,7 @@ from fastapi import APIRouter, Query, Response
 from fastapi.responses import StreamingResponse
 
 from .engine import Engine
-from .models import Answer, Export, Page, Question, Relationship, Search, Term
+from .models import Answer, Export, Ontology, Page, Question, Relationship, Search, Term
 from .store import Store, StoreError
 
 
@@ -42,7 +42,7 @@ def ontology_router(store: Store, engine: Engine):
     def document(job):
         return yaml.safe_load(store.export(job["digest"]))
 
-    @router.get("/ontology")
+    @router.get("/ontology", response_model=Ontology)
     def ontology() -> dict:
         return document(published())
 

@@ -91,3 +91,32 @@ class ErrorDetail(BaseModel):
 
 class Failure(BaseModel):
     error: ErrorDetail
+
+
+class Health(BaseModel):
+    status: Literal["ok"] = "ok"
+
+
+class Readiness(BaseModel):
+    ready: bool
+    build_id: str | None
+
+
+class Ontology(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    data_layer: dict
+    semantic_layer: dict
+
+
+class ProgressEvent(BaseModel):
+    type: Literal["progress"]
+    stage: str
+
+
+class ResultEvent(Answer):
+    type: Literal["result"]
+
+
+class ErrorEvent(BaseModel):
+    type: Literal["error"]
+    message: str

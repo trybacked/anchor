@@ -3,11 +3,11 @@
 import base64
 import json
 import os
+import signal
 import subprocess
 import threading
 import time
-from contextlib import closing
-from queue import Empty, Queue
+from contextlib import closing, contextmanager, suppress
 from urllib.parse import urlsplit
 from uuid import UUID
 
@@ -33,31 +33,79 @@ def require_models():
         )
 
 
-def _messages(proc, cancelled, timeout):
-    lines = Queue()
+def _limit(name, default, maximum):
+    raw = os.getenv(name, str(default))
+    if raw.isascii() and raw.isdecimal() and len(raw) <= len(str(maximum)):
+        value = int(raw)
+        if 1 <= value <= maximum:
+            return value
+    raise ValueError(f"{name} must be an integer from 1 to {maximum}.")
 
-    def read():
+
+def _check(deadline, cancelled):
+    if cancelled():
+        raise StoreError(409, "cancelled", "Operation cancelled.")
+    if time.monotonic() >= deadline:
+        raise StoreError(504, "engine_timeout", "Engine timed out.")
+
+
+def _kill(proc):
+    with suppress(ProcessLookupError):
+        if os.name == "posix":
+            # Migration scripts spawn their own clients. Only target our new session.
+            os.killpg(proc.pid, signal.SIGKILL)
+        else:
+            proc.kill()
+
+
+@contextmanager
+def _process(command, env, deadline, cancelled, *, pipes=False):
+    _check(deadline, cancelled)
+    stream = subprocess.PIPE if pipes else subprocess.DEVNULL
+    with subprocess.Popen(
+        command,
+        stdin=stream,
+        stdout=stream,
+        stderr=subprocess.DEVNULL,
+        start_new_session=os.name == "posix",
+        env=env,
+    ) as proc:
+        done = threading.Event()
+        failure = None
+
+        def supervise():
+            # Also enforce shutdown while blocked on stdin, EOF or a slow SSE reader.
+            nonlocal failure
+            while not done.wait(min(0.5, max(0, deadline - time.monotonic()))):
+                try:
+                    _check(deadline, cancelled)
+                except Exception as exc:  # noqa: BLE001 - relay to the worker, never log in the thread
+                    failure = exc
+                    if not done.is_set():
+                        _kill(proc)
+                    return
+
+        monitor = threading.Thread(target=supervise, daemon=True)
         try:
-            for line in proc.stdout:
-                lines.put(line)
+            monitor.start()
+            yield proc
+            returncode = proc.wait()
+        except OSError:
+            # A watchdog kill can break the input pipe before the request is sent.
+            if failure is not None:
+                raise failure from None
+            raise
         finally:
-            lines.put(None)
-
-    threading.Thread(target=read, daemon=True).start()
-    deadline = time.monotonic() + timeout
-    while time.monotonic() < deadline:
-        if cancelled():
-            raise StoreError(409, "cancelled", "Operation cancelled.")
-        try:
-            line = lines.get(timeout=1)
-        except Empty:
-            continue
-        if line is None:
-            if proc.wait(timeout=10):
-                raise StoreError(502, "engine_failed", "Engine operation failed.")
-            return
-        yield json.loads(line)
-    raise StoreError(504, "engine_timeout", "Engine timed out.")
+            done.set()
+            if proc.poll() is None:
+                _kill(proc)
+            if monitor.is_alive():
+                monitor.join()
+        if failure is not None:
+            raise failure from None
+        _check(deadline, cancelled)
+        if returncode:
+            raise StoreError(502, "engine_failed", "Engine operation failed.")
 
 
 class Engine:
@@ -65,7 +113,42 @@ class Engine:
         self.store = store
         self.dsn = dsn
         self.stop = threading.Event()
-        self.slots = threading.BoundedSemaphore(2)
+        self.build_timeout = _limit("ANCHOR_BUILD_TIMEOUT_SECONDS", 7200, 86400)
+        self.query_timeout = _limit("ANCHOR_QUERY_TIMEOUT_SECONDS", 900, 86400)
+        self.slots = threading.BoundedSemaphore(_limit("ANCHOR_MAX_QUERIES", 2, 64))
+        self.usage_logs = os.getenv("ANCHOR_USAGE_LOGS") == "true"
+
+    @contextmanager
+    def _operation(self, job, operation, timeout):
+        started = time.monotonic()
+        status = "failed"
+        try:
+            deadline = started + timeout
+            _check(deadline, self.stop.is_set)
+            yield deadline
+            status = "success"
+        except GeneratorExit:
+            status = "cancelled"
+            raise
+        except StoreError as exc:
+            status = {
+                "cancelled": "cancelled",
+                "engine_timeout": "timeout",
+                "busy": "busy",
+            }.get(exc.code, "failed")
+            raise
+        except Exception:  # noqa: BLE001 - redact provider diagnostics at the API boundary
+            raise StoreError(502, "engine_failed", "Engine operation failed.") from None
+        finally:
+            if self.usage_logs:
+                with suppress(OSError, ValueError):
+                    event = {
+                        "build_id": str(UUID(job["id"])),
+                        "operation": operation,
+                        "status": status,
+                        "duration_ms": int((time.monotonic() - started) * 1000),
+                    }
+                    print(json.dumps(event), flush=True)
 
     def _environment(self, job):
         require_models()
@@ -89,85 +172,100 @@ class Engine:
             CONNECTION_STRINGS=checked["engine_url"],
         )
 
-    def _run(self, env, request, cancelled):
-        with subprocess.Popen(
-            [env["ENGINE_PYTHON"], "-m", "engine.nvidia.child"],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            env=env,
-        ) as proc:
-            try:
-                proc.stdin.write(json.dumps(request).encode())
-                proc.stdin.close()
-                yield from _messages(
-                    proc, cancelled, 7200 if request["operation"] == "build" else 900
-                )
-            finally:
-                if proc.poll() is None:
-                    proc.kill()
+    def _run(self, env, request, cancelled, deadline):
+        command = [env["ENGINE_PYTHON"], "-m", "engine.nvidia.child"]
+        with _process(command, env, deadline, cancelled, pipes=True) as proc:
+            proc.stdin.write(json.dumps(request).encode())
+            proc.stdin.close()
+            for line in proc.stdout:
+                _check(deadline, self.stop.is_set)
+                event = json.loads(line)
+                if not isinstance(event, dict):
+                    raise TypeError("Invalid engine response")
+                yield event
+
+    def _migrate(self, env, cancelled, deadline):
+        deadline = min(deadline, time.monotonic() + 180)
+        with _process(["/opt/migrate.sh"], env, deadline, cancelled):
+            pass
 
     def query(self, job, operation, **payload):
-        if not self.slots.acquire(blocking=False):
-            raise StoreError(429, "busy", "All query slots are busy.")
-        try:
-            env = self._environment(job)
-            with closing(
-                self._run(env, {"operation": operation, **payload}, self.stop.is_set)
-            ) as events:
-                final = None
-                for event in events:
-                    if event.get("type") == "progress":
-                        yield event
-                    else:
-                        final = event
-                if final is None:
-                    raise StoreError(502, "no_result", "Engine returned no result.")
-                yield final
-        finally:
-            self.slots.release()
+        if operation not in ("ask", "search"):
+            raise StoreError(400, "invalid_operation", "Unsupported query operation.")
+        with self._operation(job, operation, self.query_timeout) as deadline:
+            if not self.slots.acquire(blocking=False):
+                raise StoreError(429, "busy", "All query slots are busy.")
+            try:
+                env = self._environment(job)
+                request = {"operation": operation, **payload}
+                with closing(
+                    self._run(env, request, self.stop.is_set, deadline)
+                ) as events:
+                    final = None
+                    for event in events:
+                        if operation == "ask" and event.get("type") == "progress":
+                            yield {"type": "progress", "stage": event["stage"]}
+                        elif operation == "ask" and event.get("type") == "result":
+                            final = event
+                        elif operation == "search" and isinstance(
+                            event.get("ids"), list
+                        ):
+                            final = {"ids": event["ids"]}
+                        else:
+                            raise ValueError("Invalid engine response")
+                    if final is None:
+                        raise StoreError(502, "no_result", "Engine returned no result.")
+            finally:
+                self.slots.release()
+        yield final
 
     def build(self, job, db):
         job_id = job["id"]
         stage = "ingesting"
+
+        def cancelled():
+            if self.stop.is_set():
+                return True
+            db.execute("SELECT 1")  # still holding the worker lease
+            status = self.store.job(job_id)["status"]
+            return self.stop.is_set() or status == "cancelled"
+
         try:
-            env = self._environment(job)
-            db.execute(
-                sql.SQL("CREATE DATABASE {}").format(sql.Identifier(database(job)))
-            )
-            db.execute("INSERT INTO anchor_engine_databases VALUES (%s)", (job_id,))
-            subprocess.run(
-                ["/opt/migrate.sh"],
-                env=env,
-                check=True,
-                timeout=180,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
-
-            def cancelled():
-                db.execute("SELECT 1")  # still holding the worker lease
-                return (
-                    self.stop.is_set()
-                    or self.store.job(job_id)["status"] == "cancelled"
+            with self._operation(job, "build", self.build_timeout) as deadline:
+                env = self._environment(job)
+                _check(deadline, cancelled)
+                # Register first so recovery can retire even a partially created build.
+                db.execute("INSERT INTO anchor_engine_databases VALUES (%s)", (job_id,))
+                db.execute(
+                    sql.SQL("CREATE DATABASE {}").format(sql.Identifier(database(job)))
                 )
-
-            native = None
-            with closing(self._run(env, {"operation": "build"}, cancelled)) as events:
-                for event in events:
-                    if "stage" in event:
-                        stage = event["stage"]
-                        self.store.advance(job_id, stage)
-                    else:
-                        native = base64.b64decode(event["native"], validate=True)
-            if not native or cancelled():
-                raise ValueError("Missing publication")
-            self.store.publish(job_id, native)
-        except Exception:  # noqa: BLE001 - persist a terminal state without sensitive diagnostics
-            self.store.fail(
-                job_id,
+                stage = "migrating"
+                self._migrate(env, cancelled, deadline)
+                stage = "ingesting"
+                native = None
+                with closing(
+                    self._run(env, {"operation": "build"}, cancelled, deadline)
+                ) as events:
+                    for event in events:
+                        if event.get("stage") in ("compiling", "validating"):
+                            stage = event["stage"]
+                            self.store.advance(job_id, stage)
+                        else:
+                            native = base64.b64decode(event["native"], validate=True)
+                _check(deadline, cancelled)
+                if not native:
+                    raise ValueError("Missing publication")
+                self.store.publish(job_id, native)
+        except StoreError as exc:
+            message = {
+                "cancelled": "Build interrupted.",
+                "engine_timeout": f"Build timed out while {stage}.",
+                "models_disabled": "Configure providers and enable models first.",
+            }.get(
+                exc.code,
                 f"Build failed while {stage}. Check source access, migrations and model configuration.",
             )
+            self.store.fail(job_id, message)
 
     def retire(self, db):
         rows = db.execute("""SELECT job_id::text FROM anchor_engine_databases
@@ -175,6 +273,8 @@ class Engine:
             AND NOT EXISTS (SELECT FROM anchor_jobs WHERE id=job_id
                 AND status IN ('ingesting','compiling','validating'))""").fetchall()
         for (job_id,) in rows:
+            if self.stop.is_set():
+                break
             name = database({"id": job_id})
             try:
                 db.execute(
@@ -197,6 +297,8 @@ class Engine:
                             if time.monotonic() >= cleanup_at:
                                 self.retire(db)
                                 cleanup_at = time.monotonic() + 60
+                            if self.stop.is_set():
+                                break
                             job = self.store.claim()
                             if job:
                                 self.build(job, db)

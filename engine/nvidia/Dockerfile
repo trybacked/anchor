@@ -1,10 +1,10 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # Adapted from NVIDIA Auto Ontology's Dockerfile for Anchor's headless runtime.
 # SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.
 # SPDX-License-Identifier: Apache-2.0
 
-FROM ghcr.io/astral-sh/uv:0.13.7 AS uv
-FROM debian:bookworm-slim AS base
+FROM ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 AS uv
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS base
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates libpq5 libstdc++6 libgomp1 tini \
     && rm -rf /var/lib/apt/lists/*

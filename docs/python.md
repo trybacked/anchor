@@ -1,6 +1,12 @@
-# Python SDK and CLI
+# Python SDK
 
-From the repository root, install the local package with Python 3.11+:
+**[Anchor Cloud](cloud.md) (Coming Soon).** A live `ANCHOR_API_KEY` will be enough for `Anchor()`. Use the [self-hosted quickstart](local-quickstart.md) to run the same SDK today.
+
+## Install from this repository
+
+The distribution is `trybacked-anchor` version `1.0.0rc1`; import `anchor`.
+Do not install the former `anchor-sdk` in the same environment. From the repository root,
+install the local release candidate with Python 3.11+:
 
 ```sh
 uv venv
@@ -9,8 +15,20 @@ uv pip install ./packages/python
 
 Activate the environment (`source .venv/bin/activate` or `.venv\Scripts\Activate.ps1` in PowerShell).
 Provide `ANCHOR_API_KEY` and, for registration, `DATABASE_URL` via your environment or secret manager.
-`ANCHOR_BASE_URL` defaults to `http://localhost:8000`; use an HTTPS origin outside loopback.
-Do not include `/v1`. The client rejects redirects and does not retry requests.
+Explicit `Anchor(api_key=..., base_url=..., timeout=...)` options take precedence individually
+over `ANCHOR_API_KEY`, `ANCHOR_BASE_URL` and `ANCHOR_TIMEOUT`. An empty setting is invalid.
+The request timeout defaults to 915 seconds; use a positive finite number of seconds.
+
+- `anchor_live_` keys default to `https://api.backed.app` and always require HTTPS.
+- `anchor_test_` keys require a trusted, explicit non-production endpoint.
+- `anchor_local_` and legacy keys default to `http://localhost:8000`. They cannot target
+  `backed.app` or its subdomains. A historical `anchor_` plus 43 URL-safe characters
+  is always legacy, even if it looks like a live key.
+
+Only use endpoints you trust with your credentials. Specify an origin, optionally followed by
+`/v1` and/or a trailing slash. Userinfo, query strings, fragments and redirects are rejected.
+HTTP is limited to `localhost`, `127.0.0.1` and `[::1]` for non-live keys. No automatic retries.
+Run [anchor doctor](cli.md) to test authenticated readiness before registering a database.
 
 ```python
 import os
@@ -41,30 +59,10 @@ to request cancellation. Catch `AnchorError` for SDK failures, `APIError` for HT
 (`status`, `code`, `request_id`), `AnchorTimeout` for timeouts and `IntegrityError` for a missing
 or mismatched export SHA-256. Avoid logging payloads, which can contain sensitive data.
 
-## CLI
-
-```sh
-anchor connect
-anchor sources
-anchor source SOURCE_ID
-anchor build SOURCE_ID --wait --timeout 600
-anchor status BUILD_ID
-anchor readiness
-anchor search orders --limit 5
-anchor get TERM_ID
-anchor ask "How many orders are there?"
-anchor stream "How many orders are there?"
-anchor terms --skip 0 --limit 10
-anchor relationships
-anchor ontology
-anchor export ontology.yaml
-```
-
-Replace IDs with values from previous commands. `anchor cancel BUILD_ID` requests cancellation;
-`anchor remove-source SOURCE_ID` deletes a registration. Set `ANCHOR_IDEMPOTENCY_KEY` for a
-specific build if needed. `ask` and `stream` omit SQL and rows unless `--show-sql` or `--show-rows`
-is passed. Streaming emits one JSON object per line. `export` accepts `--digest DIGEST`, verifies
-the bytes before writing and never overwrites an existing file. Use a private directory, especially
-on Windows where files inherit directory ACLs (POSIX creation mode: `0600`).
+Specific `APIError` subclasses include `BadRequestError`, `AuthenticationError`,
+`PaymentRequiredError`, `PermissionDeniedError`, `NotFoundError`, `ConflictError`,
+`ValidationError`, `RateLimitError` and `ServerError`. Recognized service codes take
+precedence: `UsageLimitExceededError`, `InsufficientCreditsError` and
+`WorkspaceUnavailableError`. Display the exception message, not arbitrary response fields.
 
 Run the mocked tests with `uv run --no-project --with ./packages/python --with pytest pytest -q tests/test_python_sdk.py`.

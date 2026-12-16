@@ -1,7 +1,8 @@
 services:
   bootstrap:
-    image: python:3.12-slim-bookworm
-    command: ["python", "-I", "-B", "/bootstrap.py"]
+    image: python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+    entrypoint: ["python", "-I", "-B", "/bootstrap.py"]
+    command: ["init"]
     network_mode: none
     read_only: true
     restart: "no"
@@ -12,7 +13,7 @@ services:
       - demo_secrets:/secrets/demo
 
   postgres:
-    image: pgvector/pgvector:pg17
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
     restart: unless-stopped
     depends_on:
       bootstrap:
@@ -32,7 +33,8 @@ services:
       retries: 20
 
   demo:
-    image: postgres:16
+    image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+    scale: ${ANCHOR_DEMO_REPLICAS:-1}
     restart: unless-stopped
     depends_on:
       bootstrap:
@@ -62,6 +64,7 @@ services:
       dockerfile: engine/nvidia/Dockerfile
     user: "10001"
     restart: unless-stopped
+    stop_grace_period: ${ANCHOR_SHUTDOWN_SECONDS:-15}s
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     depends_on:
@@ -69,16 +72,23 @@ services:
         condition: service_healthy
       demo:
         condition: service_healthy
+        required: false
     volumes:
       - api_secrets:/run/anchor:ro
     networks: [default, control, source]
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${ANCHOR_HOST_PORT:-8000}:8000"
     environment:
       POSTGRES_HOST: postgres
       POSTGRES_PORT: "5432"
       POSTGRES_USER: anchor
       POSTGRES_DB: anchor
+      ANCHOR_SECRETS_DIR: "${ANCHOR_SECRETS_DIR:-/run/anchor}"
+      ANCHOR_BUILD_TIMEOUT_SECONDS: "${ANCHOR_BUILD_TIMEOUT_SECONDS:-7200}"
+      ANCHOR_QUERY_TIMEOUT_SECONDS: "${ANCHOR_QUERY_TIMEOUT_SECONDS:-900}"
+      ANCHOR_MAX_QUERIES: "${ANCHOR_MAX_QUERIES:-2}"
+      ANCHOR_USAGE_LOGS: "${ANCHOR_USAGE_LOGS:-false}"
+      ANCHOR_SHUTDOWN_SECONDS: "${ANCHOR_SHUTDOWN_SECONDS:-15}"
       ANCHOR_ALLOWED_SOURCES: "${ANCHOR_ALLOWED_SOURCES-demo:5432}"
       ANCHOR_MODELS_ENABLED: "${ANCHOR_MODELS_ENABLED:-false}"
       DEFAULT_MODELS_API_KEY: "${DEFAULT_MODELS_API_KEY:-}"
@@ -114,4 +124,5 @@ volumes:
   postgres_secrets:
   demo_secrets:
   postgres_data:
+    name: "${ANCHOR_METADATA_VOLUME:-${COMPOSE_PROJECT_NAME}_postgres_data}"
   demo_data:
