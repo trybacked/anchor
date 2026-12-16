@@ -58,7 +58,8 @@ exported bytes' SHA-256 to the published build digest.
 
 The runner captures credentials via `docker compose exec -T api cat` from
 `/run/anchor/api_key` and `/run/anchor/demo_url` without printing them.
-It reports stages, not payloads, command output or tracebacks. Exit codes:
+It reports stages and short Compose hints (for example BuildKit or registry
+rate limits), not full command output or tracebacks. Exit codes:
 0 passed or skipped, 1 failed, 2 invalid invocation.
 
 On success or failure it attempts to stop only the printed project. It never

@@ -1,6 +1,6 @@
 services:
   bootstrap:
-    image: python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+    image: public.ecr.aws/docker/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
     entrypoint: ["python", "-I", "-B", "/bootstrap.py"]
     command: ["init"]
     network_mode: none
@@ -33,7 +33,7 @@ services:
       retries: 20
 
   demo:
-    image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+    image: public.ecr.aws/docker/library/postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
     scale: ${ANCHOR_DEMO_REPLICAS:-1}
     restart: unless-stopped
     depends_on:

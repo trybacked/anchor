@@ -5,6 +5,9 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    env:
+      DOCKER_BUILDKIT: "1"
+      COMPOSE_DOCKER_CLI_BUILD: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,4 +46,6 @@ jobs:
           test -f packages/typescript/dist/index.js
           AO_SOURCE="$RUNNER_TEMP/ao" .venv/bin/python -m pytest tests -q
       - name: Fresh install and native catalog (no inference)
-        run: .venv/bin/python tests/acceptance.py --startup
+        run: |
+          docker compose version
+          .venv/bin/python tests/acceptance.py --startup

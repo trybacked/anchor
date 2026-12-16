@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from decimal import Decimal
 from hashlib import sha256
 from ipaddress import IPv4Address, IPv4Network
@@ -27,6 +28,38 @@ PRIVATE = tuple(
 def require(condition: bool) -> None:
     if not condition:
         raise ValueError
+
+
+class ComposeFailure(Exception):
+    def __init__(self, stage: str, code: int, stderr: bytes, stdout: bytes):
+        self.stage = stage
+        self.code = code
+        self.hint = compose_hint(code, stderr, stdout)
+
+
+def compose_hint(code: int, stderr: bytes, stdout: bytes) -> str:
+    text = b"\n".join((stderr, stdout)).decode(errors="replace")
+    for line in text.splitlines():
+        hint = line.strip()
+        if not hint or hint.startswith("#"):
+            continue
+        lower = hint.lower()
+        if any(
+            token in lower
+            for token in (
+                "requires buildkit",
+                "too many requests",
+                "429",
+                "address pools",
+                "cannot connect to the docker daemon",
+                "unknown flag",
+                "error response from daemon",
+                "failed to solve",
+                "failed to resolve",
+            )
+        ):
+            return hint[:240]
+    return f"docker compose exited {code}"
 
 
 def environment(e2e: bool) -> dict[str, str]:
@@ -66,8 +99,16 @@ class Stack:
     def __init__(self, e2e: bool):
         self.project = f"anchor-acceptance-{uuid4().hex}"
         self.env = environment(e2e)
+        self.stage = "compose"
 
-    def compose(self, *args: str, timeout: int = 30, stdin: bytes = b"") -> str:
+    def compose(
+        self,
+        *args: str,
+        stage: str | None = None,
+        check: bool = True,
+        timeout: int = 30,
+        stdin: bytes = b"",
+    ) -> str:
         result = subprocess.run(
             [
                 "docker",
@@ -83,9 +124,42 @@ class Stack:
             input=stdin,
             capture_output=True,
             timeout=timeout,
-            check=True,
+            check=False,
         )
+        if result.returncode != 0 and check:
+            raise ComposeFailure(
+                stage or self.stage,
+                result.returncode,
+                result.stderr,
+                result.stdout,
+            )
         return result.stdout.decode().strip()
+
+    def compose_up(self) -> None:
+        delays = (0, 25, 50)
+        last: ComposeFailure | None = None
+        self.stage = "compose up"
+        for wait in delays:
+            if wait:
+                time.sleep(wait)
+            try:
+                self.compose(
+                    "up",
+                    "-d",
+                    "--build",
+                    "--wait",
+                    "--wait-timeout",
+                    "240",
+                    timeout=1800,
+                    stage=self.stage,
+                )
+                return
+            except ComposeFailure as exc:
+                last = exc
+                if "too many requests" not in exc.hint.lower() and "429" not in exc.hint:
+                    raise
+        if last is not None:
+            raise last
 
     def secret(self, name: str) -> str:
         return self.compose("exec", "-T", "api", "cat", f"/run/anchor/{name}")
@@ -195,13 +269,13 @@ def check_models(client: Anchor, source_id: str, expected: Decimal) -> None:
     require(bool(native.strip()) and sha256(native).hexdigest() == job.digest)
 
 
-def run(e2e: bool) -> None:
+def run(e2e: bool, stage: dict[str, str]) -> None:
     stack = Stack(e2e)
     print(f"Starting {stack.project}", flush=True)
     try:
-        stack.compose(
-            "up", "-d", "--build", "--wait", "--wait-timeout", "240", timeout=1800
-        )
+        stage["name"] = "compose up"
+        stack.compose_up()
+        stage["name"] = "health and authentication"
         print("Checking health and authentication", flush=True)
         check_startup()
         with Anchor(api_key=stack.secret("api_key"), base_url=ORIGIN) as client:
@@ -211,6 +285,7 @@ def run(e2e: bool) -> None:
                 and initial.build_id is None
                 and client.sources().total == 0
             )
+            stage["name"] = "demo source registration"
             print("Checking demo source registration", flush=True)
             source = client.connect(url=stack.secret("demo_url"))
             require(
@@ -219,6 +294,7 @@ def run(e2e: bool) -> None:
             )
             require(source.status == "connected" and client.source(source.id) == source)
             require(client.sources().items == [source])
+            stage["name"] = "installed CLI and TypeScript quickstart"
             print("Checking installed CLI and available TypeScript build", flush=True)
             check_clients(stack.secret("api_key"))
             if e2e:
@@ -230,6 +306,7 @@ def run(e2e: bool) -> None:
                     require(exc.status == 503 and exc.code == "models_disabled")
                 else:
                     raise ValueError("Unexpected build without a provider")
+                stage["name"] = "reference SQL and native catalog"
                 print(
                     "Checking reference SQL, migrations and native catalog", flush=True
                 )
@@ -246,7 +323,11 @@ def run(e2e: bool) -> None:
                 client.remove_source(source.id)
                 require(client.sources().total == 0)
     finally:
-        stack.compose("stop", "--timeout", "15", timeout=90)
+        try:
+            stack.stage = "compose stop"
+            stack.compose("stop", "--timeout", "15", timeout=90, check=False)
+        except subprocess.TimeoutExpired:
+            pass
 
 
 def main(args: list[str]) -> int:
@@ -256,12 +337,17 @@ def main(args: list[str]) -> int:
     if args not in (["--startup"], ["--startup", "--non-billable-e2e"]):
         print("Usage: acceptance.py --startup [--non-billable-e2e]")
         return 2
+    stage = {"name": "startup"}
     try:
-        run("--non-billable-e2e" in args)
+        run("--non-billable-e2e" in args, stage)
+    except ComposeFailure as exc:
+        print(f"FAIL: stage {exc.stage}: {exc.hint}", flush=True)
+        return 1
     except (Exception, KeyboardInterrupt):  # noqa: BLE001
         # Compose, SDK and validation exceptions can all include private payloads.
         print(
-            "FAIL: check configuration, the last reported stage and project stop status."
+            f"FAIL: stage {stage['name']}: check configuration and project stop status.",
+            flush=True,
         )
         return 1
     print("PASS: acceptance checks completed; project stopped.")
