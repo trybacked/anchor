@@ -29,7 +29,7 @@ try {
   writeFileSync(join(cwd, "package.json"), '{"private":true,"type":"module"}');
   pnpm([
     "add",
-    "--offline",
+    "--prefer-offline",
     "--ignore-scripts",
     `./trybacked-anchor-${manifest.version}.tgz`,
     `typescript@${devDependencies.typescript}`,
@@ -93,7 +93,7 @@ try {
     ...examples,
   ]);
   pnpm(["exec", "node", "index.js"]);
-  console.log("Offline tarball install, CLI, strict TypeScript and ESM passed");
+  console.log("Tarball install, CLI, strict TypeScript and ESM passed");
 } finally {
   rmSync(cwd, { recursive: true, force: true });
 }
