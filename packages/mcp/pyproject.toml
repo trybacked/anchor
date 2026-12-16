@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anchor-mcp"
+version = "0.1.0"
+description = "Read-only Anchor MCP server over stdio"
+requires-python = ">=3.11"
+dependencies = ["anchor-sdk==0.1.0", "mcp>=1.16,<2", "anyio>=4,<5", "pydantic>=2.7,<3"]
+
+[project.scripts]
+anchor-mcp = "anchor_mcp:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/anchor_mcp"]
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/anchor_mcp/*.py" }]
+
+[tool.uv.sources]
+anchor-sdk = { path = "../python" }

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anchor-sdk"
+version = "0.1.0"
+description = "Synchronous Python client and CLI for Anchor"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27,<1", "pydantic>=2.7,<3"]
+
+[project.scripts]
+anchor = "anchor.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/anchor"]
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/anchor/*.py" }]

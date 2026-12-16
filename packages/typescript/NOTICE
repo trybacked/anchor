@@ -1,0 +1,6 @@
+Anchor by Backed
+Copyright 2026 Backed
+
+The native model and snapshot modules, snapshot tests, SQL and YAML examples
+are from the Apache-2.0 Anchor preview (trybacked/anchor, rewrite/native).
+The SSE parser, demo and package smoke test are adapted for Anchor v1.

@@ -1,8 +1,0 @@
-# Workspace layout. Build order is derived by Turborepo from package
-# dependencies, not from the order of these globs.
-#
-#   apps/*      Deployable units: CLI, worker service, auth API.
-#   packages/*  Libraries under the @trybacked/* npm scope.
-packages:
-  - "apps/*"
-  - "packages/*"

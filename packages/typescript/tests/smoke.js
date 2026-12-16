@@ -1,0 +1,87 @@
+// Adapted from the Anchor preview tarball smoke test for a strict TS consumer.
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import manifest from "../package.json" with { type: "json" };
+
+const { devDependencies } = manifest;
+const cwd = mkdtempSync(join(tmpdir(), "anchor consumer-"));
+const env = { ...process.env };
+for (const key of Object.keys(env))
+  if (key.startsWith("ANCHOR_")) delete env[key];
+
+function pnpm(args, status = 0, dir = cwd) {
+  const cli = process.env.npm_execpath;
+  const standalone = cli.endsWith(".exe");
+  const run = spawnSync(
+    standalone ? cli : process.execPath,
+    standalone ? args : [cli, ...args],
+    { cwd: dir, env, encoding: "utf8" },
+  );
+  assert.equal(run.status, status, run.stderr || run.stdout);
+  return run.stdout;
+}
+
+try {
+  pnpm(["pack", "--pack-destination", cwd], 0, process.cwd());
+  writeFileSync(join(cwd, "package.json"), '{"private":true,"type":"module"}');
+  pnpm([
+    "add",
+    "--offline",
+    "--ignore-scripts",
+    "./trybacked-anchor-0.0.0.tgz",
+    `typescript@${devDependencies.typescript}`,
+    `@types/node@${devDependencies["@types/node"]}`,
+  ]);
+  const base = "node_modules/@trybacked/anchor/examples";
+  const a = `${base}/net.yaml`;
+  const b = `${base}/regression.yaml`;
+  const check = (file, status) =>
+    pnpm(["exec", "anchor-diff", a, file, "--check"], status);
+  assert.equal(JSON.parse(check(a, 0)).risky, false);
+  assert.match(check(b, 2), /sql-changed/);
+  check("missing.yaml", 1);
+  const readme = readFileSync(new URL("../../../README.md", import.meta.url), "utf8");
+  const snippets = [...readme.matchAll(/```ts\r?\n([\s\S]*?)```/g)];
+  assert.ok(snippets.length >= 3);
+  const examples = snippets.map(([, code], index) => {
+    const name = `readme-${index}.ts`;
+    writeFileSync(join(cwd, name), code);
+    return name;
+  });
+  writeFileSync(join(cwd, "quickstart.ts"), readFileSync("examples/quickstart.ts"));
+  writeFileSync(
+    join(cwd, "index.ts"),
+    `
+    import Anchor, { Anchor as NamedAnchor, diff, type Build } from "@trybacked/anchor";
+    if (Anchor !== NamedAnchor) throw new Error("Inconsistent Anchor exports");
+    async function workflow(client: Anchor, url: string) {
+      const source = await client.connect({ url });
+      const build: Build = await client.build({ sourceId: source.id }).wait();
+      const bytes: Buffer = await client.export(build.digest ?? undefined);
+      for await (const event of client.stream("Revenue?"))
+        if (event.type === "result") console.log(event.answer);
+      return bytes;
+    }
+    if (!(await diff("${a}", "${b}")).risky) process.exit(1);
+  `,
+  );
+  pnpm([
+    "exec",
+    "tsc",
+    "--strict",
+    "--module",
+    "NodeNext",
+    "--target",
+    "ES2023",
+    "index.ts",
+    "quickstart.ts",
+    ...examples,
+  ]);
+  pnpm(["exec", "node", "index.js"]);
+  console.log("Offline tarball install, CLI, strict TypeScript and ESM passed");
+} finally {
+  rmSync(cwd, { recursive: true, force: true });
+}
