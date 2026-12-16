@@ -37,6 +37,8 @@ def environment(e2e: bool) -> dict[str, str]:
         COMPOSE_DISABLE_ENV_FILE="1",
         ANCHOR_ALLOWED_SOURCES="demo:5432",
         ANCHOR_MODELS_ENABLED="true" if e2e else "false",
+        DOCKER_BUILDKIT="1",
+        COMPOSE_DOCKER_CLI_BUILD="1",
     )
     for role in ("DEFAULT_MODELS", *ROLES):
         for field in ("ENDPOINT", "MODEL", "API_KEY"):
