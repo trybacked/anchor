@@ -1,0 +1,7 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile.gateway"
+
+[deploy]
+healthcheckPath = "/v1/health"
+restartPolicyType = "ON_FAILURE"
