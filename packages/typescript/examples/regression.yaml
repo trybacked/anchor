@@ -1,0 +1,36 @@
+data_layer:
+  databases:
+    - id: demo
+      dialect: postgresql
+      schemas:
+        - id: public
+          name: public
+          tables:
+            - id: orders
+              name: orders
+              pk: [id]
+              columns:
+                - {id: order_id, name: id}
+                - {id: status, name: status}
+                - {id: amount, name: amount}
+                - {id: refund, name: refund}
+  foreign_keys: []
+  joins: []
+semantic_layer:
+  terms:
+    - id: revenue
+      name: Net revenue
+      generation_status: generated
+      represents: [orders]
+      columns_attributes: []
+  semantic_fks: []
+  sql_attributes:
+    manual:
+      - id: net_eur
+        term_id: revenue
+        sql: SELECT SUM(amount) AS eur FROM orders WHERE status = 'completed'
+        sql_column_is: [amount, status]
+    table: []
+    sql: []
+    bridge_table: []
+zones: []

@@ -1,55 +1,18 @@
-node_modules/
-dist/
-**/dist/
-.turbo/
-.next/
-coverage/
-*.tsbuildinfo
 .env
-.env.local
-.env.*.local
-.DS_Store
+.env.*
+!.env.example
+.venv/
+.venv-test/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+.anchor/
+node_modules/
+*.tgz
 *.log
-pnpm-debug.log*
-.vitest/
-tmp/
-temp/
-test/
-reports/*.md
-reports/*.json
-!reports/.gitkeep
-.backed/
-**/src/generated/
-design/
-.cursor/
-.hermes/
-
-# Docs: only the published protocol spec and its assets are tracked.
-docs/*
-!docs/assets/
-!docs/assets/**
-!docs/MODEL-FORMAT-v1.md
-
-# Tesseract language data — large binaries, installed locally.
-*.traineddata
-
-# Worker runtime state: tenant models, run metadata, persisted artifacts.
-# Tests use temp dirs; nothing here belongs in git.
-apps/worker-service/worker-data/
-
-# Local research library (third-party papers): never published.
-research/
-
-# Fixtures: ignore everything, then allow the curated golden-test inputs.
-fixtures/*
-!fixtures/pmi-minimal/
-!fixtures/gerace-albo/
-fixtures/pmi-minimal/*
-!fixtures/pmi-minimal/model.yaml
-!fixtures/pmi-minimal/.backed/
-fixtures/pmi-minimal/.backed/*
-!fixtures/pmi-minimal/.backed/config.yaml
-fixtures/gerace-albo/*
-!fixtures/gerace-albo/README.md
-!fixtures/gerace-albo/sources/
-!fixtures/gerace-albo/sources/**
+%SystemDrive%/

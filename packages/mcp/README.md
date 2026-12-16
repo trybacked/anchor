@@ -1,23 +1,18 @@
-# @trybacked/mcp
+# Anchor MCP
 
-Local MCP server exposing the Anchor semantic model as five deterministic, Zod-validated operations.
+Give Cursor, Claude Desktop and other stdio clients five read-only tools for readiness, term search, definitions, relationships and questions. No database credentials or source-management tools are exposed to the agent.
 
-## MCP surface
+**Anchor Cloud (Coming Soon).** A live `ANCHOR_API_KEY` will select the managed API automatically. No Cloud URL will be required.
 
-| Tool             | Purpose                                                                                                        |
-| ---------------- | -------------------------------------------------------------------------------------------------------------- |
-| `list_entities`  | Entity summaries: id, name, description, status                                                                |
-| `get_entity`     | Entity detail with properties (semanticType, role, provenance)                                                 |
-| `list_relations` | Relations with cardinality and status; optional `id` filter                                                    |
-| `search_model`   | Semantic document-chunk search when DuckDB vectors are available, merged with case-insensitive substring match |
-| `get_definition` | Confirmed business rule with provenance, or structured not-found                                               |
+## Run locally today
 
-No LLM inference occurs in the MCP path. `search_model` may embed the query locally when chunk vectors exist in `.backed/data.duckdb`. Data is read from `model.yaml` and the local DuckDB snapshot.
+From the repository root with Python 3.11+ and uv:
 
-## Usage
-
-Started by `backed serve` (local by default). Set `BACKED_TELEMETRY=1` after `backed login` to opt in to background usage metering — failures never block tool calls.
-
-```typescript
-import { createModelMcpServer, runStdioMcpServerUntilClose } from "@trybacked/mcp";
+```sh
+uv venv
+uv pip install ./packages/python ./packages/mcp
 ```
+
+Configure your MCP client to launch `.venv/bin/anchor-mcp` or `.venv/Scripts/anchor-mcp.exe` by absolute path. Securely forward the local `ANCHOR_API_KEY` and `ANCHOR_BASE_URL` (for example `http://localhost:8000`). Do not put secrets in arguments or prompts.
+
+Start with `check_readiness`. Once a build is published, try `search_terms` and `get_term`. See [client configuration](../../docs/mcp.md) for complete examples. The local credential is privileged even though the exposed tools are read-only.

@@ -1,0 +1,131 @@
+services:
+  bootstrap:
+    image: public.ecr.aws/docker/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+    entrypoint: ["python", "-I", "-B", "/bootstrap.py"]
+    command: ["init"]
+    network_mode: none
+    read_only: true
+    restart: "no"
+    volumes:
+      - ./engine/bootstrap/bootstrap.py:/bootstrap.py:ro
+      - api_secrets:/secrets/api
+      - postgres_secrets:/secrets/postgres
+      - demo_secrets:/secrets/demo
+
+  postgres:
+    build:
+      context: ./engine/postgres
+      dockerfile: Dockerfile
+    image: anchor-engine-postgres:pg17
+    restart: unless-stopped
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_USER: anchor
+      POSTGRES_DB: anchor
+      POSTGRES_PASSWORD_FILE: /run/anchor/db_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - postgres_secrets:/run/anchor:ro
+    networks: [control]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "anchor", "-d", "anchor"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  demo:
+    image: public.ecr.aws/docker/library/postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+    scale: ${ANCHOR_DEMO_REPLICAS:-1}
+    restart: unless-stopped
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/anchor/admin_password
+    volumes:
+      - demo_data:/var/lib/postgresql/data
+      - demo_secrets:/run/anchor:ro
+      - ./engine/bootstrap/demo.sql:/docker-entrypoint-initdb.d/10-demo.sql:ro
+      - ./examples/init.sql:/opt/demo/init.sql:ro
+    networks: [source]
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$$(cat /run/anchor/reader_password)"
+          psql -Xqw -h 127.0.0.1 -U anchor_reader -d anchor_demo
+          -c 'SELECT 1 FROM public.refunds LIMIT 1' >/dev/null
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: engine/nvidia/Dockerfile
+    user: "10001"
+    restart: unless-stopped
+    stop_grace_period: ${ANCHOR_SHUTDOWN_SECONDS:-15}s
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      demo:
+        condition: service_healthy
+        required: false
+    volumes:
+      - api_secrets:/run/anchor:ro
+    networks: [default, control, source]
+    ports:
+      - "127.0.0.1:${ANCHOR_HOST_PORT:-8000}:8000"
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: anchor
+      POSTGRES_DB: anchor
+      ANCHOR_SECRETS_DIR: "${ANCHOR_SECRETS_DIR:-/run/anchor}"
+      ANCHOR_BUILD_TIMEOUT_SECONDS: "${ANCHOR_BUILD_TIMEOUT_SECONDS:-7200}"
+      ANCHOR_QUERY_TIMEOUT_SECONDS: "${ANCHOR_QUERY_TIMEOUT_SECONDS:-900}"
+      ANCHOR_MAX_QUERIES: "${ANCHOR_MAX_QUERIES:-2}"
+      ANCHOR_USAGE_LOGS: "${ANCHOR_USAGE_LOGS:-false}"
+      ANCHOR_SHUTDOWN_SECONDS: "${ANCHOR_SHUTDOWN_SECONDS:-15}"
+      ANCHOR_ALLOWED_SOURCES: "${ANCHOR_ALLOWED_SOURCES-demo:5432}"
+      ANCHOR_MODELS_ENABLED: "${ANCHOR_MODELS_ENABLED:-false}"
+      DEFAULT_MODELS_API_KEY: "${DEFAULT_MODELS_API_KEY:-}"
+      DEFAULT_MODELS_ENDPOINT: "${DEFAULT_MODELS_ENDPOINT:-}"
+      DEFAULT_MODELS_MODEL: "${DEFAULT_MODELS_MODEL:-}"
+      REASONING_API_KEY: "${REASONING_API_KEY:-}"
+      REASONING_ENDPOINT: "${REASONING_ENDPOINT:-}"
+      REASONING_MODEL: "${REASONING_MODEL:-}"
+      NON_REASONING_API_KEY: "${NON_REASONING_API_KEY:-}"
+      NON_REASONING_ENDPOINT: "${NON_REASONING_ENDPOINT:-}"
+      NON_REASONING_MODEL: "${NON_REASONING_MODEL:-}"
+      EMBED_API_KEY: "${EMBED_API_KEY:-}"
+      EMBED_ENDPOINT: "${EMBED_ENDPOINT:-}"
+      EMBED_MODEL: "${EMBED_MODEL:-}"
+      RERANK_API_KEY: "${RERANK_API_KEY:-}"
+      RERANK_ENDPOINT: "${RERANK_ENDPOINT:-}"
+      RERANK_MODEL: "${RERANK_MODEL:-}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/v1/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+networks:
+  control:
+    internal: true
+  source:
+    internal: true
+
+volumes:
+  api_secrets:
+  postgres_secrets:
+  demo_secrets:
+  postgres_data:
+    name: "${ANCHOR_METADATA_VOLUME:-${COMPOSE_PROJECT_NAME}_postgres_data}"
+  demo_data:

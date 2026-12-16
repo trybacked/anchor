@@ -1,0 +1,37 @@
+{
+  "name": "@trybacked/anchor",
+  "version": "1.0.0-rc.1",
+  "description": "Node.js SDK for Anchor v1, streaming answers and offline ontology snapshots",
+  "author": "Backed",
+  "homepage": "https://backed.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trybacked/anchor.git",
+    "directory": "packages/typescript"
+  },
+  "keywords": ["anchor", "backed", "ontology", "typescript"],
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "packageManager": "pnpm@9.15.4",
+  "files": ["dist", "examples", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"],
+  "types": "./dist/index.d.ts",
+  "bin": { "anchor-diff": "dist/cli.js" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "scripts": {
+    "build": "tsc",
+    "prepack": "pnpm build",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint src tests examples/demo.js",
+    "test": "pnpm build && node --experimental-sqlite --test tests/*.test.js",
+    "demo": "pnpm build && node examples/demo.js",
+    "smoke": "pnpm build && node tests/smoke.js"
+  },
+  "dependencies": { "yaml": "2.8.3" },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.11",
+    "@types/node": "22.19.7",
+    "typescript": "5.9.3"
+  }
+}

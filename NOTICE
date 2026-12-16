@@ -1,0 +1,15 @@
+Anchor
+Copyright 2026 Backed
+Licensed under the Apache License, Version 2.0.
+
+Anchor integrates NVIDIA Auto Ontology under Apache-2.0.
+Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+https://github.com/NVIDIA/auto-ontology/tree/48dd4938aacaa8d8a80b87399cb5247abed94058
+
+The engine image includes upstream LICENSE, OPEN_SOURCE_NOTICE,
+THIRD_PARTY_NOTICES.md and CONTAINER_THIRD_PARTY_NOTICES.md in
+/licenses/auto-ontology/. Third-party dependencies retain their own terms.
+The Anchor Dockerfile adapts upstream build steps for headless operation.
+engine/nvidia/migrate.sh adapts a subset of frontend/prisma/schema.prisma
+for compatibility with the embedded Python engine. No upstream source
+is patched. These modifications are by Backed, not NVIDIA.
