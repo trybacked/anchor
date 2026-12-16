@@ -72,6 +72,18 @@ def test_runtime_contract_and_private_logs(api, monkeypatch, capsys):
         assert record["time_to_headers_ms"] >= 0
 
 
+def test_initialization_from_database_url(monkeypatch):
+    monkeypatch.delenv("POSTGRES_HOST", raising=False)
+    monkeypatch.delenv("PGHOST", raising=False)
+    monkeypatch.setenv(
+        "DATABASE_PRIVATE_URL",
+        "postgresql://rail:secret@metadata.internal:5432/anchor",
+    )
+    monkeypatch.setenv("ANCHOR_API_KEY", "anchor_local_" + secrets.token_urlsafe(32))
+    monkeypatch.setenv("ANCHOR_ENCRYPTION_KEY", Fernet.generate_key().decode())
+    assert application().version == VERSION
+
+
 def test_initialization(monkeypatch, tmp_path):
     monkeypatch.setenv("ANCHOR_SECRETS_DIR", str(tmp_path))
     for name, value in {
