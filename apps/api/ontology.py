@@ -1,10 +1,12 @@
 import json
 from collections import defaultdict
+from collections.abc import Callable
 from contextlib import closing
 from hashlib import sha256
+from typing import Annotated
 
 import yaml
-from fastapi import APIRouter, Query, Response
+from fastapi import APIRouter, Depends, Query, Response
 from fastapi.responses import StreamingResponse
 
 from .engine import Engine
@@ -30,36 +32,49 @@ def terms_of(document):
     return {t["id"]: {**t, "metrics": metrics[t["id"]]} for t in semantic["terms"]}
 
 
-def ontology_router(store: Store, engine: Engine):
+def ontology_router(engine: Engine, workspace: Callable[..., Store]):
+    """`workspace` resolves the caller to the store of its own tenant."""
     router = APIRouter()
+    Workspace = Annotated[Store, Depends(workspace)]
 
-    def published():
+    def published(store: Store):
         job = store.current()
         if not job:
             raise StoreError(409, "not_ready", "Publish a successful build first.")
         return job
 
-    def document(job):
+    def document(store: Store, job):
         return yaml.safe_load(store.export(job["digest"]))
 
+    def current(store: Store) -> dict:
+        return document(store, published(store))
+
     @router.get("/ontology", response_model=Ontology)
-    def ontology() -> dict:
-        return document(published())
+    def ontology(store: Workspace) -> dict:
+        return current(store)
 
     @router.get("/ontology/terms", response_model=Page[Term])
-    def terms(skip: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=100)):
-        return page(list(terms_of(ontology()).values()), skip, limit)
+    def terms(
+        store: Workspace,
+        skip: int = Query(0, ge=0),
+        limit: int = Query(50, ge=1, le=100),
+    ):
+        return page(list(terms_of(current(store)).values()), skip, limit)
 
     @router.get("/ontology/terms/{id}", response_model=Term)
-    def get(id: str):
-        term = terms_of(ontology()).get(id)
+    def get(id: str, store: Workspace):
+        term = terms_of(current(store)).get(id)
         if not term:
             raise StoreError(404, "unknown_term", "Term not found.")
         return term
 
     @router.get("/ontology/relationships", response_model=Page[Relationship])
-    def relationships(skip: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=100)):
-        doc = ontology()
+    def relationships(
+        store: Workspace,
+        skip: int = Query(0, ge=0),
+        limit: int = Query(50, ge=1, le=100),
+    ):
+        doc = current(store)
         edges = []
         for layer, field in (
             ("data_layer", "foreign_keys"),
@@ -70,9 +85,9 @@ def ontology_router(store: Store, engine: Engine):
         return page(edges, skip, limit)
 
     @router.post("/search", response_model=Page[Term])
-    def search(body: Search):
-        job = published()
-        terms = terms_of(document(job))
+    def search(body: Search, store: Workspace):
+        job = published(store)
+        terms = terms_of(document(store, job))
         (result,) = engine.query(job, "search", query=body.query, limit=body.limit)
         return page([terms[k] for k in result["ids"]], 0, body.limit)
 
@@ -102,8 +117,8 @@ def ontology_router(store: Store, engine: Engine):
             200: {"content": {"text/event-stream": {"schema": {"type": "string"}}}}
         },
     )
-    def ask(body: Question):
-        job = published()
+    def ask(body: Question, store: Workspace):
+        job = published(store)
         if body.stream:
             return StreamingResponse(
                 sse(job, body.question), media_type="text/event-stream"
@@ -127,7 +142,7 @@ def ontology_router(store: Store, engine: Engine):
             }
         },
     )
-    def export(body: Export | None = None):
+    def export(store: Workspace, body: Export | None = None):
         native = store.export(body.digest if body else None)
         return Response(
             native,

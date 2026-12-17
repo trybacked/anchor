@@ -4,7 +4,14 @@ import os
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+from cryptography.fernet import Fernet
 from psycopg.conninfo import make_conninfo
+
+_FERNET_HELP = (
+    "ANCHOR_ENCRYPTION_KEY must be a Fernet key (44 characters, url-safe base64). "
+    'Generate with: python -c "from cryptography.fernet import Fernet; '
+    'print(Fernet.generate_key().decode())"'
+)
 
 _POSTGRES_HELP = (
     "Set DATABASE_URL, or POSTGRES_HOST with POSTGRES_USER and POSTGRES_DB "
@@ -68,19 +75,31 @@ def workspace_dsn(root: Path) -> str:
     )
 
 
-def workspace_secrets(root: Path) -> tuple[bytes, str]:
+def _validate_fernet(raw: bytes) -> bytes:
+    try:
+        Fernet(raw)
+    except ValueError as exc:
+        raise RuntimeError(_FERNET_HELP) from exc
+    return raw
+
+
+def workspace_secrets(
+    root: Path, *, require_api_key: bool = True
+) -> tuple[bytes, str | None]:
     key_path = root / "encryption_key"
     if key_path.is_file():
-        encryption_key = key_path.read_bytes().strip()
+        encryption_key = _validate_fernet(key_path.read_bytes().strip())
     else:
         text = os.getenv("ANCHOR_ENCRYPTION_KEY")
         if not text:
             raise RuntimeError(
                 f"Set ANCHOR_ENCRYPTION_KEY or mount {key_path} under ANCHOR_SECRETS_DIR."
             )
-        encryption_key = text.strip().encode("ascii")
+        encryption_key = _validate_fernet(text.strip().encode("ascii"))
 
     api_key = _optional_file(root, "api_key") or os.getenv("ANCHOR_API_KEY")
+    if not api_key and not require_api_key:
+        return encryption_key, None
     if not api_key:
         raise RuntimeError(
             f"Set ANCHOR_API_KEY or mount {root / 'api_key'} under ANCHOR_SECRETS_DIR."

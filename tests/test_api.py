@@ -72,6 +72,17 @@ def test_runtime_contract_and_private_logs(api, monkeypatch, capsys):
         assert record["time_to_headers_ms"] >= 0
 
 
+def test_initialization_rejects_invalid_fernet(monkeypatch):
+    monkeypatch.setenv(
+        "DATABASE_URL",
+        "postgresql://rail:secret@metadata.internal:5432/anchor",
+    )
+    monkeypatch.setenv("ANCHOR_API_KEY", "anchor_local_" + secrets.token_urlsafe(32))
+    monkeypatch.setenv("ANCHOR_ENCRYPTION_KEY", "not-a-fernet-key")
+    with pytest.raises(RuntimeError, match="Fernet"):
+        application()
+
+
 def test_initialization_from_database_url(monkeypatch):
     monkeypatch.delenv("POSTGRES_HOST", raising=False)
     monkeypatch.delenv("PGHOST", raising=False)
@@ -140,7 +151,7 @@ def test_auth_and_schema(api):
 def test_mock_engine_lifecycle(api, monkeypatch, dsn):
     client, store, engine = api
 
-    def metadata(url):
+    def metadata(url, allowed=None):
         return {"host": "demo", "database": "shop", "port": 5432, "engine_url": url}
 
     monkeypatch.setattr(source, "validate", metadata)

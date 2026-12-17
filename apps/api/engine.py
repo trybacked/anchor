@@ -154,7 +154,10 @@ class Engine:
         require_models()
         url = self.store.credential(job["source_id"])
         # Re-check grants and allowlist on each operation, including after redeploy.
-        checked = validate(urlsplit(url)._replace(query="").geturl())
+        checked = validate(
+            urlsplit(url)._replace(query="").geturl(),
+            self.store.allowed_sources(job["source_id"]),
+        )
         if checked["engine_url"] != url:
             raise StoreError(
                 409, "source_moved", "Source address changed. Re-register the source."
@@ -269,7 +272,7 @@ class Engine:
 
     def retire(self, db):
         rows = db.execute("""SELECT job_id::text FROM anchor_engine_databases
-            WHERE job_id IS DISTINCT FROM (SELECT published FROM anchor_workspace)
+            WHERE job_id NOT IN (SELECT published FROM anchor_workspace WHERE published IS NOT NULL)
             AND NOT EXISTS (SELECT FROM anchor_jobs WHERE id=job_id
                 AND status IN ('ingesting','compiling','validating'))""").fetchall()
         for (job_id,) in rows:

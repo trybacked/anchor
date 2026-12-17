@@ -1,5 +1,10 @@
-"""Transactional state for one Anchor workspace."""
+"""Transactional state for the tenants of one Anchor deployment.
 
+A Store is bound to one tenant and can only see that tenant's rows. The unbound
+system store belongs to the worker and the tenant administration endpoints.
+"""
+
+import secrets
 from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
@@ -7,12 +12,16 @@ from uuid import UUID, uuid4
 
 import psycopg
 from cryptography.fernet import Fernet, InvalidToken
+from psycopg import sql
 from psycopg.rows import dict_row
+
+DEFAULT_TENANT = UUID(int=0)
 
 _SOURCE = "id::text, host, port, database, 'connected' AS status"
 _JOB = "id::text, source_id::text, status, error, digest"
 _ACTIVE = ("queued", "ingesting", "compiling", "validating")
 _PREVIOUS = {"compiling": "ingesting", "validating": "compiling", "ready": "validating"}
+_SCHEMA_LOCK = 74629302
 
 
 class StoreError(Exception):
@@ -35,58 +44,225 @@ def _required(row: dict | None) -> dict:
     return row
 
 
-def _lock_workspace(db):
-    # Serialize admission, deletion and pointer changes across API requests.
-    if not db.execute("SELECT singleton FROM anchor_workspace FOR UPDATE").fetchone():
-        raise StoreError(503, "missing_workspace", "Workspace is not initialized.")
-
-
-def _locked_job(db, id: str) -> dict:
-    return _required(
-        db.execute(
-            f"SELECT {_JOB} FROM anchor_jobs WHERE id = %s FOR UPDATE", (_uuid(id),)
-        ).fetchone()
-    )
-
-
 def _expect(job: dict, target: str):
     if job["status"] != _PREVIOUS.get(target):
         raise StoreError(409, "invalid_transition", "Build cannot enter this state.")
 
 
+def _digest(key: str) -> str:
+    return sha256(key.encode()).hexdigest()
+
+
+def _scope(alias: str = "") -> str:
+    """Restrict a statement to the bound tenant; the system store sees every tenant."""
+    column = f"{alias}.tenant_id" if alias else "tenant_id"
+    return f"(%(tenant)s::uuid IS NULL OR {column} = %(tenant)s)"
+
+
 class Store:
-    def __init__(self, dsn: str, key: bytes):
+    def __init__(
+        self,
+        dsn: str,
+        key: bytes,
+        *,
+        tenant: UUID | None = DEFAULT_TENANT,
+        role: str | None = None,
+    ):
+        """`role` is a non-owner database role. Switching to it makes the row-level
+        security policies binding, as a second barrier behind the explicit filters."""
         self._dsn = dsn
-        self._cipher = Fernet(key)
+        self._key = key
+        self._master = Fernet(key)
+        self._tenant = tenant
+        self._role = role
+
+    def scoped(self, tenant: UUID) -> "Store":
+        return Store(self._dsn, self._key, tenant=tenant, role=self._role)
+
+    def system(self) -> "Store":
+        return Store(self._dsn, self._key, tenant=None, role=self._role)
+
+    @property
+    def tenant(self) -> UUID:
+        if self._tenant is None:
+            raise StoreError(500, "tenant_required", "Operation needs a tenant.")
+        return self._tenant
 
     @contextmanager
-    def _transaction(self):
+    def _transaction(self, *, scoped: bool = True):
         try:
             with psycopg.connect(self._dsn, row_factory=dict_row) as db:
+                if scoped and self._tenant is not None:
+                    db.execute(
+                        "SELECT set_config('app.tenant_id', %s, true)",
+                        (str(self._tenant),),
+                    )
+                    if self._role:
+                        db.execute(
+                            sql.SQL("SET LOCAL ROLE {}").format(
+                                sql.Identifier(self._role)
+                            )
+                        )
                 yield db
         except psycopg.Error:
             raise StoreError(
                 503, "store_unavailable", "Workspace unavailable."
             ) from None
 
+    def _run(self, db, statement: str, **params):
+        return db.execute(statement, {"tenant": self._tenant, **params})
+
+    def _locked_job(self, db, id: str) -> dict:
+        return _required(
+            self._run(
+                db,
+                f"SELECT {_JOB} FROM anchor_jobs WHERE id = %(id)s AND {_scope()} FOR UPDATE",
+                id=_uuid(id),
+            ).fetchone()
+        )
+
+    def _lock_workspace(self, db, tenant: UUID):
+        # Serialize admission, deletion and pointer changes within one tenant.
+        if not db.execute(
+            "SELECT 1 FROM anchor_workspace WHERE tenant_id = %s FOR UPDATE", (tenant,)
+        ).fetchone():
+            raise StoreError(503, "missing_workspace", "Workspace is not initialized.")
+
+    def _cipher(self, tenant: UUID) -> Fernet:
+        with self._transaction(scoped=False) as db:
+            row = _required(
+                db.execute(
+                    "SELECT data_key FROM anchor_tenants WHERE id = %s", (tenant,)
+                ).fetchone()
+            )
+        if row["data_key"] is None:
+            return self._master
+        return Fernet(self._master.decrypt(bytes(row["data_key"])))
+
     def migrate(self) -> None:
         schema = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
-        with self._transaction() as db:
+        with self._transaction(scoped=False) as db:
+            # Replicas start together; DDL must not interleave.
+            db.execute("SELECT pg_advisory_xact_lock(%s)", (_SCHEMA_LOCK,))
             db.execute(schema)
+            if self._role:
+                db.execute(
+                    sql.SQL(
+                        "GRANT SELECT, INSERT, UPDATE, DELETE ON anchor_sources, anchor_jobs, "
+                        "anchor_snapshots, anchor_workspace TO {}"
+                    ).format(sql.Identifier(self._role))
+                )
+
+    # Tenant administration. Only the system store may call these.
+
+    def create_tenant(self, name: str, allowed_sources: list[str]) -> dict:
+        tenant, api_key = uuid4(), "anchor_" + secrets.token_hex(32)
+        data_key = self._master.encrypt(Fernet.generate_key())
+        with self._transaction(scoped=False) as db:
+            db.execute(
+                """INSERT INTO anchor_tenants (id, name, key_digest, data_key, allowed_sources)
+                   VALUES (%s, %s, %s, %s, %s)""",
+                (
+                    tenant,
+                    name,
+                    _digest(api_key),
+                    data_key,
+                    [s.lower() for s in allowed_sources],
+                ),
+            )
+            db.execute(
+                "INSERT INTO anchor_workspace (tenant_id) VALUES (%s)", (tenant,)
+            )
+        return {"id": str(tenant), "name": name, "api_key": api_key}
+
+    def tenant_for_key(self, key: str) -> UUID | None:
+        with self._transaction(scoped=False) as db:
+            row = db.execute(
+                "SELECT id FROM anchor_tenants WHERE key_digest = %s", (_digest(key),)
+            ).fetchone()
+        return row["id"] if row else None
+
+    def rotate_tenant_key(self, id: str) -> str:
+        api_key = "anchor_" + secrets.token_hex(32)
+        with self._transaction(scoped=False) as db:
+            _required(
+                db.execute(
+                    "UPDATE anchor_tenants SET key_digest = %s WHERE id = %s AND key_digest IS NOT NULL RETURNING id",
+                    (_digest(api_key), _uuid(id)),
+                ).fetchone()
+            )
+        return api_key
+
+    def set_allowed_sources(self, id: str, allowed_sources: list[str]) -> None:
+        with self._transaction(scoped=False) as db:
+            _required(
+                db.execute(
+                    "UPDATE anchor_tenants SET allowed_sources = %s WHERE id = %s AND key_digest IS NOT NULL RETURNING id",
+                    ([s.lower() for s in allowed_sources], _uuid(id)),
+                ).fetchone()
+            )
+
+    def delete_tenant(self, id: str) -> None:
+        tenant = _uuid(id)
+        with self._transaction(scoped=False) as db:
+            _required(
+                db.execute(
+                    "SELECT 1 FROM anchor_workspace WHERE tenant_id = %s FOR UPDATE",
+                    (tenant,),
+                ).fetchone()
+            )
+            if db.execute(
+                "SELECT 1 FROM anchor_jobs WHERE tenant_id = %s AND status = ANY(%s)",
+                (tenant, list(_ACTIVE)),
+            ).fetchone():
+                raise StoreError(409, "build_active", "Tenant has an active build.")
+            _required(
+                db.execute(
+                    "DELETE FROM anchor_tenants WHERE id = %s AND key_digest IS NOT NULL RETURNING id",
+                    (tenant,),
+                ).fetchone()
+            )
+
+    def allowed_sources(self, source_id: str | None = None) -> list[str] | None:
+        """The tenant's allowlist; None defers to the deployment-wide setting."""
+        with self._transaction(scoped=False) as db:
+            if source_id is None:
+                row = db.execute(
+                    "SELECT allowed_sources FROM anchor_tenants WHERE id = %s",
+                    (self.tenant,),
+                ).fetchone()
+            else:
+                row = self._run(
+                    db,
+                    f"""SELECT t.allowed_sources FROM anchor_sources s
+                        JOIN anchor_tenants t ON t.id = s.tenant_id
+                        WHERE s.id = %(id)s AND {_scope("s")}""",
+                    id=_uuid(source_id),
+                ).fetchone()
+        return _required(row)["allowed_sources"]
+
+    # Workspace operations, scoped to the bound tenant.
 
     def connect(self, metadata: dict, *, single: bool = False) -> dict:
-        encrypted = self._cipher.encrypt(metadata["engine_url"].encode())
+        tenant = self.tenant
+        encrypted = self._cipher(tenant).encrypt(metadata["engine_url"].encode())
         with self._transaction() as db:
-            _lock_workspace(db)
-            if single and db.execute("SELECT 1 FROM anchor_sources").fetchone():
+            self._lock_workspace(db, tenant)
+            if (
+                single
+                and self._run(
+                    db, f"SELECT 1 FROM anchor_sources WHERE {_scope()}"
+                ).fetchone()
+            ):
                 raise StoreError(
                     409, "source_exists", "This workspace already has a source."
                 )
             return db.execute(
-                f"""INSERT INTO anchor_sources (id, host, port, database, credential)
-                    VALUES (%s, %s, %s, %s, %s) RETURNING {_SOURCE}""",
+                f"""INSERT INTO anchor_sources (id, tenant_id, host, port, database, credential)
+                    VALUES (%s, %s, %s, %s, %s, %s) RETURNING {_SOURCE}""",
                 (
                     uuid4(),
+                    tenant,
                     metadata["host"],
                     metadata["port"],
                     metadata["database"],
@@ -96,28 +272,35 @@ class Store:
 
     def sources(self) -> list[dict]:
         with self._transaction() as db:
-            return db.execute(
-                f"SELECT {_SOURCE} FROM anchor_sources ORDER BY id"
+            return self._run(
+                db, f"SELECT {_SOURCE} FROM anchor_sources WHERE {_scope()} ORDER BY id"
             ).fetchall()
 
     def source(self, id: str) -> dict:
         with self._transaction() as db:
             return _required(
-                db.execute(
-                    f"SELECT {_SOURCE} FROM anchor_sources WHERE id = %s", (_uuid(id),)
+                self._run(
+                    db,
+                    f"SELECT {_SOURCE} FROM anchor_sources WHERE id = %(id)s AND {_scope()}",
+                    id=_uuid(id),
                 ).fetchone()
             )
 
     def credential(self, source_id: str) -> str:
         with self._transaction() as db:
             row = _required(
-                db.execute(
-                    "SELECT credential FROM anchor_sources WHERE id = %s",
-                    (_uuid(source_id),),
+                self._run(
+                    db,
+                    f"SELECT credential, tenant_id FROM anchor_sources WHERE id = %(id)s AND {_scope()}",
+                    id=_uuid(source_id),
                 ).fetchone()
             )
         try:
-            return self._cipher.decrypt(row["credential"]).decode()
+            return (
+                self._cipher(row["tenant_id"])
+                .decrypt(bytes(row["credential"]))
+                .decode()
+            )
         except (InvalidToken, UnicodeError):
             raise StoreError(
                 500, "credential_error", "Cannot decrypt source credential."
@@ -126,16 +309,19 @@ class Store:
     def remove(self, id: str) -> None:
         source_id = _uuid(id)
         with self._transaction() as db:
-            _lock_workspace(db)
-            if db.execute(
-                "SELECT 1 FROM anchor_jobs WHERE source_id = %s AND status = ANY(%s)",
-                (source_id, list(_ACTIVE)),
+            self._lock_workspace(db, self.tenant)
+            if self._run(
+                db,
+                f"SELECT 1 FROM anchor_jobs WHERE source_id = %(id)s AND status = ANY(%(active)s) AND {_scope()}",
+                id=source_id,
+                active=list(_ACTIVE),
             ).fetchone():
                 raise StoreError(409, "source_busy", "Source has an active build.")
             _required(
-                db.execute(
-                    "DELETE FROM anchor_sources WHERE id = %s RETURNING id",
-                    (source_id,),
+                self._run(
+                    db,
+                    f"DELETE FROM anchor_sources WHERE id = %(id)s AND {_scope()} RETURNING id",
+                    id=source_id,
                 ).fetchone()
             )
 
@@ -145,11 +331,14 @@ class Store:
             not key.strip() or len(key.encode()) > 1024 or "\0" in key
         ):
             raise StoreError(400, "invalid_key", "Invalid idempotency key.")
+        tenant = self.tenant
         with self._transaction() as db:
-            _lock_workspace(db)
+            self._lock_workspace(db, tenant)
             if key is not None:
-                existing = db.execute(
-                    f"SELECT {_JOB} FROM anchor_jobs WHERE idempotency_key = %s", (key,)
+                existing = self._run(
+                    db,
+                    f"SELECT {_JOB} FROM anchor_jobs WHERE idempotency_key = %(key)s AND {_scope()}",
+                    key=key,
                 ).fetchone()
                 if existing:
                     if existing["source_id"] != str(source):
@@ -158,31 +347,37 @@ class Store:
                         )
                     return existing
             _required(
-                db.execute(
-                    "SELECT id FROM anchor_sources WHERE id = %s", (source,)
+                self._run(
+                    db,
+                    f"SELECT id FROM anchor_sources WHERE id = %(id)s AND {_scope()}",
+                    id=source,
                 ).fetchone()
             )
-            if db.execute(
-                "SELECT 1 FROM anchor_jobs WHERE status = ANY(%s)", (list(_ACTIVE),)
+            if self._run(
+                db,
+                f"SELECT 1 FROM anchor_jobs WHERE status = ANY(%(active)s) AND {_scope()}",
+                active=list(_ACTIVE),
             ).fetchone():
                 raise StoreError(409, "build_active", "A build is already active.")
             return db.execute(
-                f"""INSERT INTO anchor_jobs (id, source_id, idempotency_key, status)
-                    VALUES (%s, %s, %s, 'queued') RETURNING {_JOB}""",
-                (uuid4(), source, key),
+                f"""INSERT INTO anchor_jobs (id, tenant_id, source_id, idempotency_key, status)
+                    VALUES (%s, %s, %s, %s, 'queued') RETURNING {_JOB}""",
+                (uuid4(), tenant, source, key),
             ).fetchone()
 
     def job(self, id: str) -> dict:
         with self._transaction() as db:
             return _required(
-                db.execute(
-                    f"SELECT {_JOB} FROM anchor_jobs WHERE id = %s", (_uuid(id),)
+                self._run(
+                    db,
+                    f"SELECT {_JOB} FROM anchor_jobs WHERE id = %(id)s AND {_scope()}",
+                    id=_uuid(id),
                 ).fetchone()
             )
 
     def cancel(self, id: str) -> dict:
         with self._transaction() as db:
-            job = _locked_job(db, id)
+            job = self._locked_job(db, id)
             if job["status"] not in _ACTIVE:
                 return job
             return db.execute(
@@ -190,22 +385,30 @@ class Store:
                 (_uuid(id),),
             ).fetchone()
 
+    # Worker operations. Run them on the system store to serve every tenant.
+
     def recover(self) -> None:
         with self._transaction() as db:
-            db.execute(
-                """UPDATE anchor_jobs SET status = 'failed', error = 'Build interrupted.'
-                   WHERE status IN ('ingesting', 'compiling', 'validating')"""
+            self._run(
+                db,
+                f"""UPDATE anchor_jobs SET status = 'failed', error = 'Build interrupted.'
+                    WHERE status IN ('ingesting', 'compiling', 'validating') AND {_scope()}""",
             )
 
     def claim(self) -> dict | None:
+        """Oldest queued build first, so one busy tenant cannot starve the others."""
         with self._transaction() as db:
-            return db.execute(
-                f"UPDATE anchor_jobs SET status = 'ingesting' WHERE status = 'queued' RETURNING {_JOB}"
+            return self._run(
+                db,
+                f"""UPDATE anchor_jobs SET status = 'ingesting' WHERE id = (
+                        SELECT id FROM anchor_jobs WHERE status = 'queued' AND {_scope()}
+                        ORDER BY created_at, id LIMIT 1 FOR UPDATE SKIP LOCKED
+                    ) RETURNING {_JOB}""",
             ).fetchone()
 
     def advance(self, id: str, status: str) -> dict:
         with self._transaction() as db:
-            job = _locked_job(db, id)
+            job = self._locked_job(db, id)
             if status == "ready":
                 raise StoreError(
                     409, "invalid_transition", "Publish a snapshot to finish."
@@ -219,48 +422,68 @@ class Store:
     def fail(self, id: str, error: str) -> None:
         """Accept only public worker messages; late failures cannot undo cancellation."""
         with self._transaction() as db:
-            db.execute(
-                """UPDATE anchor_jobs SET status = 'failed', error = %s
-                   WHERE id = %s AND status = ANY(%s)""",
-                (error, _uuid(id), list(_ACTIVE)),
+            self._run(
+                db,
+                f"""UPDATE anchor_jobs SET status = 'failed', error = %(error)s
+                    WHERE id = %(id)s AND status = ANY(%(active)s) AND {_scope()}""",
+                error=error,
+                id=_uuid(id),
+                active=list(_ACTIVE),
             )
 
     def publish(self, id: str, native: bytes) -> dict:
         digest = sha256(native).hexdigest()
         job_id = _uuid(id)
         with self._transaction() as db:
-            _lock_workspace(db)
-            _expect(_locked_job(db, id), "ready")
+            tenant = _required(
+                self._run(
+                    db,
+                    f"SELECT tenant_id FROM anchor_jobs WHERE id = %(id)s AND {_scope()}",
+                    id=job_id,
+                ).fetchone()
+            )["tenant_id"]
+            self._lock_workspace(db, tenant)
+            _expect(self._locked_job(db, id), "ready")
             db.execute(
-                "INSERT INTO anchor_snapshots (job_id, native) VALUES (%s, %s)",
-                (job_id, native),
+                "INSERT INTO anchor_snapshots (job_id, tenant_id, native) VALUES (%s, %s, %s)",
+                (job_id, tenant, native),
             )
             job = db.execute(
                 f"""UPDATE anchor_jobs SET status = 'ready', digest = %s
                     WHERE id = %s RETURNING {_JOB}""",
                 (digest, job_id),
             ).fetchone()
-            db.execute("UPDATE anchor_workspace SET published = %s", (job_id,))
+            db.execute(
+                "UPDATE anchor_workspace SET published = %s WHERE tenant_id = %s",
+                (job_id, tenant),
+            )
             return job
 
     def current(self) -> dict | None:
         with self._transaction() as db:
-            return db.execute(
-                f"SELECT {_JOB} FROM anchor_jobs JOIN anchor_workspace ON id = published"
+            return self._run(
+                db,
+                f"""SELECT {_JOB} FROM anchor_jobs j
+                    JOIN anchor_workspace w ON w.published = j.id
+                    WHERE {_scope("w")}""",
             ).fetchone()
 
     def export(self, digest: str | None = None) -> bytes:
         with self._transaction() as db:
             row = _required(
-                db.execute(
-                    """SELECT native, digest FROM anchor_snapshots JOIN anchor_jobs ON job_id = id
-                   WHERE CASE WHEN %s::text IS NULL THEN id = (SELECT published FROM anchor_workspace)
-                              ELSE digest = %s END LIMIT 1""",
-                    (digest, digest),
+                self._run(
+                    db,
+                    f"""SELECT native, digest FROM anchor_snapshots s JOIN anchor_jobs j ON j.id = s.job_id
+                        WHERE {_scope("j")}
+                          AND CASE WHEN %(digest)s::text IS NULL
+                                   THEN j.id = (SELECT published FROM anchor_workspace w WHERE w.tenant_id = j.tenant_id)
+                                   ELSE j.digest = %(digest)s END
+                        LIMIT 1""",
+                    digest=digest,
                 ).fetchone()
             )
-        if sha256(row["native"]).hexdigest() != row["digest"]:
+        if sha256(bytes(row["native"])).hexdigest() != row["digest"]:
             raise StoreError(
                 500, "snapshot_corrupt", "Snapshot integrity check failed."
             )
-        return row["native"]
+        return bytes(row["native"])
