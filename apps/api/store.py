@@ -155,13 +155,21 @@ class Store:
 
     # Tenant administration. Only the system store may call these.
 
-    def create_tenant(self, name: str, allowed_sources: list[str]) -> dict:
-        tenant, api_key = uuid4(), "anchor_" + secrets.token_hex(32)
+    def create_tenant(
+        self, name: str, allowed_sources: list[str], id: UUID | None = None
+    ) -> dict:
+        """Naming the tenant makes the call repeatable: a known tenant keeps its data,
+        gets a fresh key and the new allowlist."""
+        tenant, api_key = id or uuid4(), "anchor_" + secrets.token_hex(32)
         data_key = self._master.encrypt(Fernet.generate_key())
         with self._transaction(scoped=False) as db:
-            db.execute(
+            created = db.execute(
                 """INSERT INTO anchor_tenants (id, name, key_digest, data_key, allowed_sources)
-                   VALUES (%s, %s, %s, %s, %s)""",
+                   VALUES (%s, %s, %s, %s, %s)
+                   ON CONFLICT (id) DO UPDATE SET key_digest = excluded.key_digest,
+                       allowed_sources = excluded.allowed_sources
+                       WHERE anchor_tenants.key_digest IS NOT NULL
+                   RETURNING id""",
                 (
                     tenant,
                     name,
@@ -169,9 +177,12 @@ class Store:
                     data_key,
                     [s.lower() for s in allowed_sources],
                 ),
-            )
+            ).fetchone()
+            if not created:
+                raise StoreError(409, "reserved_tenant", "Tenant id is reserved.")
             db.execute(
-                "INSERT INTO anchor_workspace (tenant_id) VALUES (%s)", (tenant,)
+                "INSERT INTO anchor_workspace (tenant_id) VALUES (%s) ON CONFLICT DO NOTHING",
+                (tenant,),
             )
         return {"id": str(tenant), "name": name, "api_key": api_key}
 

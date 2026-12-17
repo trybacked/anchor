@@ -275,6 +275,31 @@ def test_key_rotation_and_tenant_deletion(api, dsn, monkeypatch):
         )
 
 
+def test_naming_a_tenant_makes_creation_repeatable(api):
+    client, _, _ = api
+    admin = {"Authorization": "Bearer " + ADMIN}
+    tenant_id = str(UUID(int=7))
+    body = {"id": tenant_id, "name": "project", "allowed_sources": ["demo:5432"]}
+    first = client.post("/v1/admin/tenants", json=body, headers=admin).json()
+    headers = {"Authorization": "Bearer " + first["api_key"]}
+    sid = client.post(
+        "/v1/sources", json={"url": "postgresql://u:p@demo/shop"}, headers=headers
+    ).json()["id"]
+    second = client.post("/v1/admin/tenants", json=body, headers=admin).json()
+    assert second["id"] == tenant_id and second["api_key"] != first["api_key"]
+    assert client.get("/v1/sources", headers=headers).status_code == 401
+    renewed = {"Authorization": "Bearer " + second["api_key"]}
+    # Data and its encryption key survive the repeat.
+    assert [
+        s["id"] for s in client.get("/v1/sources", headers=renewed).json()["items"]
+    ] == [sid]
+    reserved = {**body, "id": str(DEFAULT_TENANT)}
+    assert (
+        client.post("/v1/admin/tenants", json=reserved, headers=admin).status_code
+        == 409
+    )
+
+
 def test_admin_surface_is_private(api):
     client, _, _ = api
     assert not any(

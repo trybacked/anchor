@@ -2,6 +2,7 @@
 
 import secrets
 from typing import Annotated
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -15,6 +16,8 @@ Endpoint = Annotated[str, Field(pattern=r"^[A-Za-z0-9.\-]{1,253}:[1-9][0-9]{0,4}
 class Tenant(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    # Supplying the id makes creation repeatable for the same tenant.
+    id: UUID | None = None
     name: Annotated[str, Field(min_length=1, max_length=100)]
     # Exact host:port endpoints. Empty means the tenant cannot register any source.
     allowed_sources: list[Endpoint] = []
@@ -49,7 +52,7 @@ def admin_router(store: Store, admin_key: str) -> APIRouter:
 
     @router.post("/tenants", status_code=201)
     def create(body: Tenant):
-        return system.create_tenant(body.name, body.allowed_sources)
+        return system.create_tenant(body.name, body.allowed_sources, body.id)
 
     @router.put("/tenants/{id}/allowed-sources", status_code=204)
     def allow(id: str, body: Allowlist):
