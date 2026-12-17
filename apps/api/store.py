@@ -4,6 +4,7 @@ A Store is bound to one tenant and can only see that tenant's rows. The unbound
 system store belongs to the worker and the tenant administration endpoints.
 """
 
+import json
 import secrets
 from contextlib import contextmanager
 from hashlib import sha256
@@ -259,6 +260,38 @@ class Store:
                     id=_uuid(source_id),
                 ).fetchone()
         return _required(row)["allowed_sources"]
+
+    def set_models(self, id: str, models: dict[str, str]) -> None:
+        tenant = _uuid(id)
+        sealed = self._cipher(tenant).encrypt(json.dumps(models).encode())
+        with self._transaction(scoped=False) as db:
+            _required(
+                db.execute(
+                    "UPDATE anchor_tenants SET models = %s WHERE id = %s AND key_digest IS NOT NULL RETURNING id",
+                    (sealed, tenant),
+                ).fetchone()
+            )
+
+    def model_environment(self, source_id: str | None = None) -> dict[str, str] | None:
+        """The tenant's model settings; None defers to the process environment."""
+        with self._transaction(scoped=False) as db:
+            if source_id is None:
+                row = db.execute(
+                    "SELECT id, models FROM anchor_tenants WHERE id = %s",
+                    (self.tenant,),
+                ).fetchone()
+            else:
+                row = self._run(
+                    db,
+                    f"""SELECT t.id, t.models FROM anchor_sources s
+                        JOIN anchor_tenants t ON t.id = s.tenant_id
+                        WHERE s.id = %(id)s AND {_scope("s")}""",
+                    id=_uuid(source_id),
+                ).fetchone()
+        row = _required(row)
+        if row["models"] is None:
+            return None
+        return json.loads(self._cipher(row["id"]).decrypt(bytes(row["models"])))
 
     # Workspace operations, scoped to the bound tenant.
 

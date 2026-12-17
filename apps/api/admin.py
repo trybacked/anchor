@@ -8,9 +8,15 @@ from fastapi import APIRouter, Depends, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
+from .provider_settings import MODEL_VARIABLE
 from .store import Store, StoreError
 
 Endpoint = Annotated[str, Field(pattern=r"^[A-Za-z0-9.\-]{1,253}:[1-9][0-9]{0,4}$")]
+# Only the variables the engine reads to reach a provider can be set per tenant.
+ModelSettings = dict[
+    Annotated[str, Field(pattern=MODEL_VARIABLE.pattern)],
+    Annotated[str, Field(max_length=2048)],
+]
 
 
 class Tenant(BaseModel):
@@ -21,6 +27,8 @@ class Tenant(BaseModel):
     name: Annotated[str, Field(min_length=1, max_length=100)]
     # Exact host:port endpoints. Empty means the tenant cannot register any source.
     allowed_sources: list[Endpoint] = []
+    # Provider settings for this tenant. Omitted leaves them unchanged.
+    models: ModelSettings | None = None
 
 
 class Allowlist(BaseModel):
@@ -52,7 +60,15 @@ def admin_router(store: Store, admin_key: str) -> APIRouter:
 
     @router.post("/tenants", status_code=201)
     def create(body: Tenant):
-        return system.create_tenant(body.name, body.allowed_sources, body.id)
+        tenant = system.create_tenant(body.name, body.allowed_sources, body.id)
+        if body.models is not None:
+            system.set_models(tenant["id"], body.models)
+        return tenant
+
+    @router.put("/tenants/{id}/models", status_code=204)
+    def configure(id: str, body: ModelSettings):
+        system.set_models(id, body)
+        return Response(status_code=204)
 
     @router.put("/tenants/{id}/allowed-sources", status_code=204)
     def allow(id: str, body: Allowlist):

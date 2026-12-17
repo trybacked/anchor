@@ -17,7 +17,7 @@ from starlette.exceptions import HTTPException
 from . import source
 from .admin import admin_router
 from .contract import VERSION, describe
-from .engine import Engine, _limit, require_models
+from .engine import Engine, _limit
 from .models import (
     Build,
     BuildRequest,
@@ -29,6 +29,7 @@ from .models import (
     Source,
 )
 from .ontology import ontology_router, page
+from .provider_settings import require_models, settings
 from .runtime_env import workspace_dsn, workspace_secrets
 from .store import Store, StoreError
 from .tenancy import MultiTenant, SingleTenant, Tenancy
@@ -186,7 +187,7 @@ def create_app(
         store: Workspace,
         idempotency_key: str | None = Header(None),
     ):
-        require_models()
+        require_models(settings(store))
         return store.enqueue(body.source_id, idempotency_key)
 
     @api.get("/builds/{id}", response_model=Build)

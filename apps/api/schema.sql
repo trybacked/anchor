@@ -10,8 +10,11 @@ CREATE TABLE IF NOT EXISTS anchor_tenants (
     data_key bytea,
     -- Exact host:port endpoints this tenant may register. NULL defers to ANCHOR_ALLOWED_SOURCES.
     allowed_sources text[],
+    -- Encrypted JSON of this tenant's model environment. NULL defers to the process environment.
+    models bytea,
     created_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE anchor_tenants ADD COLUMN IF NOT EXISTS models bytea;
 INSERT INTO anchor_tenants (id, name)
     VALUES ('00000000-0000-0000-0000-000000000000', 'default') ON CONFLICT DO NOTHING;
 

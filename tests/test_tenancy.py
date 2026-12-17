@@ -1,7 +1,7 @@
 """Many tenants share one control database, one API pool and one worker."""
 
 import secrets
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import psycopg
 import pytest
@@ -364,3 +364,70 @@ def test_legacy_single_workspace_database_upgrades_in_place(tmp_path_factory):
         assert store.scoped(UUID(other["id"])).sources() == []
     finally:
         instance.cleanup()
+
+
+def test_model_settings_are_per_tenant(api, dsn, monkeypatch):
+    client, _, engine = api
+    monkeypatch.setattr(engine, "dsn", "host=h port=5 user=u password=p dbname=d")
+    monkeypatch.setattr(
+        "apps.api.engine.validate",
+        lambda url, allowed=None: {"engine_url": url},
+    )
+    monkeypatch.setenv("ANCHOR_MODELS_ENABLED", "true")
+    monkeypatch.setenv("DEFAULT_MODELS_API_KEY", "operator-secret")
+    admin = {"Authorization": "Bearer " + ADMIN}
+    own = {
+        "ANCHOR_MODELS_ENABLED": "true",
+        **{
+            f"{role}_{field}": f"{role}-{field}"
+            for role in ("REASONING", "NON_REASONING", "EMBED", "RERANK")
+            for field in ("API_KEY", "ENDPOINT", "MODEL")
+        },
+    }
+    created = client.post(
+        "/v1/admin/tenants",
+        json={"name": "own", "allowed_sources": ["demo:5432"], "models": own},
+        headers=admin,
+    ).json()
+    _, plain = tenant(client, "plain")
+    sources = {}
+    for name, headers in (
+        ("own", {"Authorization": "Bearer " + created["api_key"]}),
+        ("plain", plain),
+    ):
+        sources[name] = client.post(
+            "/v1/sources", json={"url": "postgresql://u:p@demo/shop"}, headers=headers
+        ).json()["id"]
+
+    env = engine._environment({"id": str(uuid4()), "source_id": sources["own"]})
+    assert env["EMBED_MODEL"] == "EMBED-MODEL"
+    assert "DEFAULT_MODELS_API_KEY" not in env
+    # A tenant without settings of its own keeps using the deployment's.
+    assert engine._environment({"id": str(uuid4()), "source_id": sources["plain"]})[
+        "DEFAULT_MODELS_API_KEY"
+    ] == ("operator-secret")
+
+    with psycopg.connect(dsn) as db:
+        sealed = db.execute(
+            "SELECT models FROM anchor_tenants WHERE id = %s", (created["id"],)
+        ).fetchone()[0]
+    assert b"REASONING-API_KEY" not in bytes(sealed)
+
+    off = {"ANCHOR_MODELS_ENABLED": "false"}
+    assert (
+        client.put(
+            f"/v1/admin/tenants/{created['id']}/models", json=off, headers=admin
+        ).status_code
+        == 204
+    )
+    with pytest.raises(StoreError) as error:
+        engine._environment({"id": str(uuid4()), "source_id": sources["own"]})
+    assert error.value.code == "models_disabled"
+    assert (
+        client.put(
+            f"/v1/admin/tenants/{created['id']}/models",
+            json={"PATH": "/tmp"},
+            headers=admin,
+        ).status_code
+        == 422
+    )

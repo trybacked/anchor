@@ -25,8 +25,9 @@ Operator-only, hidden from the public contract.
 
 | Call | Effect |
 | --- | --- |
-| `POST /v1/admin/tenants` `{id?, name, allowed_sources}` | Create a tenant and return its key once. With a known `id` it keeps the data and issues a fresh key. |
+| `POST /v1/admin/tenants` `{id?, name, allowed_sources, models?}` | Create a tenant and return its key once. With a known `id` it keeps the data and issues a fresh key. |
 | `PUT /v1/admin/tenants/{id}/allowed-sources` | Replace the allowlist. |
+| `PUT /v1/admin/tenants/{id}/models` | Replace the tenant's provider settings (`ANCHOR_MODELS_ENABLED`, `<ROLE>_API_KEY`, `_ENDPOINT`, `_MODEL`). Stored encrypted. A tenant with settings never falls back to the operator's provider credentials; one without keeps using the process environment. |
 | `POST /v1/admin/tenants/{id}/key` | Rotate the key. |
 | `DELETE /v1/admin/tenants/{id}` | Delete the tenant and its rows. Refused while a build is active. |
 
