@@ -15,22 +15,13 @@ import psycopg
 from psycopg import sql
 from psycopg.conninfo import conninfo_to_dict
 
+from .provider_settings import MODEL_VARIABLE, require_models, settings
 from .source import validate
 from .store import Store, StoreError
 
 
 def database(job):
     return "anchor_build_" + UUID(job["id"]).hex
-
-
-def require_models():
-    if os.getenv("ANCHOR_MODELS_ENABLED") != "true" or not all(
-        os.getenv(f"{role}_API_KEY") or os.getenv("DEFAULT_MODELS_API_KEY")
-        for role in ("REASONING", "NON_REASONING", "EMBED", "RERANK")
-    ):
-        raise StoreError(
-            503, "models_disabled", "Configure providers and enable models first."
-        )
 
 
 def _limit(name, default, maximum):
@@ -47,6 +38,13 @@ def _check(deadline, cancelled):
         raise StoreError(409, "cancelled", "Operation cancelled.")
     if time.monotonic() >= deadline:
         raise StoreError(504, "engine_timeout", "Engine timed out.")
+
+
+def _stderr():
+    """Engine diagnostics stay hidden unless an operator opts in to debugging them."""
+    return (
+        None if os.getenv("ANCHOR_ENGINE_STDERR") == "inherit" else subprocess.DEVNULL
+    )
 
 
 def _kill(proc):
@@ -66,7 +64,7 @@ def _process(command, env, deadline, cancelled, *, pipes=False):
         command,
         stdin=stream,
         stdout=stream,
-        stderr=subprocess.DEVNULL,
+        stderr=_stderr(),
         start_new_session=os.name == "posix",
         env=env,
     ) as proc:
@@ -151,16 +149,32 @@ class Engine:
                     print(json.dumps(event), flush=True)
 
     def _environment(self, job):
-        require_models()
+        models = settings(self.store, job["source_id"])
+        require_models(models)
         url = self.store.credential(job["source_id"])
         # Re-check grants and allowlist on each operation, including after redeploy.
-        checked = validate(urlsplit(url)._replace(query="").geturl())
+        checked = validate(
+            urlsplit(url)._replace(query="").geturl(),
+            self.store.allowed_sources(job["source_id"]),
+        )
         if checked["engine_url"] != url:
             raise StoreError(
                 409, "source_moved", "Source address changed. Re-register the source."
             )
         config = conninfo_to_dict(self.dsn)
-        env = {k: v for k, v in os.environ.items() if not k.startswith("ANCHOR_") and v}
+        # A tenant's own settings replace, never extend, the operator's provider credentials.
+        own = models is not os.environ
+        env = {
+            k: v
+            for k, v in os.environ.items()
+            if not k.startswith("ANCHOR_")
+            and not (own and MODEL_VARIABLE.match(k))
+            and v
+        }
+        if own:
+            env.update(
+                {k: v for k, v in models.items() if k != "ANCHOR_MODELS_ENABLED"}
+            )
         return dict(
             env,
             POSTGRES_HOST=config["host"],
@@ -269,7 +283,7 @@ class Engine:
 
     def retire(self, db):
         rows = db.execute("""SELECT job_id::text FROM anchor_engine_databases
-            WHERE job_id IS DISTINCT FROM (SELECT published FROM anchor_workspace)
+            WHERE job_id NOT IN (SELECT published FROM anchor_workspace WHERE published IS NOT NULL)
             AND NOT EXISTS (SELECT FROM anchor_jobs WHERE id=job_id
                 AND status IN ('ingesting','compiling','validating'))""").fetchall()
         for (job_id,) in rows:

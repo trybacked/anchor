@@ -1,6 +1,5 @@
 import json
 import os
-import secrets
 import time
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
@@ -16,8 +15,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from starlette.exceptions import HTTPException
 
 from . import source
+from .admin import admin_router
 from .contract import VERSION, describe
-from .engine import Engine, _limit, require_models
+from .engine import Engine, _limit
 from .models import (
     Build,
     BuildRequest,
@@ -29,13 +29,22 @@ from .models import (
     Source,
 )
 from .ontology import ontology_router, page
+from .provider_settings import require_models, settings
 from .runtime_env import workspace_dsn, workspace_secrets
 from .store import Store, StoreError
+from .tenancy import MultiTenant, SingleTenant, Tenancy
 
 
-def create_app(store: Store, key: str, engine: Engine, *, worker=True):
-    if not key.startswith("anchor_") or len(key) < 32:
-        raise RuntimeError("Missing workspace key")
+def create_app(
+    store: Store,
+    key: str,
+    engine: Engine,
+    *,
+    worker=True,
+    tenancy: Tenancy | None = None,
+    admin_key: str | None = None,
+):
+    tenancy = tenancy or SingleTenant(store, key)
 
     shutdown = _limit("ANCHOR_SHUTDOWN_SECONDS", 15, 300)
     usage = os.getenv("ANCHOR_USAGE_LOGS") == "true"
@@ -114,20 +123,23 @@ def create_app(store: Store, key: str, engine: Engine, *, worker=True):
     async def http(request, exc):
         return failure(request, exc.status_code, "http_error", "Request rejected.")
 
-    def authorize(
+    def workspace(
         request: Request,
         credentials: Annotated[
             HTTPAuthorizationCredentials | None, Depends(HTTPBearer(auto_error=False))
         ],
-    ):
-        if (
-            len(request.headers.getlist("authorization")) != 1
-            or not credentials
-            or not secrets.compare_digest(
-                credentials.credentials.encode(), key.encode()
-            )
-        ):
+    ) -> Store:
+        """The store of the tenant that owns the presented key."""
+        scoped = (
+            tenancy.resolve(credentials.credentials)
+            if credentials and len(request.headers.getlist("authorization")) == 1
+            else None
+        )
+        if scoped is None:
             raise StoreError(401, "unauthorized", "Provide a valid workspace key.")
+        return scoped
+
+    Workspace = Annotated[Store, Depends(workspace)]
 
     @app.get("/v1/health")
     def health() -> Health:
@@ -135,7 +147,7 @@ def create_app(store: Store, key: str, engine: Engine, *, worker=True):
 
     api = APIRouter(
         prefix="/v1",
-        dependencies=[Depends(authorize)],
+        dependencies=[Depends(workspace)],
         responses={
             s: {"model": Failure}
             for s in (400, 401, 402, 403, 404, 409, 422, 429, 500, 502, 503, 504)
@@ -143,42 +155,53 @@ def create_app(store: Store, key: str, engine: Engine, *, worker=True):
     )
 
     @api.get("/readiness", response_model=Readiness)
-    def readiness():
+    def readiness(store: Workspace):
         current = store.current()
         return {"ready": bool(current), "build_id": current["id"] if current else None}
 
     @api.post("/sources", status_code=201, response_model=Source)
-    def connect(body: Connect):
-        return store.connect(source.validate(body.url.get_secret_value()), single=True)
+    def connect(body: Connect, store: Workspace):
+        checked = source.validate(body.url.get_secret_value(), store.allowed_sources())
+        return store.connect(checked, single=True)
 
     @api.get("/sources", response_model=Page[Source])
-    def sources(skip: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=100)):
+    def sources(
+        store: Workspace,
+        skip: int = Query(0, ge=0),
+        limit: int = Query(50, ge=1, le=100),
+    ):
         return page(store.sources(), skip, limit)
 
     @api.get("/sources/{id}", response_model=Source)
-    def get_source(id: str):
+    def get_source(id: str, store: Workspace):
         return store.source(id)
 
     @api.delete("/sources/{id}", status_code=204)
-    def remove(id: str):
+    def remove(id: str, store: Workspace):
         store.remove(id)
         return Response(status_code=204)
 
     @api.post("/builds", status_code=202, response_model=Build)
-    def build(body: BuildRequest, idempotency_key: str | None = Header(None)):
-        require_models()
+    def build(
+        body: BuildRequest,
+        store: Workspace,
+        idempotency_key: str | None = Header(None),
+    ):
+        require_models(settings(store))
         return store.enqueue(body.source_id, idempotency_key)
 
     @api.get("/builds/{id}", response_model=Build)
-    def status(id: str):
+    def status(id: str, store: Workspace):
         return store.job(id)
 
     @api.delete("/builds/{id}", response_model=Build)
-    def cancel(id: str):
+    def cancel(id: str, store: Workspace):
         return store.cancel(id)
 
-    api.include_router(ontology_router(store, engine))
+    api.include_router(ontology_router(engine, workspace))
     app.include_router(api)
+    if admin_key:
+        app.include_router(admin_router(store, admin_key))
     describe(app)
     return app
 
@@ -188,9 +211,18 @@ def application():
     if not root.is_absolute():
         raise RuntimeError("ANCHOR_SECRETS_DIR must be absolute.")
     dsn = workspace_dsn(root)
-    encryption_key, api_key = workspace_secrets(root)
-    store = Store(dsn, encryption_key)
-    return create_app(store, api_key, Engine(store, dsn))
+    multi = os.getenv("ANCHOR_MULTI_TENANT") == "true"
+    encryption_key, api_key = workspace_secrets(root, require_api_key=not multi)
+    store = Store(dsn, encryption_key, role=os.getenv("ANCHOR_APP_ROLE"))
+    engine = Engine(store.system(), dsn)
+    if not multi:
+        return create_app(store, api_key, engine)
+    admin_key = os.getenv("ANCHOR_ADMIN_KEY")
+    if not admin_key:
+        raise RuntimeError("Set ANCHOR_ADMIN_KEY to manage tenants.")
+    return create_app(
+        store, "", engine, tenancy=MultiTenant(store), admin_key=admin_key
+    )
 
 
 if __name__ == "__main__":

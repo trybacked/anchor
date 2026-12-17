@@ -1,5 +1,7 @@
 **
 !LICENSE
+!Dockerfile.gateway
+!railway.toml
 !apps/
 !apps/__init__.py
 !apps/api/

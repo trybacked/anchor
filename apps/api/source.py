@@ -3,6 +3,7 @@
 import os
 import re
 import socket
+from collections.abc import Iterable
 from ipaddress import ip_address
 from urllib.parse import quote, unquote, urlencode
 
@@ -72,12 +73,15 @@ FROM pg_roles me WHERE rolname = current_user
 """
 
 
-def _engine_url(match: re.Match, port: int) -> str:
+def _allowlist(allowed: Iterable[str] | None) -> set[str]:
+    """A tenant's own list wins; without one, the deployment-wide setting applies."""
+    if allowed is None:
+        allowed = os.getenv("ANCHOR_ALLOWED_SOURCES", "").split(",")
+    return {item.strip().lower() for item in allowed}
+
+
+def _engine_url(match: re.Match, port: int, allowed: set[str]) -> str:
     host = match["host"].lower()
-    allowed = {
-        item.strip().lower()
-        for item in os.getenv("ANCHOR_ALLOWED_SOURCES", "").split(",")
-    }
     if f"{host}:{port}" not in allowed:
         raise SourceError("Source endpoint is not allowed.")
 
@@ -98,7 +102,7 @@ def _engine_url(match: re.Match, port: int) -> str:
     )
 
 
-def validate(url: str) -> dict:
+def validate(url: str, allowed: Iterable[str] | None = None) -> dict:
     """Return source metadata. Encrypt engine_url immediately; never serialize it publicly."""
     match = _URI.fullmatch(url) if isinstance(url, str) and len(url) <= 4096 else None
     if not match or int(match["port"] or 5432) > 65535:
@@ -109,7 +113,7 @@ def validate(url: str) -> dict:
 
     port = int(match["port"] or 5432)
     try:
-        engine_url = _engine_url(match, port)
+        engine_url = _engine_url(match, port, _allowlist(allowed))
         options = "-c search_path=pg_catalog -c statement_timeout=5000"
         with psycopg.connect(engine_url, options=options) as conn:
             result = conn.execute(_CHECK).fetchone()
