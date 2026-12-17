@@ -49,10 +49,6 @@ def dsn(tmp_path_factory):
 
 @pytest.fixture
 def store(dsn):
-    with psycopg.connect(dsn, autocommit=True) as db:
-        db.execute(
-            f"DO $$ BEGIN CREATE ROLE {ROLE} NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$"
-        )
     store = Store(dsn, Fernet.generate_key(), role=ROLE)
     store.migrate()
     with psycopg.connect(dsn) as db:

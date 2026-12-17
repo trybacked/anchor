@@ -146,6 +146,14 @@ class Store:
             db.execute("SELECT pg_advisory_xact_lock(%s)", (_SCHEMA_LOCK,))
             db.execute(schema)
             if self._role:
+                if not db.execute(
+                    "SELECT 1 FROM pg_roles WHERE rolname = %s", (self._role,)
+                ).fetchone():
+                    db.execute(
+                        sql.SQL("CREATE ROLE {} NOLOGIN").format(
+                            sql.Identifier(self._role)
+                        )
+                    )
                 db.execute(
                     sql.SQL(
                         "GRANT SELECT, INSERT, UPDATE, DELETE ON anchor_sources, anchor_jobs, "
