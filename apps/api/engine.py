@@ -49,6 +49,11 @@ def _check(deadline, cancelled):
         raise StoreError(504, "engine_timeout", "Engine timed out.")
 
 
+def _stderr():
+    """Engine diagnostics stay hidden unless an operator opts in to debugging them."""
+    return None if os.getenv("ANCHOR_ENGINE_STDERR") == "inherit" else subprocess.DEVNULL
+
+
 def _kill(proc):
     with suppress(ProcessLookupError):
         if os.name == "posix":
@@ -66,7 +71,7 @@ def _process(command, env, deadline, cancelled, *, pipes=False):
         command,
         stdin=stream,
         stdout=stream,
-        stderr=subprocess.DEVNULL,
+        stderr=_stderr(),
         start_new_session=os.name == "posix",
         env=env,
     ) as proc:
