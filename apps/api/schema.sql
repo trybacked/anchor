@@ -12,9 +12,13 @@ CREATE TABLE IF NOT EXISTS anchor_tenants (
     allowed_sources text[],
     -- Encrypted JSON of this tenant's model environment. NULL defers to the process environment.
     models bytea,
+    -- How many sources the tenant may keep connected. The Cloud plan sets it.
+    max_sources integer NOT NULL DEFAULT 1 CHECK (max_sources BETWEEN 1 AND 100),
     created_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE anchor_tenants ADD COLUMN IF NOT EXISTS models bytea;
+ALTER TABLE anchor_tenants ADD COLUMN IF NOT EXISTS max_sources integer NOT NULL DEFAULT 1
+    CHECK (max_sources BETWEEN 1 AND 100);
 INSERT INTO anchor_tenants (id, name)
     VALUES ('00000000-0000-0000-0000-000000000000', 'default') ON CONFLICT DO NOTHING;
 
@@ -57,9 +61,14 @@ BEGIN
     END IF;
 END $$;
 
-CREATE TABLE IF NOT EXISTS anchor_workspace (
-    tenant_id uuid PRIMARY KEY,
-    published uuid REFERENCES anchor_snapshots ON DELETE SET NULL
+CREATE TABLE IF NOT EXISTS anchor_workspace (tenant_id uuid PRIMARY KEY);
+
+-- The build each source currently serves. A source without a row has nothing published.
+CREATE TABLE IF NOT EXISTS anchor_published (
+    tenant_id uuid NOT NULL,
+    source_id uuid NOT NULL REFERENCES anchor_sources ON DELETE CASCADE,
+    job_id uuid NOT NULL REFERENCES anchor_snapshots ON DELETE CASCADE,
+    PRIMARY KEY (tenant_id, source_id)
 );
 
 -- Existing rows belong to the default tenant. The default is dropped so an insert
@@ -68,7 +77,7 @@ DO $$
 DECLARE
     tenant_table text;
 BEGIN
-    FOREACH tenant_table IN ARRAY ARRAY['anchor_sources', 'anchor_jobs', 'anchor_snapshots', 'anchor_workspace']
+    FOREACH tenant_table IN ARRAY ARRAY['anchor_sources', 'anchor_jobs', 'anchor_snapshots', 'anchor_workspace', 'anchor_published']
     LOOP
         EXECUTE format(
             'ALTER TABLE %I ADD COLUMN IF NOT EXISTS tenant_id uuid NOT NULL '
@@ -90,6 +99,19 @@ END $$;
 
 INSERT INTO anchor_workspace (tenant_id)
     VALUES ('00000000-0000-0000-0000-000000000000') ON CONFLICT DO NOTHING;
+
+-- Workspaces kept one published build; it now belongs to its source.
+DO $$
+BEGIN
+    IF EXISTS (SELECT FROM information_schema.columns
+               WHERE table_schema = current_schema()
+                 AND table_name = 'anchor_workspace' AND column_name = 'published') THEN
+        INSERT INTO anchor_published (tenant_id, source_id, job_id)
+            SELECT w.tenant_id, j.source_id, j.id FROM anchor_workspace w
+            JOIN anchor_jobs j ON j.id = w.published ON CONFLICT DO NOTHING;
+        ALTER TABLE anchor_workspace DROP COLUMN published;
+    END IF;
+END $$;
 
 -- Idempotency keys and the single active build are scoped to one tenant.
 ALTER TABLE anchor_jobs DROP CONSTRAINT IF EXISTS anchor_jobs_idempotency_key_key;

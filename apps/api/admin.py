@@ -13,6 +13,7 @@ from .store import Store, StoreError
 
 Endpoint = Annotated[str, Field(pattern=r"^[A-Za-z0-9.\-]{1,253}:[1-9][0-9]{0,4}$")]
 # Only the variables the engine reads to reach a provider can be set per tenant.
+SourceLimit = Annotated[int, Field(ge=1, le=100)]
 ModelSettings = dict[
     Annotated[str, Field(pattern=MODEL_VARIABLE.pattern)],
     Annotated[str, Field(max_length=2048)],
@@ -29,6 +30,14 @@ class Tenant(BaseModel):
     allowed_sources: list[Endpoint] = []
     # Provider settings for this tenant. Omitted leaves them unchanged.
     models: ModelSettings | None = None
+    # Sources the tenant may keep connected. Omitted leaves it unchanged (1 for a new tenant).
+    max_sources: SourceLimit | None = None
+
+
+class Limit(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    max_sources: SourceLimit
 
 
 class Allowlist(BaseModel):
@@ -60,7 +69,9 @@ def admin_router(store: Store, admin_key: str) -> APIRouter:
 
     @router.post("/tenants", status_code=201)
     def create(body: Tenant):
-        tenant = system.create_tenant(body.name, body.allowed_sources, body.id)
+        tenant = system.create_tenant(
+            body.name, body.allowed_sources, body.id, body.max_sources
+        )
         if body.models is not None:
             system.set_models(tenant["id"], body.models)
         return tenant
@@ -73,6 +84,11 @@ def admin_router(store: Store, admin_key: str) -> APIRouter:
     @router.put("/tenants/{id}/allowed-sources", status_code=204)
     def allow(id: str, body: Allowlist):
         system.set_allowed_sources(id, body.allowed_sources)
+        return Response(status_code=204)
+
+    @router.put("/tenants/{id}/max-sources", status_code=204)
+    def limit(id: str, body: Limit):
+        system.set_max_sources(id, body.max_sources)
         return Response(status_code=204)
 
     @router.post("/tenants/{id}/key")

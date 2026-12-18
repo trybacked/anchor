@@ -7,6 +7,10 @@ Text = Annotated[
 ]
 
 
+# Names the source to read when the workspace has several; optional with one.
+SourceRef = Annotated[str | None, Field(max_length=64)]
+
+
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -21,16 +25,19 @@ class BuildRequest(Input):
 
 class Search(Input):
     query: Text
+    source_id: SourceRef = None
     limit: int = Field(50, ge=1, le=100)
 
 
 class Question(Input):
     question: Text
+    source_id: SourceRef = None
     stream: bool = False
 
 
 class Export(Input):
     digest: str | None = Field(None, pattern="^[a-f0-9]{64}$")
+    source_id: SourceRef = None
 
 
 class Source(BaseModel):

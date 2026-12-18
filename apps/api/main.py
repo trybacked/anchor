@@ -28,7 +28,7 @@ from .models import (
     Readiness,
     Source,
 )
-from .ontology import ontology_router, page
+from .ontology import SourceId, ontology_router, page
 from .provider_settings import require_models, settings
 from .runtime_env import workspace_dsn, workspace_secrets
 from .store import Store, StoreError
@@ -155,14 +155,14 @@ def create_app(
     )
 
     @api.get("/readiness", response_model=Readiness)
-    def readiness(store: Workspace):
-        current = store.current()
-        return {"ready": bool(current), "build_id": current["id"] if current else None}
+    def readiness(store: Workspace, source_id: SourceId = None):
+        builds = store.published(source_id)
+        return {"ready": bool(builds), "build_id": builds[0]["id"] if builds else None}
 
     @api.post("/sources", status_code=201, response_model=Source)
     def connect(body: Connect, store: Workspace):
         checked = source.validate(body.url.get_secret_value(), store.allowed_sources())
-        return store.connect(checked, single=True)
+        return store.connect(checked)
 
     @api.get("/sources", response_model=Page[Source])
     def sources(

@@ -37,6 +37,7 @@ def store(dsn, key):
     store.migrate()
     with psycopg.connect(dsn) as db:
         db.execute("TRUNCATE anchor_sources CASCADE")
+        db.execute("UPDATE anchor_tenants SET max_sources = 5")
     store.migrate()
     return store
 
@@ -72,6 +73,17 @@ def test_private_credential_and_durable_metadata(store, dsn, key):
     with pytest.raises(StoreError) as exc:
         store.source("invalid")
     assert exc.value.status == 404
+
+
+def test_sources_are_capped_by_the_tenant_limit(store, dsn):
+    with psycopg.connect(dsn) as db:
+        db.execute("UPDATE anchor_tenants SET max_sources = 2")
+    first, second = store.connect(METADATA)["id"], store.connect(METADATA)["id"]
+    with pytest.raises(StoreError) as exc:
+        store.connect(METADATA)
+    assert (exc.value.status, exc.value.code) == (409, "source_limit")
+    store.remove(first)
+    assert store.connect(METADATA)["id"] != second
 
 
 def test_single_admission_and_claim(store):
@@ -146,7 +158,13 @@ def test_publication_history_and_cascade(store, dsn, key):
     assert store.export() == raw
     other = store.connect(METADATA)["id"]
     latest = store.publish(validating(store, other), b"terms: []\n")
-    assert store.current() == latest
+    assert store.current(source) == first
+    assert store.current(other) == latest
+    assert store.published() == [latest, first]
+    with pytest.raises(StoreError) as exc:
+        store.current()
+    assert exc.value.code == "source_required"
+    assert store.export(source_id=other) == b"terms: []\n"
     assert store.export(first["digest"]) == raw
     store.remove(source)
     assert store.current() == latest
@@ -172,8 +190,8 @@ def test_pointer_failure_rolls_back_snapshot_and_job(store, dsn):
     pending = validating(store, source)
     with psycopg.connect(dsn, autocommit=True) as db:
         db.execute(
-            "ALTER TABLE anchor_workspace ADD CONSTRAINT reject_update "
-            "CHECK (published IS NULL) NOT VALID"
+            "ALTER TABLE anchor_published ADD CONSTRAINT reject_update "
+            "CHECK (job_id IS NULL) NOT VALID"
         )
         try:
             with pytest.raises(StoreError) as exc:
@@ -183,7 +201,7 @@ def test_pointer_failure_rolls_back_snapshot_and_job(store, dsn):
             assert store.current() == previous
             assert store.export() == b"first"
         finally:
-            db.execute("ALTER TABLE anchor_workspace DROP CONSTRAINT reject_update")
+            db.execute("ALTER TABLE anchor_published DROP CONSTRAINT reject_update")
     assert store.publish(pending, b"second") == store.current()
 
 

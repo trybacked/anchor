@@ -157,6 +157,63 @@ def test_each_tenant_builds_publishes_and_reads_its_own_ontology(api, monkeypatc
     )
 
 
+def test_plan_limit_allows_several_sources_each_with_its_own_ontology(api):
+    client, store, _ = api
+    id, headers = tenant(client, "plan")
+    url = {"url": "postgresql://u:p@demo/shop"}
+    assert client.post("/v1/sources", json=url, headers=headers).status_code == 201
+    refused = client.post("/v1/sources", json=url, headers=headers)
+    assert (refused.status_code, refused.json()["error"]["code"]) == (
+        409,
+        "source_limit",
+    )
+    assert (
+        client.put(
+            f"/v1/admin/tenants/{id}/max-sources",
+            json={"max_sources": 2},
+            headers={"Authorization": "Bearer " + ADMIN},
+        ).status_code
+        == 204
+    )
+    assert client.post("/v1/sources", json=url, headers=headers).status_code == 201
+    assert client.post("/v1/sources", json=url, headers=headers).status_code == 409
+
+    system, ids = (
+        store.system(),
+        [s["id"] for s in client.get("/v1/sources", headers=headers).json()["items"]],
+    )
+    for source_id, text in zip(
+        ids, (b"semantic_layer: {}\n", b"data_layer: {}\n"), strict=True
+    ):
+        job = system.scoped(UUID(id)).enqueue(source_id)
+        system.claim()
+        system.advance(job["id"], "compiling")
+        system.advance(job["id"], "validating")
+        system.publish(job["id"], text)
+
+    assert client.get("/v1/readiness", headers=headers).json()["ready"] is True
+    ambiguous = client.post("/v1/export", headers=headers)
+    assert (ambiguous.status_code, ambiguous.json()["error"]["code"]) == (
+        409,
+        "source_required",
+    )
+    for source_id, text in zip(
+        ids, (b"semantic_layer: {}\n", b"data_layer: {}\n"), strict=True
+    ):
+        assert (
+            client.post(
+                "/v1/export", json={"source_id": source_id}, headers=headers
+            ).content
+            == text
+        )
+    assert (
+        client.get("/v1/readiness?source_id=" + str(uuid4()), headers=headers).json()[
+            "ready"
+        ]
+        is False
+    )
+
+
 def test_credentials_use_a_key_per_tenant(api, dsn):
     client, store, _ = api
     ids = {}

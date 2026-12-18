@@ -19,14 +19,19 @@ One API pool and one metadata database serve many tenants. Single-workspace depl
 - Idempotency keys and the one-active-build rule are per tenant, so tenants build concurrently.
 - A tenant's allowed sources are its own list. A tenant without one cannot register any source; it never falls back to another tenant's list.
 
+## Sources
+
+A tenant may connect up to `max_sources` sources (`409 source_limit` beyond it). Each source is built and published independently. When more than one is published, ontology, search, ask and export calls must name one with `source_id` (query parameter on reads, body field on writes); otherwise they answer `409 source_required`. With one source the parameter is optional.
+
 ## Administration
 
 Operator-only, hidden from the public contract.
 
 | Call | Effect |
 | --- | --- |
-| `POST /v1/admin/tenants` `{id?, name, allowed_sources, models?}` | Create a tenant and return its key once. With a known `id` it keeps the data and issues a fresh key. |
+| `POST /v1/admin/tenants` `{id?, name, allowed_sources, models?, max_sources?}` | Create a tenant and return its key once. With a known `id` it keeps the data and issues a fresh key. |
 | `PUT /v1/admin/tenants/{id}/allowed-sources` | Replace the allowlist. |
+| `PUT /v1/admin/tenants/{id}/max-sources` `{max_sources}` | Set how many sources the tenant may keep connected (default 1). Lowering it keeps existing sources but blocks new ones. |
 | `PUT /v1/admin/tenants/{id}/models` | Replace the tenant's provider settings (`ANCHOR_MODELS_ENABLED`, `<ROLE>_API_KEY`, `_ENDPOINT`, `_MODEL`). Stored encrypted. A tenant with settings never falls back to the operator's provider credentials; one without keeps using the process environment. |
 | `POST /v1/admin/tenants/{id}/key` | Rotate the key. |
 | `DELETE /v1/admin/tenants/{id}` | Delete the tenant and its rows. Refused while a build is active. |

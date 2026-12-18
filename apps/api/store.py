@@ -20,6 +20,7 @@ DEFAULT_TENANT = UUID(int=0)
 
 _SOURCE = "id::text, host, port, database, 'connected' AS status"
 _JOB = "id::text, source_id::text, status, error, digest"
+_JOB_OF_J = "j.id::text, j.source_id::text, j.status, j.error, j.digest"
 _ACTIVE = ("queued", "ingesting", "compiling", "validating")
 _PREVIOUS = {"compiling": "ingesting", "validating": "compiling", "ready": "validating"}
 _SCHEMA_LOCK = 74629302
@@ -129,6 +130,14 @@ class Store:
         ).fetchone():
             raise StoreError(503, "missing_workspace", "Workspace is not initialized.")
 
+    def _source_limit(self, tenant: UUID) -> int:
+        with self._transaction(scoped=False) as db:
+            return _required(
+                db.execute(
+                    "SELECT max_sources FROM anchor_tenants WHERE id = %s", (tenant,)
+                ).fetchone()
+            )["max_sources"]
+
     def _cipher(self, tenant: UUID) -> Fernet:
         with self._transaction(scoped=False) as db:
             row = _required(
@@ -158,14 +167,18 @@ class Store:
                 db.execute(
                     sql.SQL(
                         "GRANT SELECT, INSERT, UPDATE, DELETE ON anchor_sources, anchor_jobs, "
-                        "anchor_snapshots, anchor_workspace TO {}"
+                        "anchor_snapshots, anchor_workspace, anchor_published TO {}"
                     ).format(sql.Identifier(self._role))
                 )
 
     # Tenant administration. Only the system store may call these.
 
     def create_tenant(
-        self, name: str, allowed_sources: list[str], id: UUID | None = None
+        self,
+        name: str,
+        allowed_sources: list[str],
+        id: UUID | None = None,
+        max_sources: int | None = None,
     ) -> dict:
         """Naming the tenant makes the call repeatable: a known tenant keeps its data,
         gets a fresh key and the new allowlist."""
@@ -173,10 +186,11 @@ class Store:
         data_key = self._master.encrypt(Fernet.generate_key())
         with self._transaction(scoped=False) as db:
             created = db.execute(
-                """INSERT INTO anchor_tenants (id, name, key_digest, data_key, allowed_sources)
-                   VALUES (%s, %s, %s, %s, %s)
+                """INSERT INTO anchor_tenants (id, name, key_digest, data_key, allowed_sources, max_sources)
+                   VALUES (%s, %s, %s, %s, %s, coalesce(%s, 1))
                    ON CONFLICT (id) DO UPDATE SET key_digest = excluded.key_digest,
-                       allowed_sources = excluded.allowed_sources
+                       allowed_sources = excluded.allowed_sources,
+                       max_sources = coalesce(%s, anchor_tenants.max_sources)
                        WHERE anchor_tenants.key_digest IS NOT NULL
                    RETURNING id""",
                 (
@@ -185,6 +199,8 @@ class Store:
                     _digest(api_key),
                     data_key,
                     [s.lower() for s in allowed_sources],
+                    max_sources,
+                    max_sources,
                 ),
             ).fetchone()
             if not created:
@@ -219,6 +235,15 @@ class Store:
                 db.execute(
                     "UPDATE anchor_tenants SET allowed_sources = %s WHERE id = %s AND key_digest IS NOT NULL RETURNING id",
                     ([s.lower() for s in allowed_sources], _uuid(id)),
+                ).fetchone()
+            )
+
+    def set_max_sources(self, id: str, max_sources: int) -> None:
+        with self._transaction(scoped=False) as db:
+            _required(
+                db.execute(
+                    "UPDATE anchor_tenants SET max_sources = %s WHERE id = %s AND key_digest IS NOT NULL RETURNING id",
+                    (max_sources, _uuid(id)),
                 ).fetchone()
             )
 
@@ -295,19 +320,17 @@ class Store:
 
     # Workspace operations, scoped to the bound tenant.
 
-    def connect(self, metadata: dict, *, single: bool = False) -> dict:
+    def connect(self, metadata: dict) -> dict:
         tenant = self.tenant
         encrypted = self._cipher(tenant).encrypt(metadata["engine_url"].encode())
         with self._transaction() as db:
             self._lock_workspace(db, tenant)
-            if (
-                single
-                and self._run(
-                    db, f"SELECT 1 FROM anchor_sources WHERE {_scope()}"
-                ).fetchone()
-            ):
+            held = self._run(
+                db, f"SELECT count(*) AS n FROM anchor_sources WHERE {_scope()}"
+            ).fetchone()["n"]
+            if held >= self._source_limit(tenant):
                 raise StoreError(
-                    409, "source_exists", "This workspace already has a source."
+                    409, "source_limit", "This workspace reached its source limit."
                 )
             return db.execute(
                 f"""INSERT INTO anchor_sources (id, tenant_id, host, port, database, credential)
@@ -506,30 +529,41 @@ class Store:
                 (digest, job_id),
             ).fetchone()
             db.execute(
-                "UPDATE anchor_workspace SET published = %s WHERE tenant_id = %s",
-                (job_id, tenant),
+                """INSERT INTO anchor_published (tenant_id, source_id, job_id)
+                   VALUES (%s, %s, %s)
+                   ON CONFLICT (tenant_id, source_id) DO UPDATE SET job_id = excluded.job_id""",
+                (tenant, job["source_id"], job_id),
             )
             return job
 
-    def current(self) -> dict | None:
+    def published(self, source_id: str | None = None) -> list[dict]:
+        """The builds being served, newest first; one source when named."""
         with self._transaction() as db:
             return self._run(
                 db,
-                f"""SELECT {_JOB} FROM anchor_jobs j
-                    JOIN anchor_workspace w ON w.published = j.id
-                    WHERE {_scope("w")}""",
-            ).fetchone()
+                f"""SELECT {_JOB_OF_J} FROM anchor_published p JOIN anchor_jobs j ON j.id = p.job_id
+                    WHERE {_scope("p")} AND (%(source)s::uuid IS NULL OR p.source_id = %(source)s)
+                    ORDER BY j.created_at DESC, j.id""",
+                source=_uuid(source_id) if source_id else None,
+            ).fetchall()
 
-    def export(self, digest: str | None = None) -> bytes:
+    def current(self, source_id: str | None = None) -> dict | None:
+        """The build to serve. Without a source, only an unambiguous workspace answers."""
+        builds = self.published(source_id)
+        if len(builds) > 1:
+            raise StoreError(409, "source_required", "Choose a source.")
+        return builds[0] if builds else None
+
+    def export(self, digest: str | None = None, source_id: str | None = None) -> bytes:
+        if digest is None:
+            digest = _required(self.current(source_id))["digest"]
         with self._transaction() as db:
             row = _required(
                 self._run(
                     db,
                     f"""SELECT native, digest FROM anchor_snapshots s JOIN anchor_jobs j ON j.id = s.job_id
                         WHERE {_scope("j")}
-                          AND CASE WHEN %(digest)s::text IS NULL
-                                   THEN j.id = (SELECT published FROM anchor_workspace w WHERE w.tenant_id = j.tenant_id)
-                                   ELSE j.digest = %(digest)s END
+                          AND j.digest = %(digest)s
                         LIMIT 1""",
                     digest=digest,
                 ).fetchone()

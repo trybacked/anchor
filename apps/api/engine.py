@@ -283,7 +283,7 @@ class Engine:
 
     def retire(self, db):
         rows = db.execute("""SELECT job_id::text FROM anchor_engine_databases
-            WHERE job_id NOT IN (SELECT published FROM anchor_workspace WHERE published IS NOT NULL)
+            WHERE job_id NOT IN (SELECT job_id FROM anchor_published)
             AND NOT EXISTS (SELECT FROM anchor_jobs WHERE id=job_id
                 AND status IN ('ingesting','compiling','validating'))""").fetchall()
         for (job_id,) in rows:
