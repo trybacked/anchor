@@ -130,13 +130,15 @@ class Store:
         ).fetchone():
             raise StoreError(503, "missing_workspace", "Workspace is not initialized.")
 
-    def _source_limit(self, tenant: UUID) -> int:
+    def _source_limit(self, tenant: UUID, ceiling: int) -> int:
+        """The tenant's own limit, else the deployment-wide one."""
         with self._transaction(scoped=False) as db:
-            return _required(
+            row = _required(
                 db.execute(
                     "SELECT max_sources FROM anchor_tenants WHERE id = %s", (tenant,)
                 ).fetchone()
-            )["max_sources"]
+            )
+        return row["max_sources"] or ceiling
 
     def _cipher(self, tenant: UUID) -> Fernet:
         with self._transaction(scoped=False) as db:
@@ -187,7 +189,7 @@ class Store:
         with self._transaction(scoped=False) as db:
             created = db.execute(
                 """INSERT INTO anchor_tenants (id, name, key_digest, data_key, allowed_sources, max_sources)
-                   VALUES (%s, %s, %s, %s, %s, coalesce(%s, 1))
+                   VALUES (%s, %s, %s, %s, %s, %s)
                    ON CONFLICT (id) DO UPDATE SET key_digest = excluded.key_digest,
                        allowed_sources = excluded.allowed_sources,
                        max_sources = coalesce(%s, anchor_tenants.max_sources)
@@ -320,7 +322,7 @@ class Store:
 
     # Workspace operations, scoped to the bound tenant.
 
-    def connect(self, metadata: dict) -> dict:
+    def connect(self, metadata: dict, ceiling: int = 1) -> dict:
         tenant = self.tenant
         encrypted = self._cipher(tenant).encrypt(metadata["engine_url"].encode())
         with self._transaction() as db:
@@ -328,7 +330,7 @@ class Store:
             held = self._run(
                 db, f"SELECT count(*) AS n FROM anchor_sources WHERE {_scope()}"
             ).fetchone()["n"]
-            if held >= self._source_limit(tenant):
+            if held >= self._source_limit(tenant, ceiling):
                 raise StoreError(
                     409, "source_limit", "This workspace reached its source limit."
                 )

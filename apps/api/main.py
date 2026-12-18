@@ -48,6 +48,8 @@ def create_app(
 
     shutdown = _limit("ANCHOR_SHUTDOWN_SECONDS", 15, 300)
     usage = os.getenv("ANCHOR_USAGE_LOGS") == "true"
+    # Sources a tenant may connect unless the operator gave it its own limit.
+    source_ceiling = _limit("ANCHOR_MAX_SOURCES", 1, 100)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -162,7 +164,7 @@ def create_app(
     @api.post("/sources", status_code=201, response_model=Source)
     def connect(body: Connect, store: Workspace):
         checked = source.validate(body.url.get_secret_value(), store.allowed_sources())
-        return store.connect(checked)
+        return store.connect(checked, source_ceiling)
 
     @api.get("/sources", response_model=Page[Source])
     def sources(

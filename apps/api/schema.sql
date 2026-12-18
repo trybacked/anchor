@@ -12,12 +12,12 @@ CREATE TABLE IF NOT EXISTS anchor_tenants (
     allowed_sources text[],
     -- Encrypted JSON of this tenant's model environment. NULL defers to the process environment.
     models bytea,
-    -- How many sources the tenant may keep connected. The Cloud plan sets it.
-    max_sources integer NOT NULL DEFAULT 1 CHECK (max_sources BETWEEN 1 AND 100),
+    -- How many sources the tenant may keep connected. NULL defers to ANCHOR_MAX_SOURCES.
+    max_sources integer CHECK (max_sources BETWEEN 1 AND 100),
     created_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE anchor_tenants ADD COLUMN IF NOT EXISTS models bytea;
-ALTER TABLE anchor_tenants ADD COLUMN IF NOT EXISTS max_sources integer NOT NULL DEFAULT 1
+ALTER TABLE anchor_tenants ADD COLUMN IF NOT EXISTS max_sources integer
     CHECK (max_sources BETWEEN 1 AND 100);
 INSERT INTO anchor_tenants (id, name)
     VALUES ('00000000-0000-0000-0000-000000000000', 'default') ON CONFLICT DO NOTHING;

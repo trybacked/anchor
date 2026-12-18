@@ -20,5 +20,5 @@ Use [the Compose template](../.env.example) and [self-hosting guide](self-host.m
 - `ANCHOR_HOST_PORT` (8000), `ANCHOR_METADATA_VOLUME` (project-scoped), `ANCHOR_DEMO_REPLICAS` (1; use 0 in private deployments) are Compose settings.
 - `ANCHOR_SECRETS_DIR` (absolute, `/run/anchor`), `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB` and `POSTGRES_USER` locate [runtime state](cloud-integration.md).
 - `ANCHOR_ALLOWED_SOURCES` defaults to `demo:5432` in Compose; empty denies all. `ANCHOR_MODELS_ENABLED=false` prevents model operations. [Configure providers](engine-install.md#configure-inference-at-runtime) on the server only.
-- `ANCHOR_BUILD_TIMEOUT_SECONDS` (7200) and `ANCHOR_QUERY_TIMEOUT_SECONDS` (900) accept integers 1–86400. `ANCHOR_MAX_QUERIES` (2) accepts 1–64. `ANCHOR_SHUTDOWN_SECONDS` (15) accepts 1–300. Invalid values fail startup.
+- `ANCHOR_BUILD_TIMEOUT_SECONDS` (7200) and `ANCHOR_QUERY_TIMEOUT_SECONDS` (900) accept integers 1–86400. `ANCHOR_MAX_QUERIES` (2) accepts 1–64. `ANCHOR_SHUTDOWN_SECONDS` (15) accepts 1–300. `ANCHOR_MAX_SOURCES` (1) accepts 1–100 and caps how many sources a workspace may connect. Invalid values fail startup.
 - `ANCHOR_USAGE_LOGS=true` opts into local structured events. Default off. No Backed analytics endpoint.
