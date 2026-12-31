@@ -1,0 +1,115 @@
+[project]
+name = "anchor-workspace"
+version = "0"
+description = "Development workspace for Anchor. Not a distributable package."
+requires-python = ">=3.12"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/engine", "packages/python", "packages/mcp", "apps/server"]
+
+[tool.uv.sources]
+anchor-engine = { workspace = true }
+anchor-server = { workspace = true }
+trybacked-anchor = { workspace = true }
+anchor-mcp = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "anchor-engine[all]",
+    "anchor-server",
+    "trybacked-anchor",
+    "anchor-mcp",
+    "mypy>=1.13",
+    # An embedded PostgreSQL for the server tests. Wheels exist for CPython up to 3.12 on
+    # macOS, Windows and x86-64 Linux; elsewhere those tests are skipped and CI covers them.
+    "pgserver>=0.1.4; python_version < '3.13' and (sys_platform != 'linux' or platform_machine == 'x86_64')",
+    "pytest>=8",
+    "ruff>=0.8",
+    "types-PyYAML",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-ra --import-mode=importlib --strict-markers"
+markers = [
+    "live: calls a real model provider and costs money; needs ANCHOR_LIVE_TESTS=1",
+]
+filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = [
+    "packages/engine/src",
+    "packages/python/src",
+    "packages/mcp/src",
+    "apps/server/src",
+    "tests",
+]
+extend-exclude = ["packages/typescript"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",   # pycodestyle, pyflakes
+    "I",             # import order
+    "UP",            # modern syntax
+    "B",             # likely bugs
+    "BLE",           # blind except must be justified
+    "C4", "SIM", "PIE", "RET", "RUF",
+    "PT",            # pytest style
+    "S",             # security
+    "T20",           # no stray print
+]
+ignore = [
+    "E501",    # line length is the formatter's job
+    "S101",    # assert is the point of tests and of internal invariants
+    "RET505",  # explicit else after return reads better in dispatch code
+    "RUF001", "RUF002", "RUF003",  # typographic characters are intentional in text handling
+    "SIM108",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert several facts about one result on one line; splitting them hides the story.
+"tests/**" = ["S", "T20", "B011", "PT011", "PT012", "PT018"]
+# Ported from unittest and run by path inside a container.
+"tests/server/test_compose_bootstrap.py" = ["S", "PT009", "PT027"]
+# Command-line entry points write to stdout on purpose.
+"packages/python/src/anchor/cli.py" = ["T20"]
+"packages/engine/src/anchor_engine/cli.py" = ["T20"]
+"apps/server/src/anchor_server/__main__.py" = ["T20"]
+# The SDK and the MCP server still support Python 3.11, which has no PEP 695 syntax.
+"packages/python/**" = ["UP046", "UP047"]
+"packages/mcp/**" = ["UP046", "UP047"]
+"packages/engine/src/anchor_engine/sources/*.py" = ["S608"]  # identifiers are quoted, values never interpolated
+"apps/server/src/anchor_server/store/*.py" = ["S608"]  # fixed column lists only
+"deploy/**" = ["T20", "S"]
+"examples/**" = ["T20", "S"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["anchor", "anchor_engine", "anchor_mcp", "anchor_server", "support"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+files = [
+    "packages/engine/src",
+    "packages/python/src",
+    "packages/mcp/src",
+    "apps/server/src",
+]
+mypy_path = [
+    "packages/engine/src",
+    "packages/python/src",
+    "packages/mcp/src",
+    "apps/server/src",
+]
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["pgserver.*", "pypdf.*", "sqlglot.*"]
+ignore_missing_imports = true

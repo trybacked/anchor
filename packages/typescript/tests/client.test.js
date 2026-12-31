@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { Anchor, AnchorError } from "../dist/index.js";
 
@@ -11,11 +14,12 @@ function mock(...responses) {
     fetch: async (url, init) => {
       assert.equal(init.headers.get("Authorization"), "Bearer fixture");
       assert.equal(init.redirect, "error");
-      if (init.body)
+      const json = typeof init.body === "string";
+      if (json)
         assert.equal(init.headers.get("Content-Type"), "application/json");
       calls.push({
         route: `${init.method ?? "GET"} ${url.split("/v1")[1]}`,
-        body: init.body && JSON.parse(init.body),
+        body: json ? JSON.parse(init.body) : init.body,
         headers: init.headers,
       });
       assert.ok(responses.length, "Unexpected request");
@@ -92,6 +96,157 @@ test("sources and paged ontology use the v1 routes", async () => {
   );
 });
 
+test("documents upload raw bytes and let the server detect the format", async (t) => {
+  const document = { id: "d", name: "policy.pdf" };
+  const page = { items: [document], total: 1, skip: 0, limit: 50 };
+  const { client, calls } = mock(
+    document,
+    document,
+    document,
+    page,
+    document,
+    new Response(null, { status: 204 }),
+  );
+  const directory = await mkdtemp(join(tmpdir(), "upload-"));
+  t.after(() => rm(directory, { recursive: true }));
+  const path = join(directory, "Revenue policy.pdf");
+  await writeFile(path, "%PDF");
+  assert.equal((await client.upload(path)).id, "d");
+  await client.upload(Buffer.from("notes"), { name: "notes.md" });
+  await client.upload(new Blob(["<p>x</p>"]), {
+    name: "page",
+    mediaType: "text/html",
+  });
+  assert.deepEqual(await client.documents(), page);
+  await client.document("d");
+  await client.removeDocument("d");
+  assert.deepEqual(
+    calls.map((c) => c.route),
+    [
+      "POST /documents?name=Revenue%20policy.pdf",
+      "POST /documents?name=notes.md",
+      "POST /documents?name=page",
+      "GET /documents?skip=0&limit=50",
+      "GET /documents/d",
+      "DELETE /documents/d",
+    ],
+  );
+  assert.deepEqual(
+    calls.slice(0, 3).map((c) => c.headers.get("Content-Type")),
+    ["application/octet-stream", "application/octet-stream", "text/html"],
+  );
+  assert.equal(Buffer.from(calls[0].body).toString(), "%PDF");
+  await assert.rejects(client.upload(Buffer.from("x")), /name/);
+  await assert.rejects(client.upload(join(directory, "absent.pdf")), /read/);
+});
+
+test("builds accept documents, a mode and business context", async () => {
+  const queued = { id: "b", status: "queued", source_id: null };
+  const page = { items: [queued], total: 1, skip: 0, limit: 50 };
+  const { client, calls } = mock(queued, queued, queued, page);
+  await client.build({
+    documentIds: ["d"],
+    mode: "llm",
+    instructions: "Amounts in EUR.",
+    language: "Italian",
+  });
+  await client.build({ sourceId: "s", documentIds: [] });
+  await client.build();
+  assert.deepEqual(await client.builds({ limit: 5 }), { ...page });
+  assert.deepEqual(
+    calls.map((c) => c.body),
+    [
+      {
+        document_ids: ["d"],
+        mode: "llm",
+        instructions: "Amounts in EUR.",
+        language: "Italian",
+      },
+      { source_id: "s", document_ids: [] },
+      {},
+      undefined,
+    ],
+  );
+  assert.equal(calls[3].route, "GET /builds?skip=0&limit=5");
+});
+
+test("model settings send keys once and never read them back", async () => {
+  const settings = {
+    chat: { provider: "openai", model: "gpt-6.2-sol", api_key_set: true },
+    embedding: null,
+    source: "workspace",
+  };
+  const listed = {
+    provider: "openai",
+    models: [{ id: "gpt-6.2-sol", name: null }],
+  };
+  const { client, calls } = mock(
+    listed,
+    settings,
+    settings,
+    settings,
+    listed,
+    new Response(null, { status: 204 }),
+    { items: [], total: 0, skip: 0, limit: 50 },
+    { items: [], total: 0, skip: 0, limit: 50 },
+  );
+  // Check the key and see its models first. Nothing is stored by this call.
+  const offered = await client.availableModels({
+    provider: "openai",
+    apiKey: "sk-private",
+  });
+  assert.equal(offered.models[0].id, "gpt-6.2-sol");
+  const probe = calls.shift();
+  assert.equal(probe.route, "POST /settings/models/available");
+  assert.deepEqual(probe.body, { provider: "openai", api_key: "sk-private" });
+  const saved = await client.configureModels({
+    chat: { provider: "openai", model: "gpt-6.2-sol", apiKey: "sk-private" },
+    embedding: { model: "text-embedding-3-small", dimensions: 256 },
+  });
+  assert.doesNotMatch(JSON.stringify(saved), /sk-private/);
+  await client.configureModels({
+    chat: {
+      provider: "openai-compatible",
+      model: "llama3",
+      baseURL: "http://localhost:11434/v1",
+      effort: "low",
+    },
+  });
+  assert.equal((await client.models()).source, "workspace");
+  assert.equal((await client.availableModels()).models[0].id, "gpt-6.2-sol");
+  assert.throws(
+    () => client.availableModels({ apiKey: "sk-private" }),
+    /provider/,
+  );
+  await client.resetModels();
+  await client.metrics();
+  await client.rules({ skip: 2, limit: 3 });
+  assert.deepEqual(calls[0].body, {
+    chat: { provider: "openai", model: "gpt-6.2-sol", api_key: "sk-private" },
+    embedding: { model: "text-embedding-3-small", dimensions: 256 },
+  });
+  assert.deepEqual(calls[1].body, {
+    chat: {
+      provider: "openai-compatible",
+      model: "llama3",
+      base_url: "http://localhost:11434/v1",
+      effort: "low",
+    },
+  });
+  assert.deepEqual(
+    calls.map((c) => c.route),
+    [
+      "PUT /settings/models",
+      "PUT /settings/models",
+      "GET /settings/models",
+      "GET /settings/models/available",
+      "DELETE /settings/models",
+      "GET /ontology/metrics?skip=0&limit=50",
+      "GET /ontology/rules?skip=2&limit=3",
+    ],
+  );
+});
+
 test("direct wait and awaited handles submit once and stop on terminal states", async () => {
   for (const status of ["ready", "failed", "cancelled"]) {
     const queued = { id: "b", status: "queued" };
@@ -158,6 +313,7 @@ test("ask and fragmented UTF-8 SSE", async () => {
   const answer = {
     answer: "€140",
     sql: null,
+    columns: [],
     rows: [],
     terms: [],
     sources: [],

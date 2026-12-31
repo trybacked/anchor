@@ -1,52 +1,69 @@
-# Anchor CLI
+# Command line
 
-**[Anchor Cloud](cloud.md) (Coming Soon).** A live `ANCHOR_API_KEY` will select the managed API automatically. The CLI ships with the Python SDK. See the [CLI quickstart](../packages/python/cli/README.md).
+`anchor` drives a workspace from a shell or a CI job. It is part of the
+[Python SDK](python.md). Install it as a tool, or run `uv run anchor` from the repository root
+without installing anything:
 
-## Self-hosted setup
+```sh
+uv tool install ./packages/python
+anchor --help
+```
 
-Install the [Python SDK](python.md) and activate its virtual environment. Inject
-`ANCHOR_API_KEY` through a secret manager, plus `ANCHOR_BASE_URL` for a test or
-custom endpoint. The CLI uses the SDK's routing and `ANCHOR_TIMEOUT` in seconds.
-Never put keys, database URLs or other secrets in command arguments.
+It reads `ANCHOR_API_KEY` and `ANCHOR_BASE_URL` from the environment and prints JSON, one
+document per result. **Secrets are never accepted as arguments**: the database URL comes from
+`DATABASE_URL`, provider keys from `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `ANCHOR_LLM_API_KEY`.
+
+## A complete session
+
+Check access, register `DATABASE_URL`, add documents, choose a model your key can use, build
+and ask:
 
 ```sh
 anchor doctor
-anchor status
-```
-
-`doctor` calls the authenticated readiness endpoint. A successful check with
-`ready: false` means access works but no ontology is published. `status` without
-an ID is equivalent to `readiness`. Neither command starts a build or asks a question.
-
-To register a database, inject `DATABASE_URL` into the process environment.
-Only run the following commands when you intend to create a source and start a build:
-
-```sh
 anchor connect
-anchor sources
-anchor build --wait --timeout 600
-anchor status BUILD_ID
+anchor upload docs/revenue-policy.pdf docs/glossary.docx
+anchor models available --provider anthropic
+anchor models set --model <model id> --effort high
+anchor build --wait --instructions "B2B SaaS. Amounts are in EUR."
+anchor metrics
+anchor ask "What was net revenue last quarter?" --show-sql
+anchor export ontology.yaml
 ```
 
-`build` chooses a source only when there is exactly one. Otherwise use
-`anchor build SOURCE_ID`. Set `ANCHOR_IDEMPOTENCY_KEY` for a specific build if needed.
-`--timeout` limits the wait in seconds, not the job itself. Use `anchor cancel BUILD_ID`
-to request cancellation, `anchor source SOURCE_ID` to inspect a registration and
-`anchor remove-source SOURCE_ID` to delete it.
+## Commands
 
-```sh
-anchor search orders --limit 5
-anchor get TERM_ID
-anchor terms --skip 0 --limit 10
-anchor relationships
-anchor ontology
-anchor ask "How many orders are there?"
-anchor stream "How many orders are there?"
-anchor export
-```
+| | |
+| --- | --- |
+| `connect` | Register the source in `DATABASE_URL`. |
+| `sources` · `source ID` · `remove-source ID` | |
+| `upload FILE…` | Upload documents: PDF, Word, PowerPoint, Excel, HTML, Markdown, text. |
+| `documents` · `document ID` · `remove-document ID` | |
+| `models [show]` | The models in effect. Keys are never shown. |
+| `models available [--provider NAME] [--base-url URL]` | With `--provider`: check the key in the environment and list its models, storing nothing. Without: list the models of the configured provider. |
+| `models set --model ID [--provider NAME] [--base-url URL] [--effort LEVEL] [--embedding-model ID]` | Check the key and the model id with the provider, then save. A mistyped id is refused with the closest matches. `--no-verify` saves as given. |
+| `models reset` | Forget the workspace's settings. |
+| `build [SOURCE_ID] [--mode auto\|llm\|deterministic] [--no-documents] [--instructions TEXT] [--language NAME] [--wait] [--timeout SECONDS]` | Build from the source, the documents or both. Without `SOURCE_ID` the single registered source is used. |
+| `builds` · `status [ID]` · `cancel ID` | `status` without an id shows the published build. |
+| `readiness` · `doctor` | |
+| `terms` · `get ID` · `relationships` · `metrics` · `rules` · `ontology` | The published ontology. |
+| `search QUERY [--limit N]` | |
+| `ask QUESTION [--show-sql] [--show-rows]` | Prints the answer and the terms used. SQL and rows only on request. |
+| `stream QUESTION` | The same, with progress events. |
+| `export [FILE] [--digest SHA256]` | Save the published YAML. Refuses to overwrite and creates the file private to you. |
 
-`ask` and `stream` omit SQL and rows unless `--show-sql` or `--show-rows` is passed.
-Streaming emits one JSON object per line. Answers can contain sensitive data.
-`anchor export [PATH] [--digest DIGEST]` verifies SHA-256 before exclusively creating
-`ontology.yaml` in the current directory or the specified file. Use a private directory:
-POSIX creation mode is `0600`, and Windows inherits the directory ACL.
+List commands take `--skip` and `--limit`.
+
+## Exit codes
+
+`0` success, `1` the operation failed (the message on stderr is safe to show), `2` invalid
+arguments. `build --wait` exits `1` unless the build ends `ready`.
+
+## Safety
+
+Output never contains the API key or a provider key: if a response echoes a configured secret,
+the CLI withholds it and exits `1`. Error messages come from the SDK, not from the server. `ask`
+prints SQL and rows only with `--show-sql` and `--show-rows`, because both can be sensitive.
+
+## The engine's own CLI
+
+`anchor-engine` runs the engine locally, without a server. See [the engine](engine.md).

@@ -1,26 +1,49 @@
-# Synthetic store
+# Examples
 
-`init.sql` is a one-time bootstrap for a fresh, isolated PostgreSQL Docker
-volume. It changes cluster-wide access to `postgres` and `template1`. Do not
-run it on a shared cluster. Have the Docker init shell run it as the bootstrap
-administrator with the psql variable `reader_password` set to a nonempty,
-random secret. Do not also auto-run the SQL as a separate entrypoint script.
+Everything here is synthetic: a small store and the policy that explains how it
+reports revenue. Use it to see what Anchor builds before you connect real data.
 
-The script creates `anchor_demo` if needed and grants `anchor_reader` read
-access to six synthetic tables: `customers`, `products`, `orders`,
-`order_items`, `payments` and `refunds`. For a service named `demo`, allow
-`demo:5432` and follow the [source instructions](../docs/sources.md).
+| File | What it shows |
+| --- | --- |
+| [`local_engine.py`](local_engine.py) | The engine as a library: SQLite + a PDF, no server and no Docker. Works without a model. |
+| [`quickstart.py`](quickstart.py) | The Python SDK against a running server: choose a model, connect, upload, build, ask. |
+| [`../packages/typescript/examples/quickstart.ts`](../packages/typescript/examples/quickstart.ts) | The same flow in TypeScript. |
+| [`store/policy.md`](store/policy.md), [`store/policy.pdf`](store/policy.pdf) | The revenue policy, as Markdown and as the PDF the examples upload. |
+| [`store/init.sql`](store/init.sql) | The PostgreSQL demo database that `docker compose up` starts. |
+| [`store/sqlite.sql`](store/sqlite.sql) | The same six tables for SQLite. |
+| [`store/reference.sql`](store/reference.sql) | The hand-written query the answer must agree with. |
 
-Ask: **What is net revenue for completed orders after refunds?**
+## Try it in a minute
 
-Run `reference.sql` as `anchor_reader` in `anchor_demo`. The expected result
-is **140.00**: completed payments total 100 + 70, less two refunds of 10 and
-20. The pending payment is excluded. Grouping refunds by payment first avoids
-counting the same payment twice.
+```sh
+uv run python examples/local_engine.py
+```
 
-From the repository root, run the checks with a temporary local PostgreSQL
-cluster (no Docker required):
+Without a model the engine still reads the schema, confirms joins against the
+data and lifts the glossary out of the PDF, with a page citation for each
+definition. Set a model to have it write every definition, read the whole
+document and propose SQL for the metrics (for OpenAI export `OPENAI_API_KEY` instead):
 
-    uv run --no-project --with pytest --with "psycopg[binary]" --with pgserver python -m pytest -q tests/test_source.py
+```sh
+export ANTHROPIC_API_KEY=...
+export ANCHOR_LLM_MODEL=<model id>
+uv run python examples/local_engine.py "What is our net revenue?"
+```
 
-Omit `--with pgserver` to run only unit tests when no compatible wheel is available.
+## The question with a known answer
+
+**What is net revenue for completed orders after refunds?**
+
+The policy says net revenue is the amount paid on completed orders minus the
+amount refunded. Run [`store/reference.sql`](store/reference.sql) to compute it
+by hand: completed payments total 100 + 70, less two refunds of 10 and 20, so
+the answer is **140.00**. The pending payment is excluded. Grouping refunds by
+payment first avoids counting the same payment twice, which is the mistake a
+naive join makes and the reason a shared definition matters.
+
+## About `store/init.sql`
+
+It is a one-time bootstrap for a fresh, isolated PostgreSQL volume and changes
+cluster-wide access to `postgres` and `template1`. Do not run it on a shared
+cluster. Compose runs it for you with a random password for the read-only
+`anchor_reader` role.

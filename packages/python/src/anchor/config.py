@@ -57,9 +57,7 @@ def _endpoint(value: str, kind: str) -> str:
         ) from None
     if url.scheme != "https" and (kind == "live" or host not in LOOPBACK):
         raise ConfigurationError("Use HTTPS for live keys and non-loopback endpoints.")
-    if kind in ("legacy", "local") and (
-        host == "backed.app" or host.endswith(".backed.app")
-    ):
+    if kind in ("legacy", "local") and (host == "backed.app" or host.endswith(".backed.app")):
         raise ConfigurationError("Local and legacy keys require a non-Backed endpoint.")
     if kind == "test" and host in ("backed.app", PRODUCTION):
         raise ConfigurationError("Use a non-production ANCHOR_BASE_URL for test keys.")

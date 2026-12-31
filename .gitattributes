@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+uv.lock linguist-generated=true
+packages/typescript/pnpm-lock.yaml linguist-generated=true
+docs/openapi.json linguist-generated=true

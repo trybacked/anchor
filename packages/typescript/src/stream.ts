@@ -1,5 +1,4 @@
-// Adapted from Anchor preview for the platform's flat v1 SSE events.
-import { AnchorError, failure, serverErrorCode } from "./errors.js";
+import { AnchorError, failure, serverFailure } from "./errors.js";
 import type { RequestScope } from "./request.js";
 import type { StreamEvent } from "./types.js";
 
@@ -11,9 +10,14 @@ function parseEvent(raw: string) {
   }
 }
 
+/**
+ * Read the flat v1 server-sent events of an answer: progress events, exactly
+ * one result, then `[DONE]`. Anything else is a protocol error.
+ */
 export async function* readEvents(
   response: Response,
   scope: RequestScope,
+  key: string,
 ): AsyncGenerator<StreamEvent> {
   if (
     !response.body ||
@@ -49,8 +53,10 @@ export async function* readEvents(
         }
         const event = parseEvent(raw);
         if (event?.type === "error")
-          throw failure(
-            serverErrorCode(event.code ?? event.error?.code, "stream_error"),
+          throw serverFailure(
+            event.code ?? event.error?.code,
+            "stream_error",
+            key,
           );
         if (receivedResult)
           throw new AnchorError("Unexpected event after result");

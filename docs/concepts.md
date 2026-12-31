@@ -1,27 +1,95 @@
-# From source to answer
+# Concepts
 
-## Sources
+## The ontology
 
-A source is a registered, read-only database connection. Today, one workspace supports one PostgreSQL source. Registration checks [reader permissions](sources.md); it does not build an ontology.
+An ontology is a shared description of a business that both people and agents can read. Anchor's
+has two layers.
 
-## Ontologies
+The **catalog** is the physical layer: tables, columns, keys and bounded statistics, read from the
+database. It is always deterministic.
 
-An ontology connects business language to the database schema. Its data layer describes tables and keys. Its semantic layer describes what those records represent. Agents can inspect the same published version without receiving database credentials.
+The **semantic layer** says what the data means:
 
-## Terms
+| | What it is | Example |
+| --- | --- | --- |
+| **Term** | A business concept, usually backed by a table. | *Order*: a request to buy one or more products. |
+| **Attribute** | A property of a term, mapped to one column, with a role and a unit. | *Order → Status*, a dimension. |
+| **Relationship** | How two terms relate, with the keys that realize it. | *Order is placed by Customer*, many to one. |
+| **Metric** | A named measure: a formula, and SQL when it can be computed. | *Net revenue*. |
+| **Rule** | A statement the business holds true. | *Only completed orders count toward revenue.* |
+| **Evidence** | The verbatim passage of a document that supports any of the above. | Page 1 of the revenue policy. |
 
-A term names a concept such as *customer* and links its definition to relevant tables and columns. Use `search` to find candidates, then `get` with a term ID to inspect its mappings and metrics.
+Every reference in the document is an identifier that is checked before publishing, so a
+published ontology is always internally consistent. The full format is in
+[ontology-format.md](ontology-format.md).
 
-## Relationships
+## Where meaning comes from
 
-Relationships explain how concepts connect. In the [sample store](../examples/README.md), one payment can have several refunds. Inspect the relationship before joining records: summing payment amounts once per refund would overstate revenue.
+- **Schema.** Table and column names, types, primary and foreign keys. Joins that the schema
+  does not declare are proposed from naming and kept only when the data agrees.
+- **Documents.** Policies, glossaries, handbooks, data dictionaries. They say what the schema
+  cannot: what counts, what is excluded, how a figure is calculated.
+- **A model.** It reads both, writes definitions in plain language, connects a document's
+  concepts to the tables that record them, and proposes SQL for metrics.
 
-## Metrics
+Each entry records its `origin`: `schema`, `document` or `model`.
 
-Metrics describe calculations associated with a term. For example, net revenue might exclude pending orders and subtract refunds. Check generated definitions against [reference SQL](../examples/reference.sql); a generated metric is not a certified business rule.
+## Build modes
 
-## Builds
+| Mode | Uses a model | What you get |
+| --- | --- | --- |
+| `llm` | Yes | Written definitions, documents read in full, relationships described, metrics with verified SQL, rules. Answers to questions. |
+| `deterministic` | No | Terms from tables, attribute roles, declared and data-confirmed joins, glossary definitions and formulas taken from documents by pattern. |
+| `auto` (default) | If configured | `llm` when the workspace has a model, `deterministic` otherwise. |
 
-A build discovers the schema, generates definitions and validates the result. Only `ready` publishes a new version. A failed or cancelled rebuild leaves the previous publication available. A client timeout stops polling, not the build. Check the job ID before retrying.
+Deterministic builds are reproducible: the same schema and documents give the same ontology.
+They are a useful baseline, a fallback and a way to evaluate Anchor before sending anything to a
+provider.
 
-After publication, reuse the ontology for questions. Rebuild when schema or model settings change. See the [build contract](architecture.md#build-contract) for job states and recovery.
+## What keeps a model honest
+
+A model is useful and fallible. Anchor does not publish what it cannot check.
+
+- **Grounding.** Every definition, rule or metric a model takes from a document must come with
+  a verbatim quote. Anchor searches the document for that quote. If it is not there, the finding
+  is dropped. For scanned PDFs, read by the model as images, quotes cannot be checked and are
+  marked `verified: false`.
+- **SQL gate.** Any SQL a model writes must be a single read-only `SELECT` over tables in the
+  catalog. Everything else is rejected before it reaches a database.
+- **Verification.** A metric's SQL is compiled against the source with `EXPLAIN`. If it fails,
+  the model gets one chance to repair it. SQL that still fails is never published: the metric
+  is dropped with a warning on the build or, when a document defines it, kept with its formula
+  and **without** SQL. `verified: true` means the query compiled, not that the number is right:
+  review metrics as you would review code.
+- **Validation.** The finished document is checked for referential integrity. An inconsistent
+  ontology is never published.
+
+## Builds and publications
+
+A build is a background job: `queued → ingesting → compiling → validating → ready`, or `failed`
+or `cancelled`. Only `ready` publishes. Publishing is atomic: readers see the previous ontology
+until the new one is complete, and a failed rebuild leaves the previous one in place.
+
+Each publication is an immutable YAML document identified by the SHA-256 of its bytes. Export
+it, keep it in version control and [compare versions](typescript.md#compare-two-exports) to
+review what a rebuild changed before agents rely on it.
+
+Build once during setup and again when the schema or the documents change. Do not build before
+each question.
+
+## Search and answers
+
+**Search** ranks terms for a phrase by keyword relevance. With an embedding model it also uses
+meaning, and combines the two rankings.
+
+**Ask** answers a question in four steps: find the relevant terms, have the model plan (answer
+from definitions, or write SQL), run the SQL read-only through the same gate, and compose the
+answer from the result. A rejected or failing query is sent back for correction a bounded number
+of times. The response carries the answer, the SQL, the rows and the terms used, so you can
+always inspect how an answer was produced.
+
+## Workspaces
+
+A workspace owns its sources, documents, builds, published ontology and model settings. A
+self-hosted server is one workspace by default. [Multi-tenant mode](multi-tenancy.md) hosts many,
+isolated by PostgreSQL row-level security and separate encryption keys.

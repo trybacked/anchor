@@ -17,7 +17,7 @@ Keep preview labels until the release owner records evidence for each gate. Use 
 ## End-to-end verification
 
 - [ ] Connect a dedicated read-only source and verify credential redaction.
-- [ ] Generate an ontology, poll to `ready`, inspect terms and relationships and verify the export digest.
+- [ ] Upload a document, generate an ontology with a configured model, poll to `ready`, inspect terms, relationships, metrics and evidence, and verify the export digest.
 - [ ] Verify semantic search against expected concepts using real models.
 - [ ] Check natural language answers, generated SQL and streaming completion against [known results](acceptance.md). Exercise cancellation, quotas and provider errors.
 

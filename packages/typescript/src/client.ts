@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { basename } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { type Options, resolveOptions } from "./config.js";
 import { AnchorError, failure, httpError } from "./errors.js";
@@ -6,17 +8,34 @@ import { RequestScope } from "./request.js";
 import { readEvents } from "./stream.js";
 import type {
   Answer,
+  AvailableModels,
   Build,
   BuildHandle,
+  BuildOptions,
+  ChatProvider,
+  ChatSettings,
+  Document,
+  EmbeddingSettings,
+  Metric,
+  ModelSettings,
   Ontology,
   Page,
   PageOptions,
   Relationship,
   RequestOptions,
+  Rule,
   Source,
   Term,
+  UploadOptions,
   WaitOptions,
 } from "./types.js";
+
+/** Drop undefined values so that both SDKs put the same JSON on the wire. */
+function compact(fields: Record<string, unknown>) {
+  return Object.fromEntries(
+    Object.entries(fields).filter(([, value]) => value !== undefined),
+  );
+}
 
 function segment(id: string) {
   if (!id.trim() || id === "." || id === "..")
@@ -75,7 +94,8 @@ export class Anchor {
     const response = await scope.run(() => {
       const headers = new Headers(init.headers);
       headers.set("Authorization", `Bearer ${this.#key}`);
-      if (init.body) headers.set("Content-Type", "application/json");
+      if (init.body && !headers.has("Content-Type"))
+        headers.set("Content-Type", "application/json");
       return this.#send(`${this.#origin}/v1${path}`, {
         ...init,
         signal: scope.signal,
@@ -125,6 +145,18 @@ export class Anchor {
     });
   }
 
+  #put<T>(path: string, body: unknown, signal?: AbortSignal) {
+    return this.#json<T>(path, {
+      method: "PUT",
+      body: JSON.stringify(body),
+      signal,
+    });
+  }
+
+  async #remove(path: string, signal?: AbortSignal) {
+    await this.#consume(path, { method: "DELETE", signal }, async () => {});
+  }
+
   #page<T>(path: string, { skip = 0, limit = 50, signal }: PageOptions = {}) {
     return this.#json<Page<T>>(`${path}?skip=${skip}&limit=${limit}`, {
       signal,
@@ -144,21 +176,67 @@ export class Anchor {
   }
 
   async removeSource(id: string, { signal }: RequestOptions = {}) {
-    await this.#consume(
-      `/sources/${segment(id)}`,
-      { method: "DELETE", signal },
-      async () => {},
-    );
+    await this.#remove(`/sources/${segment(id)}`, signal);
   }
 
+  /**
+   * Upload a document to learn from: PDF, Word, PowerPoint, Excel, HTML,
+   * Markdown or text. Pass a file path, or bytes together with `name`.
+   *
+   * The server picks the parser from the file name and content; `mediaType`
+   * only matters for a name without a recognized extension. Uploading the
+   * same bytes again returns the existing document.
+   */
+  async upload(
+    file: string | Uint8Array | ArrayBuffer | Blob,
+    { name, mediaType, signal }: UploadOptions = {},
+  ): Promise<Document> {
+    let body: Uint8Array | ArrayBuffer | Blob;
+    if (typeof file === "string") {
+      body = await readFile(file).catch(() => {
+        throw new AnchorError("Cannot read the file to upload");
+      });
+      name ??= basename(file);
+    } else {
+      body = file;
+    }
+    if (!name?.trim())
+      throw new AnchorError("Pass a name when uploading bytes");
+    return this.#json<Document>(`/documents?name=${encodeURIComponent(name)}`, {
+      method: "POST",
+      body: body as BodyInit,
+      signal,
+      headers: { "Content-Type": mediaType ?? "application/octet-stream" },
+    });
+  }
+
+  documents(options?: PageOptions) {
+    return this.#page<Document>("/documents", options);
+  }
+
+  document(id: string, { signal }: RequestOptions = {}) {
+    return this.#json<Document>(`/documents/${segment(id)}`, { signal });
+  }
+
+  async removeDocument(id: string, { signal }: RequestOptions = {}) {
+    await this.#remove(`/documents/${segment(id)}`, signal);
+  }
+
+  /**
+   * Start a build from a source, documents or both.
+   *
+   * The returned promise resolves to the queued build. Call `wait()` on it,
+   * or on the resolved build, to poll until it is ready, failed or cancelled.
+   */
   build({
     sourceId,
+    documentIds,
+    mode,
+    instructions,
+    language,
     idempotencyKey,
     signal,
-  }: RequestOptions & {
-    sourceId: string;
-    idempotencyKey?: string;
-  }) {
+  }: BuildOptions = {}) {
     const wait = (options?: WaitOptions): Promise<Build> =>
       waitForBuild(submitted, (id, pollSignal) => this.status(id, pollSignal), {
         ...options,
@@ -170,11 +248,22 @@ export class Anchor {
       });
     const submitted: Promise<BuildHandle> = this.#post<Build>(
       "/builds",
-      { source_id: sourceId },
+      compact({
+        source_id: sourceId,
+        document_ids: documentIds,
+        mode,
+        instructions,
+        language,
+      }),
       signal,
       idempotencyKey ? { "Idempotency-Key": idempotencyKey } : undefined,
     ).then((build) => ({ ...build, wait }));
     return Object.assign(submitted, { wait });
+  }
+
+  /** Builds of this workspace, newest first. */
+  builds(options?: PageOptions) {
+    return this.#page<Build>("/builds", options);
   }
 
   status(id: string, signal?: AbortSignal) {
@@ -208,7 +297,7 @@ export class Anchor {
         headers: { Accept: "text/event-stream" },
         body: JSON.stringify({ question, stream: true }),
       });
-      yield* readEvents(response, scope);
+      yield* readEvents(response, scope, this.#key);
     } finally {
       scope.close();
     }
@@ -224,6 +313,81 @@ export class Anchor {
 
   relationships(options?: PageOptions) {
     return this.#page<Relationship>("/ontology/relationships", options);
+  }
+
+  metrics(options?: PageOptions) {
+    return this.#page<Metric>("/ontology/metrics", options);
+  }
+
+  rules(options?: PageOptions) {
+    return this.#page<Rule>("/ontology/rules", options);
+  }
+
+  /** The models in effect for this workspace. Keys are never returned. */
+  models({ signal }: RequestOptions = {}) {
+    return this.#json<ModelSettings>("/settings/models", { signal });
+  }
+
+  /**
+   * Connect a provider key and choose models for this workspace. Keys are
+   * stored encrypted on the server. Omit `apiKey` to keep the stored one.
+   */
+  configureModels(
+    { chat, embedding }: { chat?: ChatSettings; embedding?: EmbeddingSettings },
+    { signal }: RequestOptions = {},
+  ) {
+    const section = (settings?: ChatSettings | EmbeddingSettings) =>
+      settings &&
+      compact({
+        provider: settings.provider,
+        model: settings.model,
+        api_key: settings.apiKey,
+        base_url: settings.baseURL,
+        effort: "effort" in settings ? settings.effort : undefined,
+        dimensions: "dimensions" in settings ? settings.dimensions : undefined,
+      });
+    return this.#put<ModelSettings>(
+      "/settings/models",
+      compact({ chat: section(chat), embedding: section(embedding) }),
+      signal,
+    );
+  }
+
+  /** Forget this workspace's model settings and use the server defaults. */
+  async resetModels({ signal }: RequestOptions = {}) {
+    await this.#remove("/settings/models", signal);
+  }
+
+  /**
+   * Model ids a provider offers to a key.
+   *
+   * Without `provider`, lists the models of the provider this workspace
+   * already uses. With `provider` (and usually `apiKey`), checks that key and
+   * lists its models without storing anything: call this first, then save the
+   * choice with `configureModels`.
+   */
+  availableModels({
+    provider,
+    apiKey,
+    baseURL,
+    signal,
+  }: {
+    provider?: ChatProvider;
+    apiKey?: string;
+    baseURL?: string;
+  } & RequestOptions = {}) {
+    if (provider === undefined) {
+      if (apiKey !== undefined || baseURL !== undefined)
+        throw new AnchorError("Pass provider together with apiKey or baseURL");
+      return this.#json<AvailableModels>("/settings/models/available", {
+        signal,
+      });
+    }
+    return this.#post<AvailableModels>(
+      "/settings/models/available",
+      compact({ provider, api_key: apiKey, base_url: baseURL }),
+      signal,
+    );
   }
 
   readiness({ signal }: RequestOptions = {}) {
