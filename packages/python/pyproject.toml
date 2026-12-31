@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "trybacked-anchor"
-version = "1.0.0rc1"
-description = "Synchronous Python client and CLI for Anchor"
+version = "1.0.0rc2"
+description = "Python client and CLI for Anchor, the ontology layer for AI agents"
 authors = [{ name = "Backed" }]
 readme = "README.md"
 license = "Apache-2.0"

@@ -12,147 +12,190 @@
 </p>
 
 <p align="center">
-  Anchor turns your database into a searchable ontology of business concepts, relationships and metrics.<br />
-  Connect your data once and give every AI agent a consistent understanding of how your business works.
+  Anchor reads your database and the documents that explain it, and builds a searchable ontology of<br />
+  business terms, relationships, metrics and rules. Bring your own OpenAI or Claude key, pick the model,<br />
+  and every agent gets the same definitions, each traced to the column or the page it came from.
 </p>
 
 <p align="center">
   <a href="docs/typescript.md"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript SDK" /></a>
   <a href="docs/python.md"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python SDK" /></a>
   <a href="docs/mcp.md"><img src="https://img.shields.io/badge/MCP-stdio-000000?style=for-the-badge&amp;logo=modelcontextprotocol&amp;logoColor=white" alt="MCP over stdio" /></a>
-  <a href="docs/api-reference.md"><img src="https://img.shields.io/badge/REST_API-v1-1B4D3E?style=for-the-badge&amp;logo=openapiinitiative&amp;logoColor=white" alt="REST API v1" /></a>
+  <a href="docs/api.md"><img src="https://img.shields.io/badge/REST_API-v1-1B4D3E?style=for-the-badge&amp;logo=openapiinitiative&amp;logoColor=white" alt="REST API v1" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge" alt="License: Apache 2.0" /></a>
 </p>
 
 <p align="center">
-  <a href="docs/cloud.md"><strong>Anchor Cloud (Coming Soon)</strong></a> · <a href="docs/README.md">Documentation</a> · <a href="#sdk-examples">Examples</a> · <a href="#self-hosting">Self-hosting</a>
+  <a href="docs/quickstart.md"><strong>Quickstart</strong></a> · <a href="docs/README.md">Documentation</a> · <a href="examples/README.md">Examples</a> · <a href="docs/models.md">Models</a> · <a href="docs/cloud.md">Anchor Cloud (Coming Soon)</a>
 </p>
+
+## What it does
+
+```mermaid
+flowchart LR
+    db[(Database)] --> engine
+    docs[PDF · Word · Excel<br/>PowerPoint · Markdown] --> engine
+    key[Your OpenAI or Claude key<br/>and the model you choose] -.-> engine
+    engine[Anchor engine] --> ontology[Ontology<br/>terms · relationships<br/>metrics · rules]
+    ontology --> agents[Agents and apps<br/>SDK · REST · MCP · CLI]
+```
+
+Does *net revenue* exclude pending orders and subtract refunds? The schema does not say, but the
+finance policy does. Anchor reads both. It links each business definition to the tables and
+columns behind it, keeps the sentence and page that prove it, writes SQL for the metrics and
+checks that SQL against your database before publishing. Every agent then consults one answer.
+
+| | |
+| --- | --- |
+| **Any model** | Connect an OpenAI or Anthropic key, or any OpenAI-compatible endpoint, and choose the model per workspace. [How models are used](docs/models.md). |
+| **Databases and documents** | PostgreSQL sources, plus PDF, Word, PowerPoint, Excel, HTML, Markdown and text. Build from either or both. [Documents](docs/documents.md). |
+| **Grounded** | Every definition taken from a document carries a verbatim quote. Quotes that are not in the document are dropped, not published. |
+| **Verified metrics** | Proposed SQL must pass a read-only gate and compile against the source. SQL that fails is never published; a documented metric then keeps its formula only. |
+| **Works without a model** | No key? The deterministic mode still catalogs the schema, confirms joins on data and lifts glossaries out of documents. |
+| **Yours** | Self-hosted, Apache-2.0. Keys are encrypted at rest and never returned. Data values can be kept out of prompts entirely. |
 
 ## Quickstart
 
-**Anchor Cloud preview.** This is the planned hosted workflow. To run Anchor today, follow the [self-hosted quickstart](docs/local-quickstart.md).
+Start one workspace with a synthetic store to try it on. You need Docker and
+[uv](https://docs.astral.sh/uv/).
 
-### 1. Install
+```sh
+docker compose up -d --wait
 
-Install the release candidate from this repository: [TypeScript (`@trybacked/anchor`)](docs/typescript.md#install-from-this-repository) or [Python (`trybacked-anchor`)](docs/python.md#install-from-this-repository). Neither is published yet. The older npm `0.6.0` client is incompatible.
-
-### 2. Get your API key
-
-At launch, create a workspace in [Anchor Cloud](docs/cloud.md) and generate a key. Both SDKs read `ANCHOR_API_KEY` from your server environment. No Cloud URL is needed.
-
-`ANCHOR_API_KEY=anchor_live_your_key` (placeholder)
-
-### 3. Connect your data
-
-Store a read-only PostgreSQL connection URL in `DATABASE_URL` and pass it to `anchor.connect()` once. Your agents never need the database password.
-
-### 4. Build your ontology
-
-`anchor.build()` starts a background job. Wait for `ready` before querying. Build during setup and after schema changes, not before each question.
-
-### 5. Ask a question
-
-Call `anchor.ask()` in natural language. Read the answer or inspect the generated SQL and rows behind it.
-
-## SDK examples
-
-### TypeScript
-
-```ts
-import Anchor from "@trybacked/anchor";
-
-const anchor = new Anchor();
-const source = await anchor.connect({
-  url: process.env.DATABASE_URL!
-});
-
-const job = await anchor.build({ sourceId: source.id });
-const build = await job.wait();
-if (build.status !== "ready") {
-  throw new Error(build.error ?? build.status);
-}
-
-const { answer } = await anchor.ask(
-  "Which customers generate the most revenue?"
-);
-console.log(answer);
+export ANCHOR_BASE_URL=http://127.0.0.1:8000
+export ANCHOR_API_KEY="$(docker compose exec -T api cat /run/anchor/api_key)"
+export DATABASE_URL="$(docker compose exec -T api cat /run/anchor/demo_url)"
 ```
 
-<details>
-<summary>Python</summary>
+Install the `anchor` command, register the database named by `DATABASE_URL` and add the document
+that explains it:
+
+```sh
+uv tool install ./packages/python
+anchor connect
+anchor upload examples/store/policy.pdf
+```
+
+List the models your key can use, choose one and build. For OpenAI export `OPENAI_API_KEY` and
+pass `--provider openai`. The key is checked with the provider, stored encrypted on your server
+and never printed.
+
+```sh
+export ANTHROPIC_API_KEY=...
+anchor models available --provider anthropic
+anchor models set --model <model id>
+anchor build --wait --timeout 1800
+anchor ask "What is net revenue for completed orders after refunds?"
+```
+
+No key yet? `anchor build --mode deterministic --wait` builds from the schema and the document's
+glossary alone. The [quickstart](docs/quickstart.md) walks through each step, and
+[`examples/local_engine.py`](examples/local_engine.py) runs the engine with no server at all.
+
+## Use it from code
 
 ```python
 import os
 from anchor import Anchor
 
 with Anchor() as anchor:
-    source = anchor.connect(url=os.environ["DATABASE_URL"])
-    job = anchor.build(source_id=source.id)
-    build = job.wait()
+    sources = anchor.sources().items
+    source = sources[0] if sources else anchor.connect(os.environ["DATABASE_URL"])
+    build = anchor.build(source.id).wait()
     if build.status != "ready":
         raise RuntimeError(build.error or build.status)
     print(anchor.ask("Which customers generate the most revenue?").answer)
 ```
 
-</details>
+```ts
+import Anchor from "@trybacked/anchor";
 
-## Core capabilities
+const anchor = new Anchor();
+const source = await anchor.connect({ url: process.env.DATABASE_URL! });
+await anchor.upload("finance/revenue-policy.pdf");
 
-| Capability | What you can do |
-| --- | --- |
-| Discover | Find tables, columns and keys automatically. |
-| Build | Generate business concepts and relationships from your schema. |
-| Search | Find relevant terms and their definitions. |
-| Ask | Query business data in natural language. |
-| Inspect | Trace terms to columns, relationships and generated SQL. |
-| Export | Save the ontology as checksummed YAML. |
-| Integrate | Give agents access through SDKs, REST or MCP. |
+const build = await anchor.build({ sourceId: source.id }).wait();
+if (build.status !== "ready") throw new Error(build.error ?? build.status);
 
-Discovery and export have been tested locally. Ontology generation, semantic search and answers are implemented but still need [end-to-end verification with real models](docs/acceptance.md).
-
-## How it works
-
-```mermaid
-flowchart LR
-    sources[Data Sources] --> anchor[Anchor] --> ontology[Shared Ontology] --> agents[AI Agents and Applications]
+const { answer } = await anchor.ask("Which customers generate the most revenue?");
+console.log(answer);
 ```
 
-Does *net revenue* exclude pending orders and subtract refunds? Anchor links business definitions to the tables and columns behind them, so different agents can consult the same definition. [Explore the sample store](examples/README.md).
+Both SDKs speak the same [REST API](docs/api.md). Agents in Cursor or Claude Desktop reach the
+ontology through six read-only [MCP tools](docs/mcp.md).
 
-## Integrations
+## What gets built
 
-[TypeScript](docs/typescript.md) and [Python](docs/python.md) use the same [REST API](docs/api-reference.md). Connect Cursor or Claude Desktop through [five read-only MCP tools](docs/mcp.md), or manage builds and exports from the [CLI](docs/cli.md).
+```yaml
+metrics:
+- id: net_revenue
+  name: Net revenue
+  term: payment
+  formula: amount paid on completed orders minus amount refunded
+  sql: SELECT SUM(p.amount - COALESCE(r.amount, 0)) AS value FROM public.orders AS o JOIN ...
+  verified: true          # compiled against the source before publishing
+  evidence:
+  - source: doc.policy
+    quote: Net revenue is defined as the amount paid on completed orders minus the amount refunded.
+    page: 1
+```
+
+The ontology is one YAML document in an open format, [`anchor.ontology/v1`](docs/ontology-format.md).
+Each publication is immutable and identified by its SHA-256, so you can export it, review it in a
+pull request and [diff two versions](docs/typescript.md#compare-two-exports) in CI.
+
+## Repository
+
+```
+packages/engine       anchor-engine   The engine: ontology model, model providers, documents,
+                                      sources, build pipeline, retrieval and answers. A library and CLI.
+apps/server           anchor-server   REST API and build worker on PostgreSQL. Multi-tenant capable.
+packages/python       trybacked-anchor  Python SDK and the `anchor` CLI.
+packages/typescript   @trybacked/anchor Node.js SDK, offline snapshots and `anchor-diff`.
+packages/mcp          anchor-mcp      Read-only MCP server for agents.
+deploy/               Compose bootstrap. The stack itself is compose.yaml and Dockerfile.
+examples/             A synthetic store, its revenue policy and runnable scripts.
+docs/                 Guides, reference and the OpenAPI contract.
+tests/                One tree: engine, server, sdk and end-to-end.
+```
+
+[Architecture](docs/architecture.md) explains how the pieces fit and why.
+
+## Status
+
+`1.0.0-rc.2`. The engine, server, SDKs and CLI are covered by an automated suite that runs against
+scripted models, mocked provider APIs and a real PostgreSQL. Requests to the live OpenAI and
+Anthropic APIs are implemented from their current documentation but are **not** exercised by that
+suite: run the [acceptance checks](docs/acceptance.md) with your own key before relying on a
+model in production. Packages are installed from this repository; they are not published to
+PyPI or npm yet.
 
 ## Deployment options
 
-| | [Anchor Cloud](docs/cloud.md) (Coming Soon) | [Self-hosted](docs/self-host.md) |
+| | [Self-hosted](docs/self-hosting.md) | [Anchor Cloud](docs/cloud.md) (Coming Soon) |
 | --- | --- | --- |
-| Infrastructure | Managed | Your own |
-| Setup | API key | Docker Compose |
-| Model configuration | Managed | Configurable |
-| SDKs | TypeScript and Python | TypeScript and Python |
-| REST API | v1 | v1 |
-| MCP | Read-only tools | Read-only tools |
-| Updates | Managed | Manual |
-
-## Self-hosting
-
-Run one trusted workspace with one PostgreSQL source, without a Backed account. From the repository root with [Docker Compose prerequisites](docs/self-host.md) installed:
-
-```sh
-docker compose up -d --wait
-```
-
-[Connect the demo database](docs/local-quickstart.md) or configure [model providers](docs/self-host.md#enable-inference-deliberately) and [database permissions](docs/sources.md).
+| Infrastructure | Your own: Docker Compose, Railway or any container host | Managed |
+| Models | Your key, your choice of model | Managed |
+| SDKs, REST, MCP | Yes | Yes |
+| Updates | Manual | Managed |
 
 ## Documentation
 
-[Documentation index](docs/README.md) · [Core concepts](docs/concepts.md) · [OpenAPI](docs/openapi.json) · [Architecture](docs/architecture.md) · [Security](docs/security.md)
+[Index](docs/README.md) · [Concepts](docs/concepts.md) · [Models](docs/models.md) ·
+[Documents](docs/documents.md) · [Sources](docs/sources.md) · [API](docs/api.md) ·
+[Configuration](docs/configuration.md) · [Security](docs/security.md) ·
+[Upgrading from rc.1](MIGRATION.md)
 
 ## Contributing
 
-Start with the [development guide](CONTRIBUTING.md). Include a test for behavior changes and update the relevant SDK examples.
+Start with the [development guide](CONTRIBUTING.md). Include a test for behavior changes and
+update the SDK examples they touch. Report vulnerabilities [privately](SECURITY.md).
 
 ## License and acknowledgements
 
-© 2026 [Backed](https://backed.app). Licensed under [Apache-2.0](LICENSE). Anchor embeds [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology/tree/48dd4938aacaa8d8a80b87399cb5247abed94058), an independent upstream project. No NVIDIA affiliation or endorsement is implied. [Notices](NOTICE).
+© 2026 [Backed](https://backed.app). Licensed under [Apache-2.0](LICENSE).
+
+Earlier release candidates embedded [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology).
+This release replaces it with Anchor's own engine and contains no NVIDIA code. The idea of
+compiling a database into an ontology owes a debt to that project; no affiliation or endorsement
+is implied. See [NOTICE](NOTICE).

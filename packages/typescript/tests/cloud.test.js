@@ -70,7 +70,9 @@ test("registration never retries a failed local connection on Cloud", async () =
       throw new Error("offline");
     });
     await assert.rejects(anchor.connect({ url }), { code: "network_error" });
-    assert.deepEqual(calls, [[`${localhost}/v1/sources`, JSON.stringify({ url })]]);
+    assert.deepEqual(calls, [
+      [`${localhost}/v1/sources`, JSON.stringify({ url })],
+    ]);
   }
 });
 
@@ -155,7 +157,7 @@ function safe(code, status) {
   };
 }
 
-test("HTTP errors use safe status defaults and allowlisted service codes", async () => {
+test("HTTP errors use safe status defaults and well-formed service codes", async () => {
   for (const [status, code, explicit] of [
     [302, "http_error"],
     [400, "bad_request"],
@@ -173,6 +175,11 @@ test("HTTP errors use safe status defaults and allowlisted service codes", async
     [503, "workspace_unavailable", true],
     [503, "models_disabled", true],
     [401, "invalid_api_key", true],
+    [413, "payload_too_large"],
+    [413, "document_too_large", true],
+    [409, "rebuild_required", true],
+    // A code from a newer server is kept; its text is still never shown.
+    [418, "code_from_a_newer_server", true],
   ]) {
     const anchor = client({ apiKey: live }, async () =>
       Response.json(
@@ -187,6 +194,23 @@ test("HTTP errors use safe status defaults and allowlisted service codes", async
       ),
     );
     await assert.rejects(anchor.ask("private-data"), safe(code, status));
+  }
+  // Only strings shaped like a code are accepted as one.
+  for (const code of [
+    "Not A Code",
+    "x".repeat(65),
+    "1st",
+    `leak_${live}`,
+    7,
+    null,
+  ]) {
+    const anchor = client({ apiKey: live }, async () =>
+      Response.json(
+        { error: { code, message: "private-data" } },
+        { status: 409 },
+      ),
+    );
+    await assert.rejects(anchor.ask("private-data"), safe("conflict", 409));
   }
 });
 
@@ -235,7 +259,10 @@ test("client and caller abort are sanitized and stop work", async () => {
   const signal = AbortSignal.abort(new Error(live));
   const stopped = client({ apiKey: live, signal });
   await assert.rejects(stopped.readiness(), safe("aborted"));
-  await assert.rejects(stopped.build({ sourceId: "s" }).wait(), safe("aborted"));
+  await assert.rejects(
+    stopped.build({ sourceId: "s" }).wait(),
+    safe("aborted"),
+  );
   const controller = new AbortController();
   const pending = client({ apiKey: local }, () => new Promise(() => {}));
   const answer = pending.ask("?", { signal: controller.signal });
@@ -245,11 +272,13 @@ test("client and caller abort are sanitized and stop work", async () => {
 
 test("abort after a progress event stops a buffered SSE result", async () => {
   const controller = new AbortController();
-  const anchor = client({ apiKey: local }, async () =>
-    new Response(
-      'data: {"type":"progress","stage":"query"}\n\ndata: {"type":"result","answer":"x"}\n\ndata: [DONE]\n\n',
-      { headers: { "content-type": "text/event-stream" } },
-    ),
+  const anchor = client(
+    { apiKey: local },
+    async () =>
+      new Response(
+        'data: {"type":"progress","stage":"query"}\n\ndata: {"type":"result","answer":"x"}\n\ndata: [DONE]\n\n',
+        { headers: { "content-type": "text/event-stream" } },
+      ),
   );
   const stream = anchor.stream("?", { signal: controller.signal });
   assert.equal((await stream.next()).value.stage, "query");

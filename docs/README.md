@@ -1,25 +1,54 @@
 # Anchor documentation
 
-## Getting started
+Anchor builds a business ontology from your database and your documents with the model you
+choose, and serves it to agents. New here? Start with the [quickstart](quickstart.md).
 
-[Introduction](quickstart.md) · [Cloud quickstart (preview)](cloud.md) · [Self-hosted quickstart](local-quickstart.md) · [Authentication](authentication.md) · [Configuration](configuration.md)
+## Start
 
-## SDKs and tools
+| | |
+| --- | --- |
+| [Quickstart](quickstart.md) | Run the stack, connect a database, add a PDF, choose a model, build and ask. |
+| [Concepts](concepts.md) | Terms, relationships, metrics, rules and evidence. How a build works. |
+| [Examples](../examples/README.md) | A synthetic store, its policy and runnable scripts. |
 
-[TypeScript](typescript.md) · [Python](python.md) · [CLI](cli.md) · [MCP for Cursor and Claude Desktop](mcp.md)
+## Build ontologies
 
-## Core concepts
+| | |
+| --- | --- |
+| [Models](models.md) | Connect an OpenAI or Anthropic key, choose the model, use a compatible endpoint. What is sent. |
+| [Documents](documents.md) | PDF, Word, PowerPoint, Excel, HTML, Markdown. How definitions are grounded. |
+| [Sources](sources.md) | PostgreSQL reader requirements and the checks a source must pass. |
+| [Ontology format](ontology-format.md) | The `anchor.ontology/v1` document, field by field. |
+| [The engine](engine.md) | Use the engine as a Python library or CLI, without a server. |
 
-[Sources](concepts.md#sources) · [Ontologies](concepts.md#ontologies) · [Terms](concepts.md#terms) · [Relationships](concepts.md#relationships) · [Metrics](concepts.md#metrics) · [Builds](concepts.md#builds)
+## Integrate
 
-## API
+| | |
+| --- | --- |
+| [REST API](api.md) | Every operation, errors, pagination, streaming. [OpenAPI](openapi.json). |
+| [Python SDK](python.md) · [TypeScript SDK](typescript.md) | Typed clients with the same wire protocol. |
+| [CLI](cli.md) | The `anchor` command. |
+| [MCP](mcp.md) | Six read-only tools for Cursor, Claude Desktop and other agents. |
 
-[REST API](api-reference.md) · [Operation index](protocol.md) · [OpenAPI](openapi.json) · [Errors](api-reference.md#errors) · [Streaming and exports](api-reference.md#streams-and-files)
+## Operate
 
-## Deployment
+| | |
+| --- | --- |
+| [Self-hosting](self-hosting.md) | Compose, keys, rotation, backups, upgrades, scaling workers. |
+| [Railway](railway.md) | One container and a managed PostgreSQL. |
+| [Configuration](configuration.md) | Every environment variable. |
+| [Multi-tenancy](multi-tenancy.md) | Many workspaces in one deployment, isolated by row-level security. |
+| [Security](security.md) | What is protected, how, and what is not. |
+| [Architecture](architecture.md) | Components, data flow and design decisions. |
+| [Troubleshooting](troubleshooting.md) | Symptoms and fixes. |
+| [Acceptance](acceptance.md) | Checks to run with a real provider key before production. |
 
-[Anchor Cloud](cloud.md) · [Self-hosting](self-host.md) · [Model providers](engine-install.md#configure-inference-at-runtime) · [Source permissions](sources.md) · [Security](security.md) · [Backups](self-host.md#persistence-and-recovery)
+## Anchor Cloud (Coming Soon)
 
-## Maintenance
+[Cloud preview](cloud.md) · [Private gateway contract](cloud-integration.md) ·
+[Launch checklist](cloud-launch-checklist.md)
 
-[Troubleshooting](troubleshooting.md) · [Migration](../MIGRATION.md) · [Architecture](architecture.md) · [Gateway contract](cloud-integration.md) · [Launch checklist](cloud-launch-checklist.md) · [Contributing](../CONTRIBUTING.md)
+## Project
+
+[Upgrading from rc.1](../MIGRATION.md) · [Changelog](../CHANGELOG.md) ·
+[Contributing](../CONTRIBUTING.md) · [Security policy](../SECURITY.md)

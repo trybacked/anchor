@@ -14,9 +14,18 @@ import {
 import { basename, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { AnchorError } from "./errors.js";
-import { checkScope, compare, maxSize, model } from "./model.js";
+import { compare, type Model, maxSize, model } from "./model.js";
 
-export { checkScope, maxSize };
+export { maxSize };
+
+/**
+ * A scope names what a snapshot belongs to, for example a workspace or an
+ * environment. Snapshots of different scopes are never compared.
+ */
+export function checkScope(scope: string) {
+  if (typeof scope !== "string" || !scope.trim() || scope !== scope.trim())
+    throw new AnchorError("Explicit snapshot scope required");
+}
 
 const hash = (bytes: Buffer) =>
   createHash("sha256").update(bytes).digest("hex");
@@ -37,14 +46,14 @@ async function read(path: string) {
   }
 }
 
-async function load(path: string) {
+async function load(path: string): Promise<Model & { scope?: string }> {
   if (!(await lstat(path)).isDirectory()) return model(await read(path));
-  const bytes = await read(join(path, "model.yaml"));
+  const bytes = await read(join(path, "ontology.yaml"));
   const meta = JSON.parse((await read(join(path, "metadata.json"))).toString());
   if (hash(bytes) !== meta.digest || basename(resolve(path)) !== meta.digest)
     throw new AnchorError("Snapshot integrity check failed");
-  checkScope(meta.database);
-  return model(bytes, meta.database);
+  checkScope(meta.scope);
+  return { ...model(bytes), scope: meta.scope };
 }
 
 async function restrictWindowsAccess(stage: string) {
@@ -67,14 +76,19 @@ async function restrictWindowsAccess(stage: string) {
   ]);
 }
 
+/**
+ * Store an exported ontology under its SHA-256. A snapshot is immutable: saving
+ * the same bytes again returns the existing one, and a changed file fails the
+ * integrity check instead of being overwritten.
+ */
 export async function saveSnapshot(
   bytes: Buffer,
-  database: string,
+  scope: string,
   directory = ".anchor",
 ) {
-  checkScope(database);
+  checkScope(scope);
   const original = Buffer.from(bytes);
-  model(original, database);
+  model(original);
   const digest = hash(original);
   const path = join(directory, digest);
   await mkdir(directory, { recursive: true, mode: 0o700 });
@@ -85,17 +99,17 @@ export async function saveSnapshot(
   )
     throw new AnchorError("Use a private snapshot directory (0700)");
   const stage = await mkdtemp(join(directory, ".pending-"));
-  const files = [join(stage, "model.yaml"), join(stage, "metadata.json")];
+  const files = [join(stage, "ontology.yaml"), join(stage, "metadata.json")];
   let published = false;
   try {
     if (process.platform === "win32") await restrictWindowsAccess(stage);
-    await writeFile(join(stage, "model.yaml"), original, {
+    await writeFile(join(stage, "ontology.yaml"), original, {
       mode: 0o400,
       flag: "wx",
     });
     await writeFile(
       join(stage, "metadata.json"),
-      JSON.stringify({ database, digest }),
+      JSON.stringify({ scope, digest }),
       { mode: 0o400, flag: "wx" },
     );
     try {
@@ -110,7 +124,7 @@ export async function saveSnapshot(
         throw error;
       if (
         !(await lstat(path)).isDirectory() ||
-        (await load(path)).database !== database
+        (await load(path)).scope !== scope
       )
         throw new AnchorError("Snapshot conflict");
     }
@@ -124,18 +138,26 @@ export async function saveSnapshot(
       await rmdir(stage);
     }
   }
-  return { database, digest, path };
+  return { scope, digest, path };
 }
 
 export async function snapshotFile(
   path: string,
-  database: string,
+  scope: string,
   directory?: string,
 ) {
-  checkScope(database);
-  return saveSnapshot(await read(path), database, directory);
+  checkScope(scope);
+  return saveSnapshot(await read(path), scope, directory);
 }
 
+/** Compare two exports. Each side is a YAML file or a snapshot directory. */
 export async function diff(a: string, b: string) {
-  return compare(await load(a), await load(b));
+  const [before, after] = [await load(a), await load(b)];
+  if (
+    before.scope !== undefined &&
+    after.scope !== undefined &&
+    before.scope !== after.scope
+  )
+    throw new AnchorError("Cannot compare snapshots of different scopes");
+  return compare(before, after);
 }

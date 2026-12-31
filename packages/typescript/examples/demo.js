@@ -1,4 +1,5 @@
-// Adapted from Anchor preview to use the v1 streaming client.
+// Offline walkthrough: compare two exports, then stream a simulated answer.
+// Nothing here contacts a server, a database or a model.
 import { fileURLToPath } from "node:url";
 import { Anchor, diff } from "../dist/index.js";
 
@@ -22,8 +23,9 @@ for (const ignoreRefund of [false, true]) {
     type: "result",
     answer: `EUR ${eur}`,
     sql: null,
+    columns: [],
     rows: [],
-    terms: [],
+    terms: ["order"],
     sources: [],
     metadata: {},
   };

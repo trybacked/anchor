@@ -1,4 +1,5 @@
-// Adapted from the Anchor preview tarball smoke test for a strict TS consumer.
+// Installs the packed tarball into a clean project and compiles every TypeScript
+// example of the documentation in strict mode. Adapted from the Anchor preview.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -49,12 +50,13 @@ try {
   const snippets = [
     new URL("../../../README.md", import.meta.url),
     new URL("../../../docs/cloud.md", import.meta.url),
-    new URL("../../../docs/local-quickstart.md", import.meta.url),
     new URL("../../../docs/typescript.md", import.meta.url),
     join(installed, "README.md"),
   ].flatMap((file) => {
     const readme = readFileSync(file, "utf8");
-    const blocks = [...readme.matchAll(/```(?:ts|typescript)\r?\n([\s\S]*?)```/g)];
+    const blocks = [
+      ...readme.matchAll(/```(?:ts|typescript)\r?\n([\s\S]*?)```/g),
+    ];
     assert.ok(blocks.length, "Missing TypeScript README example");
     return blocks;
   });
@@ -63,7 +65,10 @@ try {
     writeFileSync(join(cwd, name), code);
     return name;
   });
-  writeFileSync(join(cwd, "quickstart.ts"), readFileSync("examples/quickstart.ts"));
+  writeFileSync(
+    join(cwd, "quickstart.ts"),
+    readFileSync("examples/quickstart.ts"),
+  );
   writeFileSync(
     join(cwd, "index.ts"),
     `
@@ -71,7 +76,10 @@ try {
     if (Anchor !== NamedAnchor) throw new Error("Inconsistent Anchor exports");
     async function workflow(client: Anchor, url: string) {
       const source = await client.connect({ url });
-      const build: Build = await client.build({ sourceId: source.id }).wait();
+      const document = await client.upload(new Uint8Array([35]), { name: "notes.md" });
+      const build: Build = await client
+        .build({ sourceId: source.id, documentIds: [document.id], mode: "auto" })
+        .wait();
       const bytes: Buffer = await client.export(build.digest ?? undefined);
       for await (const event of client.stream("Revenue?"))
         if (event.type === "result") console.log(event.answer);

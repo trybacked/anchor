@@ -2,19 +2,78 @@ import { isDeepStrictEqual } from "node:util";
 import { isAlias, parseDocument, visit } from "yaml";
 import { AnchorError } from "./errors.js";
 
+/** The document format this module reads. */
+export const FORMAT = "anchor.ontology/v1";
 export const maxSize = 8 * 1024 * 1024;
+
 type Fields = Record<string, unknown>;
 type Entry = { kind: string; id: string; fields: Fields };
-type Finding = {
-  change: string;
+
+export type Change =
+  /** An entry exists only in the newer document. */
+  | "added"
+  /** An entry exists only in the older document. */
+  | "removed"
+  /** The query behind a metric is different. The SQL itself is never reported. */
+  | "sql-changed"
+  /** A description, formula or rule statement reads differently. */
+  | "definition-changed"
+  /** An entry points at different tables, columns, terms or keys. */
+  | "relationship-changed"
+  /** A metric carries SQL that did not compile against its source. */
+  | "unverified"
+  /** An entry refers to something the document does not contain. */
+  | "missing-reference"
+  /** Any other field, including fields this version does not know. */
+  | "unclassified";
+
+export interface Finding {
+  change: Change;
   kind: string;
   id: string;
   field?: string;
   reference?: string;
+}
+
+export interface Model {
+  entries: Map<string, Entry>;
+  findings: Finding[];
+}
+
+/**
+ * Fields that describe a build or the data at build time, not what the data
+ * means. They differ between two builds of an unchanged business and are
+ * left out of comparisons.
+ */
+const provenance = ["generated_at", "generator"];
+const statistics: Record<string, string[]> = {
+  table: ["rows"],
+  column: ["profile"],
+  foreign_key: ["confidence"],
 };
 
+const definitions = new Set(["description", "formula", "statement"]);
+const references = new Set([
+  "cardinality",
+  "column",
+  "columns",
+  "foreign_keys",
+  "from_term",
+  "primary_key",
+  "referenced_columns",
+  "references",
+  "schema",
+  "source",
+  "table",
+  "tables",
+  "term",
+  "terms",
+  "through",
+  "to_term",
+]);
+
 function invalid(): never {
-  throw new AnchorError("Invalid or incomplete native model");
+  throw new AnchorError("Invalid or incomplete ontology document");
 }
 function object(value: unknown): Fields {
   if (!value || typeof value !== "object" || Array.isArray(value)) invalid();
@@ -26,6 +85,7 @@ function list(value: unknown): unknown[] {
 function id(value: unknown): string {
   return typeof value === "string" && value.trim() ? value : invalid();
 }
+
 function parse(bytes: Buffer) {
   if (bytes.length > maxSize) throw new AnchorError("Export too large");
   try {
@@ -45,41 +105,36 @@ function parse(bytes: Buffer) {
   }
 }
 
-export function checkScope(database: string) {
-  if (!database?.trim() || database !== database.trim())
-    throw new AnchorError("Explicit database ID required");
-}
+/**
+ * Index an exported ontology by entry, and list what is wrong with it on its
+ * own: references that point nowhere and metrics whose SQL never compiled.
+ */
+export function model(bytes: Buffer): Model {
+  const {
+    format,
+    sources = [],
+    catalog = {},
+    terms = [],
+    relationships = [],
+    metrics = [],
+    rules = [],
+    ...root
+  } = parse(bytes);
+  if (format !== FORMAT)
+    throw new AnchorError(`Expected an ${FORMAT} document`);
+  const { tables = [], foreign_keys = [], ...physical } = object(catalog);
 
-export function model(bytes: Buffer, expected?: string) {
-  const { data_layer, semantic_layer, ...root } = parse(bytes);
-  const {
-    databases,
-    foreign_keys = [],
-    joins = [],
-    ...physical
-  } = object(data_layer);
-  const {
-    terms,
-    semantic_fks = [],
-    sql_attributes,
-    custom_analyses = [],
-    ...semantic
-  } = object(semantic_layer);
-  if (list(databases).length !== 1)
-    throw new AnchorError("Expected exactly one database");
-  const { schemas, ...db } = object(list(databases)[0]);
-  const database = id(db.id);
-  checkScope(database);
-  if (expected !== undefined && database !== expected)
-    throw new AnchorError("Database scope mismatch");
   const entries = new Map<string, Entry>();
   const findings: Finding[] = [];
   const key = (kind: string, name: string) => JSON.stringify([kind, name]);
+
   function add(kind: string, fields: Fields, name = id(fields.id)) {
     const k = key(kind, name);
     if (entries.has(k))
       throw new AnchorError(`Duplicate or ambiguous ${kind} ID`);
-    entries.set(k, { kind, id: name, fields });
+    const kept = { ...fields };
+    for (const field of statistics[kind] ?? []) delete kept[field];
+    entries.set(k, { kind, id: name, fields: kept });
     return name;
   }
   function ref(
@@ -99,142 +154,130 @@ export function model(bytes: Buffer, expected?: string) {
         reference,
       });
   }
-  add("model", root, database);
-  add("data_layer", physical, database);
-  add("semantic_layer", semantic, database);
-  add("database", db);
-  function nested(fields: Fields, parent: string, value: string) {
+  function refs(
+    kind: string,
+    name: string,
+    field: string,
+    target: string,
+    values: unknown,
+  ) {
+    for (const value of list(values ?? []))
+      ref(kind, name, field, target, value);
+  }
+  function evidence(kind: string, name: string, values: unknown) {
+    for (const item of list(values ?? []))
+      ref(kind, name, "evidence", "source", object(item).source);
+  }
+  function child(fields: Fields, parent: string, value: string) {
     if (Object.hasOwn(fields, parent))
       throw new AnchorError("Ambiguous parent field");
     return { ...fields, [parent]: value };
   }
-  const names = new Map<string, Set<string>>();
-  for (const schema of list(schemas)) {
-    const { tables, ...s } = object(schema);
-    const schemaId = add("schema", s);
-    for (const table of list(tables)) {
-      const { columns, ...t } = object(table);
-      const tableId = add("table", nested(t, "schemaId", schemaId));
-      const cols = new Set<string>();
-      names.set(tableId, cols);
-      for (const column of list(columns)) {
-        const c = object(column);
-        add("column", nested(c, "tableId", tableId));
-        if (c.name && cols.has(id(c.name)))
-          throw new AnchorError("Ambiguous column name");
-        if (c.name) cols.add(id(c.name));
-      }
-      for (const pk of list(t.pk ?? [])) {
-        if (
-          !cols.has(id(pk)) &&
-          entries.get(key("column", id(pk)))?.fields.tableId !== tableId
-        )
-          findings.push({
-            change: "missing-reference",
-            kind: "table",
-            id: tableId,
-            field: "pk",
-            reference: id(pk),
-          });
-      }
-    }
-  }
-  for (const term of list(terms)) {
-    const { columns_attributes = [], ...t } = object(term);
-    const termId = add("term", t);
-    if (t.generation_status === "fallback")
-      findings.push({ change: "fallback", kind: "term", id: termId });
-    else if (
-      t.generation_status !== undefined &&
-      t.generation_status !== "generated"
-    )
-      invalid();
-    for (const table of list(t.represents ?? []))
-      ref("term", termId, "represents", "table", table);
-    for (const attr of list(columns_attributes)) {
-      const c = object(attr);
-      const name = add("attribute", nested(c, "termId", termId));
-      ref("attribute", name, "column_id", "column", c.column_id);
-    }
-  }
-  function edges(
-    kind: string,
-    values: unknown,
-    from: string,
-    to: string,
-    left: string,
-    right: string,
-  ) {
-    for (const value of list(values)) {
-      const edge = object(value);
-      const name = add(
-        kind,
-        edge,
-        JSON.stringify([id(edge[from]), id(edge[to])]),
+
+  for (const field of provenance) delete root[field];
+  add("ontology", root, "ontology");
+  add("catalog", physical, "catalog");
+  for (const source of list(sources)) add("source", object(source));
+
+  const column = (table: unknown, name: unknown) => `${id(table)}.${id(name)}`;
+  for (const value of list(tables)) {
+    const { columns, ...table } = object(value);
+    const tableId = add("table", table);
+    ref("table", tableId, "source", "source", table.source);
+    for (const item of list(columns)) {
+      const fields = object(item);
+      add(
+        "column",
+        child(fields, "table", tableId),
+        column(tableId, fields.name),
       );
-      ref(kind, name, from, left, edge[from]);
-      ref(kind, name, to, right, edge[to]);
-      if (kind === "join")
-        for (const pair of list(edge.join_columns ?? [])) {
-          for (const side of ["source", "target"]) {
-            const column = id(object(pair)[side]);
-            if (!names.get(id(edge[`${side}_table_id`]))?.has(column))
-              findings.push({
-                change: "missing-reference",
-                kind,
-                id: name,
-                field: side,
-                reference: column,
-              });
-          }
-        }
+    }
+    for (const name of list(table.primary_key ?? []))
+      ref("table", tableId, "primary_key", "column", column(tableId, name));
+  }
+
+  for (const value of list(foreign_keys)) {
+    const fk = object(value);
+    const name = add("foreign_key", fk);
+    for (const [side, columns] of [
+      ["table", "columns"],
+      ["references", "referenced_columns"],
+    ] as const) {
+      ref("foreign_key", name, side, "table", fk[side]);
+      for (const item of list(fk[columns]))
+        ref("foreign_key", name, columns, "column", column(fk[side], item));
     }
   }
-  edges("join", joins, "source_table_id", "target_table_id", "table", "table");
-  edges(
-    "foreign_key",
-    foreign_keys,
-    "source_column_id",
-    "target_column_id",
-    "column",
-    "column",
-  );
-  edges(
-    "semantic_fk",
-    semantic_fks,
-    "column_attribute_id",
-    "column_id",
-    "attribute",
-    "column",
-  );
-  function sqlItems(kind: string, values: unknown, source?: string) {
-    for (const value of list(values)) {
-      const fields = object(value);
-      const name = add(
-        kind,
-        source ? nested(fields, "sourceGroup", source) : fields,
+
+  for (const value of list(terms)) {
+    const { attributes = [], ...term } = object(value);
+    const termId = add("term", term);
+    refs("term", termId, "tables", "table", term.tables);
+    evidence("term", termId, term.evidence);
+    for (const item of list(attributes)) {
+      const attribute = object(item);
+      const name = add("attribute", child(attribute, "term", termId));
+      ref(
+        "attribute",
+        name,
+        "column",
+        "column",
+        column(attribute.table, attribute.column),
       );
-      id(fields.sql);
-      if (source) ref(kind, name, "term_id", "term", fields.term_id);
-      for (const col of list(fields.sql_column_is ?? []))
-        ref(kind, name, "sql_column_is", "column", col);
     }
   }
-  for (const [source, values] of Object.entries(object(sql_attributes))) {
-    if (["manual", "table", "sql", "bridge_table"].includes(source))
-      sqlItems("sql_attribute", values, source);
-    else add("unknown_sql_group", { values }, id(source));
+
+  for (const value of list(relationships)) {
+    const relationship = object(value);
+    const name = add("relationship", relationship);
+    ref("relationship", name, "from_term", "term", relationship.from_term);
+    ref("relationship", name, "to_term", "term", relationship.to_term);
+    refs(
+      "relationship",
+      name,
+      "foreign_keys",
+      "foreign_key",
+      relationship.foreign_keys,
+    );
+    if (relationship.through != null)
+      ref("relationship", name, "through", "table", relationship.through);
+    evidence("relationship", name, relationship.evidence);
   }
-  sqlItems("custom_analysis", custom_analyses);
-  return { database, entries, findings };
+
+  for (const value of list(metrics)) {
+    const metric = object(value);
+    const name = add("metric", metric);
+    if (metric.sql == null && metric.formula == null) invalid();
+    if (metric.sql != null && metric.verified !== true)
+      findings.push({ change: "unverified", kind: "metric", id: name });
+    if (metric.term != null) ref("metric", name, "term", "term", metric.term);
+    refs("metric", name, "tables", "table", metric.tables);
+    evidence("metric", name, metric.evidence);
+  }
+
+  for (const value of list(rules)) {
+    const rule = object(value);
+    const name = add("rule", rule);
+    id(rule.statement);
+    refs("rule", name, "terms", "term", rule.terms);
+    evidence("rule", name, rule.evidence);
+  }
+
+  return { entries, findings };
 }
 
-export function compare(
-  a: ReturnType<typeof model>,
-  b: ReturnType<typeof model>,
-) {
-  if (a.database !== b.database)
-    throw new AnchorError("Cannot compare different database scopes");
+function classify(field: string): Change {
+  if (field === "sql") return "sql-changed";
+  if (definitions.has(field)) return "definition-changed";
+  return references.has(field) ? "relationship-changed" : "unclassified";
+}
+
+/**
+ * What changed from `a` to `b`, plus everything wrong with `b` on its own.
+ * Findings name entries and fields. They never carry values, so a diff can be
+ * posted to a pull request without disclosing SQL, definitions or data.
+ */
+export function compare(a: Model, b: Model) {
   const changes: Finding[] = [...b.findings];
   for (const k of new Set([...a.entries.keys(), ...b.entries.keys()])) {
     const before = a.entries.get(k);
@@ -250,25 +293,8 @@ export function compare(
       ...Object.keys(before.fields),
       ...Object.keys(after.fields),
     ])) {
-      if (isDeepStrictEqual(before.fields[field], after.fields[field]))
-        continue;
-      const change =
-        field === "sql"
-          ? "sql-changed"
-          : ["semantic_fk", "foreign_key", "join"].includes(kind) ||
-              [
-                "represents",
-                "column_id",
-                "term_id",
-                "sql_column_is",
-                "schemaId",
-                "tableId",
-                "termId",
-                "pk",
-              ].includes(field)
-            ? "relationship-changed"
-            : "unclassified";
-      changes.push({ kind, id, field, change });
+      if (!isDeepStrictEqual(before.fields[field], after.fields[field]))
+        changes.push({ kind, id, field, change: classify(field) });
     }
   }
   changes.sort((x, y) =>
@@ -277,5 +303,5 @@ export function compare(
       Buffer.from(JSON.stringify(y)),
     ),
   );
-  return { database: b.database, risky: changes.length > 0, changes };
+  return { risky: changes.length > 0, changes };
 }

@@ -1,10 +1,10 @@
 [build]
 builder = "DOCKERFILE"
-dockerfilePath = "Dockerfile.gateway"
+dockerfilePath = "Dockerfile"
 
 [deploy]
 healthcheckPath = "/v1/health"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
-# Requires linked Postgres (DATABASE_URL) plus ANCHOR_API_KEY and ANCHOR_ENCRYPTION_KEY.
-# See docs/railway.md.
+# Needs a linked PostgreSQL service (DATABASE_URL) plus ANCHOR_API_KEY and
+# ANCHOR_ENCRYPTION_KEY. See docs/railway.md.

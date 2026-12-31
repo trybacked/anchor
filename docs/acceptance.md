@@ -1,74 +1,89 @@
-# Live acceptance checks
+# Acceptance checks
 
-From the repository root, use Python 3.11+, the [local SDK](python.md), and a
-local Linux-container Docker daemon with BuildKit and current Compose v2.
-Leave `127.0.0.1:8000` free. The first build downloads images and dependencies.
+The automated suite proves Anchor's logic against scripted models, mocked provider APIs and a
+real PostgreSQL. It deliberately makes no billable calls. Two things therefore need a check with
+real services before you rely on them: **your model provider** and **the container stack**.
 
-```sh
-uv run --no-project --with ./packages/python python tests/acceptance.py
-uv run --no-project --with ./packages/python python tests/acceptance.py --startup
-```
+## What the automated suite covers
 
-The first command skips without contacting Docker. The second builds and
-starts a new UUID-named project with fresh volumes. It disables models,
-clears provider settings and ignores Compose `.env` files. Startup has a
-30-minute overall bound including a 240-second Compose health wait. The
-test compares the running OpenAPI contract and version to the checked-in
-artifact. It checks anonymous health, rejection of missing and invalid tokens,
-authenticated unpublished readiness, an empty workspace and registration,
-lookup and listing of the [demo source](../examples/README.md). It exercises
-the CLI and, if built, the TypeScript quickstart (Node 22.24+, run `pnpm build`
-in `packages/typescript` beforehand). It checks
-that a build is rejected when providers are disabled, runs the reference SQL,
-then executes real NVIDIA migrations, catalog discovery, five foreign-key
-checks and scoped export in a disposable engine database. It removes the
-test registration afterwards. This is not a semantic compilation test.
-
-## Optional real inference
-
-Only use this mode with **verified non-billable, self-hosted inference**.
-The extra flag confirms that you checked the services, including any upstream
-routing. Private addresses alone cannot guarantee zero charges. Use an
-environment with outbound access restricted to those services for inference.
-Do not use paid keys, hosted fallbacks, mocks or production data.
-
-Supply all twelve settings through a protected process environment. For each
-role `REASONING`, `NON_REASONING`, `EMBED` and `RERANK`, set
-`ACCEPTANCE_<ROLE>_ENDPOINT`, `ACCEPTANCE_<ROLE>_MODEL` and
-`ACCEPTANCE_<ROLE>_API_KEY`. Use nonempty values and the
-[engine's role-specific URL formats](engine-install.md#configure-inference-at-runtime).
-Endpoints must use HTTP or HTTPS with `host.docker.internal` or a literal
-RFC 1918 IPv4 address reachable from the API container. Ordinary provider
-variables and shared defaults are not used.
+The Python suites cover the engine, server, SDK, CLI, MCP and examples:
 
 ```sh
-uv run --no-project --with ./packages/python python tests/acceptance.py --startup --non-billable-e2e
+uv run pytest -q
 ```
 
-This repeats startup, runs `examples/reference.sql` through `psql` as
-`anchor_reader` inside `demo`, waits up to two hours for a ready build,
-checks publication, generated terms, relationships and semantic search,
-then asks for net revenue on completed orders after refunds. A single
-numeric cell must equal the SQL result exactly (currently `140.00`).
-Only when rows are absent may the entire answer be a decimal number.
-The SDK verifies the export checksum header; the test also compares the
-exported bytes' SHA-256 to the published build digest.
-
-## Retained resources and diagnostics
-
-The runner captures credentials via `docker compose exec -T api cat` from
-`/run/anchor/api_key` and `/run/anchor/demo_url` without printing them.
-It reports stages and short Compose hints (for example BuildKit or registry
-rate limits), not full command output or tracebacks. Exit codes:
-0 passed or skipped, 1 failed, 2 invalid invocation.
-
-On success or failure it attempts to stop only the printed project. It never
-removes containers, networks or volumes. Each run retains data and secrets,
-including provider settings in stopped container metadata. Use a trusted
-Docker host. After interruption or failure, substitute the printed name
-below to check status and stop any remaining services:
+The TypeScript suites cover the SDK, the diff tool and the packed tarball:
 
 ```sh
-docker compose -f docker-compose.yml -p PROJECT_NAME ps -a
-docker compose -f docker-compose.yml -p PROJECT_NAME stop
+cd packages/typescript && pnpm install --frozen-lockfile && pnpm test && pnpm smoke
 ```
+
+- Engine: document parsing for every format, grounding, schema inference, the SQL gate, metric
+  verification and repair, search, answers, the YAML format.
+- Providers: the exact requests sent to OpenAI and Anthropic, structured-output handling,
+  retries, error mapping and model listing, against mock transports and a fake provider over
+  real HTTP.
+- Server: every route against a real PostgreSQL, migrations from an rc.1 database, encryption
+  at rest, worker leases and crash recovery, multi-tenant isolation with row-level security.
+- SDKs: identical requests from Python and TypeScript, and every code sample tagged `python` in
+  the README, `docs/python.md`, `docs/cloud.md` and the package README, run as written.
+
+## Check a real provider
+
+This sends the synthetic store's schema, example values and policy document to your provider,
+and costs a small amount: about a dozen requests. It uses only the engine: no server and no
+Docker. For OpenAI export `OPENAI_API_KEY` and pass `--provider openai`.
+
+```sh
+export ANTHROPIC_API_KEY=...
+uv run anchor-engine models --provider anthropic
+export ANCHOR_LLM_MODEL=<model id>
+uv run python tests/acceptance.py --live
+```
+
+Without `--live` the script only prints what it would do. With it, the script builds an ontology
+from the [sample store](../examples/README.md) and its policy PDF, then checks that:
+
+1. the key and the model id are accepted, and the provider can list models;
+2. the build ran in `llm` mode and every term has a written description;
+3. definitions taken from the PDF carry verified evidence;
+4. at least one metric has SQL that compiled against the database;
+5. the answer to *What is net revenue for completed orders after refunds?* contains **140**,
+   the value [`reference.sql`](../examples/store/reference.sql) computes by hand.
+
+A failure prints which check failed and the safe error. Step 5 depends on the model's reasoning:
+a weak model can fail it while Anchor works as designed.
+
+Add `ANCHOR_EMBEDDING_MODEL` to include semantic search in the build.
+
+## Check the container stack
+
+Requires Docker with Compose. Nothing here needs a provider. `anchor` below is
+`uv run anchor` unless you installed the command.
+
+```sh
+docker compose config --quiet
+docker compose up -d --build --wait
+export ANCHOR_BASE_URL=http://127.0.0.1:8000
+export ANCHOR_API_KEY="$(docker compose exec -T api cat /run/anchor/api_key)"
+export DATABASE_URL="$(docker compose exec -T api cat /run/anchor/demo_url)"
+
+anchor doctor
+anchor connect && anchor upload examples/store/policy.pdf
+anchor build --mode deterministic --wait
+anchor terms --limit 3
+anchor export /tmp/ontology.yaml
+```
+
+`doctor` reports `authenticated: true` and `ready: false`. The build ends `ready` in
+`deterministic` mode. `terms` counts six, one per table. `export` verifies the checksum before it
+writes the file. `docker compose down -v` then destroys this disposable workspace.
+
+Then repeat the build with a model configured (`anchor models set`, `anchor build --wait`) and
+ask the net-revenue question.
+
+## Status of this release
+
+`1.0.0-rc.2` was developed and tested without access to provider keys or a container runtime.
+The automated suite passes; **neither of the two checks above has been run by the authors of
+this release**. Run them in your environment and treat any failure as a bug to report.

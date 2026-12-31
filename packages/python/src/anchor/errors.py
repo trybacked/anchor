@@ -44,12 +44,20 @@ class ValidationError(BadRequestError):
     hint = "Check required fields and their formats."
 
 
+class PayloadTooLargeError(BadRequestError):
+    hint = "The upload exceeds the server's size limit."
+
+
 class RateLimitError(APIError):
     hint = "Rate limit reached. Wait before retrying."
 
 
 class ServerError(APIError):
     hint = "Anchor server error. Check service status before retrying."
+
+
+class ModelsDisabledError(ServerError):
+    hint = "No model is configured. Run anchor models set, or build with mode deterministic."
 
 
 class UsageLimitExceededError(RateLimitError):
@@ -71,6 +79,7 @@ _BY_STATUS = {
     403: PermissionDeniedError,
     404: NotFoundError,
     409: ConflictError,
+    413: PayloadTooLargeError,
     422: ValidationError,
     429: RateLimitError,
 }
@@ -78,6 +87,7 @@ _BY_CODE = {
     "usage_limit_exceeded": UsageLimitExceededError,
     "insufficient_credits": InsufficientCreditsError,
     "workspace_unavailable": WorkspaceUnavailableError,
+    "models_disabled": ModelsDisabledError,
 }
 
 
@@ -101,3 +111,11 @@ class ProtocolError(AnchorError):
 
 class IntegrityError(ProtocolError):
     pass
+
+
+class StreamError(AnchorError):
+    """The server reported a failure after streaming had started."""
+
+    def __init__(self, code: str | None = None):
+        self.code = code
+        super().__init__("Anchor stream reported an error.")
