@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Read-only Anchor MCP server over stdio"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["trybacked-anchor==1.0.0rc2", "mcp>=1.16,<2", "anyio>=4,<5", "pydantic>=2.7,<3"]
+dependencies = ["trybacked-anchor==1.0.0rc2", "mcp>=1.16,<3", "anyio>=4,<5", "pydantic>=2.7,<3"]
 
 [project.scripts]
 anchor-mcp = "anchor_mcp:main"
