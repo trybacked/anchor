@@ -19,7 +19,7 @@ jobs:
         os: [ubuntu-24.04, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all --check
@@ -40,7 +40,7 @@ jobs:
       PGPASSWORD: only-for-this-test
       ANCHOR_TEST_POSTGRES: postgresql://anchor_reader:reader@127.0.0.1/anchor_demo
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: psql -h 127.0.0.1 -U postgres -v reader_password=reader -f examples/store/init.sql
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - uses: Swatinem/rust-cache@v2
