@@ -1,0 +1,98 @@
+[
+ {
+  "id": "q01",
+  "text": "How many claim records were opened in each quarter of 2026, counting every type and outcome, duplicates included? Return the quarter number and the count.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q02",
+  "text": "What was the total actual distance driven on route runs in each month from July to December 2026, counting runs of every status? Return the month number and the kilometres.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q03",
+  "text": "What is the average planned length in kilometres of our routes for each route type, over all routes on file? Return the route type code and the average to one decimal.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q04",
+  "text": "What was our OTD percentage for each service in Q3 2026? Return the service code and the percentage to one decimal.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q05",
+  "text": "What was net freight revenue in each quarter of 2026? Return the quarter number and the amount in euros with two decimals.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q06",
+  "text": "What was claim frequency for each service in the first half of 2026, taken as one period? Return the service code and the figure to two decimals.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q07",
+  "text": "How many active customers did we have on 31 December 2026 in each segment? Return the segment code and the number of customers.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q08",
+  "text": "How many uglies did we book in each quarter of 2026, counting bookings that were later cancelled too? Return the quarter number and the count.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q09",
+  "text": "How many completed runs did greybacks do in each month of Q3 2026? Return the month number and the number of runs.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q10",
+  "text": "On 31 December 2026, how many customers with a contract in force was each account manager responsible for? Return the account manager's name and the number of customers.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q11",
+  "text": "Which four delivery routes actually took out the most shipments in Q4 2026? Return the route code and the number of different shipments.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q12",
+  "text": "Who has to approve a claim settlement of EUR 7,500 where we are liable?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "q13",
+  "text": "A customer finds damage that could not be seen at delivery. How many days after delivery do they have to report it?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "q14",
+  "text": "How many heavies did we book in each month of Q4 2026, counting bookings that were later cancelled too? Return the month number and the count.",
+  "category": "superseded",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q15",
+  "text": "As things stand now, within how many calendar days of receiving a complete file must the claims team give its decision?",
+  "category": "superseded",
+  "answer_with": "text"
+ },
+ {
+  "id": "q16",
+  "text": "What was the Depot Health Index for each of our hubs in Q4 2026?",
+  "category": "undefined",
+  "answer_with": "sql"
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "q01",
+  "text": "Who are the top 5 customers by total transaction amount? Return their name and total amount.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q02",
+  "text": "What are the 2 most frequently bought stock ticker symbols in the past 10 days? Return the ticker symbol and number of buy transactions.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q03",
+  "text": "For customers with at least 5 total transactions, what is their transaction success rate? Return the customer name and success rate, ordered from lowest to highest success rate.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q04",
+  "text": "Which 3 distinct stocks had the highest price change between the low and high from April 1 2023 to April 4 2023? I want the different in the low and high throughout this timerange, not just the intraday price changes. Return the ticker symbol and price change.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q05",
+  "text": "What is the ticker symbol, month, average closing price, highest price, lowest price, and MoMC for each ticker by month?",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q06",
+  "text": "Return the customer name, number of transactions, total transaction amount, and CR for all customers;",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q07",
+  "text": "What are the PMCS and PMAT for customers who signed up in the last 6 months excluding the current month?",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q08",
+  "text": "How many transactions were made by customers from the USA last week (exclusive of the current week)? Return the number of transactions and total transaction amount.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q09",
+  "text": "How many transactions for stocks occurred in each of the last 8 weeks excluding the current week? How many of these transactions happened on weekends?",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q10",
+  "text": "Which customer made the highest number of transactions in the same month as they signed up? Return the customer's id, name and number of transactions.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q11",
+  "text": "How many distinct customers with a .com email address bought stocks of FAANG companies (Amazon, Apple, Google, Meta or Netflix)?",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q12",
+  "text": "What is the number of customers whose name starts with J or ends with 'ez', and who live in a state ending with the letter 'a'?",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q13",
+  "text": "How many TAC are there from each country, for customers who joined on or after January 1, 2023? Return the country and the count.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q14",
+  "text": "What is the ACP for each ticker type in the past 7 days, inclusive of today? Return the ticker type and the average closing price.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q15",
+  "text": "What is the AR for each country for customers who joined in 2022? Return the country and AR.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q16",
+  "text": "What is the SPM for each ticker symbol from sell transactions in the past month, inclusive of 1 month ago? Return the ticker symbol and SPM.",
+  "category": "definition",
+  "answer_with": "sql"
+ }
+]

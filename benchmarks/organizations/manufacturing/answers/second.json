@@ -1,0 +1,146 @@
+{
+ "f01": {
+  "kind": "sql",
+  "sql": [
+   "SELECT paese, count(*) FROM fornitori WHERE paese<>'IT' GROUP BY paese ORDER BY paese"
+  ]
+ },
+ "f02": {
+  "kind": "sql",
+  "sql": [
+   "SELECT extract(quarter from data_prod)::int trimestre, count(*), sum(qta) FROM lotti WHERE data_prod BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1",
+   "SELECT c1, c2 FROM (SELECT extract(quarter from data_prod)::int trimestre, count(*), sum(qta) FROM lotti WHERE data_prod BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1) AS r(c0, c1, c2)"
+  ]
+ },
+ "f03": {
+  "kind": "sql",
+  "sql": [
+   "SELECT s.nome, round(100.0*sum(coalesce(x.sc,0))/sum(o.qta_buona+coalesce(x.sc,0)),2) FROM ordini_prod o JOIN linee l USING(id_linea) JOIN stabilimenti s USING(cod_stab)\nLEFT JOIN (SELECT id_odp,sum(qta) sc FROM scarti WHERE causale<>'AVV' GROUP BY 1) x USING(id_odp)\nWHERE o.tipo_odp='PR' AND o.stato IN ('70','90') AND o.data_fine BETWEEN '2026-07-01' AND '2026-12-31' GROUP BY s.nome ORDER BY 1",
+   "SELECT c1 FROM (SELECT s.nome, round(100.0*sum(coalesce(x.sc,0))/sum(o.qta_buona+coalesce(x.sc,0)),2) FROM ordini_prod o JOIN linee l USING(id_linea) JOIN stabilimenti s USING(cod_stab)\nLEFT JOIN (SELECT id_odp,sum(qta) sc FROM scarti WHERE causale<>'AVV' GROUP BY 1) x USING(id_odp)\nWHERE o.tipo_odp='PR' AND o.stato IN ('70','90') AND o.data_fine BETWEEN '2026-07-01' AND '2026-12-31' GROUP BY s.nome ORDER BY 1) AS r(c0, c1)"
+  ],
+  "naive_sql": "SELECT s.nome, round(100.0*sum(o.qta_sc)/sum(o.qta_buona+o.qta_sc),2) FROM ordini_prod o JOIN linee l USING(id_linea) JOIN stabilimenti s USING(cod_stab) WHERE o.data_chius BETWEEN '2026-07-01' AND '2026-12-31' GROUP BY s.nome ORDER BY 1",
+  "source": "Percentuale calcolata come pezzi scartati diviso la somma di pezzi buoni e pezzi scartati. Si considerano soltanto gli ordini di tipo PR terminati, attribuiti al periodo secondo la data di fine."
+ },
+ "f04": {
+  "kind": "sql",
+  "sql": [
+   "SELECT s.nome, round((sum(extract(epoch from f.ts_fine-f.ts_inizio))/3600)::numeric,2) FROM fermi_macchina f JOIN linee l USING(id_linea) JOIN stabilimenti s USING(cod_stab)\nWHERE f.causale IN ('GUA','MMA','AQU','ENE','MOP') AND f.ts_fine-f.ts_inizio>=interval '5 minutes' AND f.ts_inizio>='2026-07-01' AND f.ts_inizio<'2026-10-01' GROUP BY s.nome ORDER BY 1",
+   "SELECT c1 FROM (SELECT s.nome, round((sum(extract(epoch from f.ts_fine-f.ts_inizio))/3600)::numeric,2) FROM fermi_macchina f JOIN linee l USING(id_linea) JOIN stabilimenti s USING(cod_stab)\nWHERE f.causale IN ('GUA','MMA','AQU','ENE','MOP') AND f.ts_fine-f.ts_inizio>=interval '5 minutes' AND f.ts_inizio>='2026-07-01' AND f.ts_inizio<'2026-10-01' GROUP BY s.nome ORDER BY 1) AS r(c0, c1)"
+  ],
+  "naive_sql": "SELECT s.nome, round((sum(extract(epoch from f.ts_fine-f.ts_inizio))/3600)::numeric,2) FROM fermi_macchina f JOIN linee l USING(id_linea) JOIN stabilimenti s USING(cod_stab) WHERE f.ts_inizio>='2026-07-01' AND f.ts_inizio<'2026-10-01' GROUP BY s.nome ORDER BY 1",
+  "source": "Sono non pianificati i fermi con causale GUA (guasto), MMA (mancanza materiale), AQU (attesa qualità), ENE (mancanza energia o aria compressa) e MOP (mancanza operatore)."
+ },
+ "f05": {
+  "kind": "sql",
+  "sql": [
+   "WITH p AS (SELECT DISTINCT ON (c.id_lotto) c.id_lotto,c.data_ora,c.esito FROM controlli_qualita c JOIN lotti t USING(id_lotto) JOIN ordini_prod o USING(id_odp) WHERE c.fase='FIN' AND o.tipo_odp='PR' ORDER BY c.id_lotto,c.data_ora,c.id_cq)\nSELECT extract(quarter from data_ora)::int, round(100.0*count(*) FILTER (WHERE esito='C')/count(*),2) FROM p WHERE data_ora>='2026-01-01' AND data_ora<'2027-01-01' GROUP BY 1 ORDER BY 1",
+   "SELECT c1 FROM (WITH p AS (SELECT DISTINCT ON (c.id_lotto) c.id_lotto,c.data_ora,c.esito FROM controlli_qualita c JOIN lotti t USING(id_lotto) JOIN ordini_prod o USING(id_odp) WHERE c.fase='FIN' AND o.tipo_odp='PR' ORDER BY c.id_lotto,c.data_ora,c.id_cq)\nSELECT extract(quarter from data_ora)::int, round(100.0*count(*) FILTER (WHERE esito='C')/count(*),2) FROM p WHERE data_ora>='2026-01-01' AND data_ora<'2027-01-01' GROUP BY 1 ORDER BY 1) AS r(c0, c1)"
+  ],
+  "naive_sql": "SELECT extract(quarter from data_ora)::int, round(100.0*count(*) FILTER (WHERE esito='C')/count(*),2) FROM controlli_qualita WHERE data_ora>='2026-01-01' AND data_ora<'2027-01-01' GROUP BY 1 ORDER BY 1",
+  "source": "Percentuale dei lotti il cui **primo** collaudo finale ha avuto esito C, sul totale dei lotti sottoposti a collaudo finale. Contano solo i lotti di ordini di tipo PR."
+ },
+ "f06": {
+  "kind": "sql",
+  "sql": [
+   "SELECT a.famiglia, round(sum(r.val_riga_cent)/100.0,2) FROM spedizioni s JOIN clienti c USING(id_cli) JOIN spedizioni_righe r USING(id_sped) JOIN lotti t USING(id_lotto) JOIN ordini_prod o USING(id_odp) JOIN articoli a USING(cod_art) WHERE s.stato<>'A' AND s.causale='VEN' AND c.tipo_cli='EXT' AND s.data_sped BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1"
+  ],
+  "naive_sql": "SELECT a.famiglia, round(sum(r.val_riga_cent)/100.0,2) FROM spedizioni s JOIN clienti c USING(id_cli) JOIN spedizioni_righe r USING(id_sped) JOIN lotti t USING(id_lotto) JOIN ordini_prod o USING(id_odp) JOIN articoli a USING(cod_art) WHERE s.data_sped BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1",
+  "source": "Valore in euro delle righe dei DDT non annullati, con causale VEN, intestati a clienti esterni (tipo EXT)."
+ },
+ "f07": {
+  "kind": "sql",
+  "sql": [
+   "SELECT extract(month from data_fine)::int, count(*) FROM ordini_prod WHERE tipo_odp='PR' AND stato IN ('70','90') AND data_fine BETWEEN '2026-10-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1"
+  ],
+  "naive_sql": "SELECT extract(month from data_chius)::int, count(*) FROM ordini_prod WHERE tipo_odp='PR' AND stato='90' AND data_chius BETWEEN '2026-10-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1",
+  "source": "Un ordine si considera **terminato** quando è in stato 70 oppure 90."
+ },
+ "f08": {
+  "kind": "sql",
+  "sql": [
+   "SELECT s.nome, sum(t.qta) FROM lotti t JOIN ordini_prod o USING(id_odp) JOIN linee l USING(id_linea) JOIN stabilimenti s USING(cod_stab) WHERE t.stato_q='BLK' GROUP BY s.nome ORDER BY 1",
+   "SELECT c1 FROM (SELECT s.nome, sum(t.qta) FROM lotti t JOIN ordini_prod o USING(id_odp) JOIN linee l USING(id_linea) JOIN stabilimenti s USING(cod_stab) WHERE t.stato_q='BLK' GROUP BY s.nome ORDER BY 1) AS r(c0, c1)"
+  ],
+  "source": "**Purgatorio**: l'insieme dei lotti bloccati in attesa di una decisione (stato BLK)."
+ },
+ "f09": {
+  "kind": "sql",
+  "sql": [
+   "SELECT extract(quarter from o.data_fine)::int, sum(o.qta_buona) FROM ordini_prod o JOIN linee l USING(id_linea) WHERE l.cod_linea='LU-T01' AND o.stato IN ('70','90') AND o.data_fine BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1",
+   "SELECT c1 FROM (SELECT extract(quarter from o.data_fine)::int, sum(o.qta_buona) FROM ordini_prod o JOIN linee l USING(id_linea) WHERE l.cod_linea='LU-T01' AND o.stato IN ('70','90') AND o.data_fine BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1) AS r(c0, c1)"
+  ],
+  "source": "**La Nonna**: la linea LU-T01, il plurimandrino di Lumezzane."
+ },
+ "f10": {
+  "kind": "sql",
+  "sql": [
+   "SELECT f.rag_soc, count(*) FROM art_forn af JOIN fornitori f USING(id_for) JOIN articoli a USING(cod_art) WHERE af.flg_princ='S' AND a.stato='A' GROUP BY f.id_for,f.rag_soc ORDER BY 2 DESC LIMIT 3"
+  ],
+  "naive_sql": "SELECT f.rag_soc, count(*) FROM articoli a JOIN fornitori f ON f.cod_for=a.cod_for_std WHERE a.stato='A' GROUP BY f.id_for,f.rag_soc ORDER BY 2 DESC LIMIT 3",
+  "source": "Il **fornitore principale** in vigore è quello contrassegnato (flag S) nella tabella di collegamento articolo-fornitore, ed è uno solo per articolo."
+ },
+ "f11": {
+  "kind": "sql",
+  "sql": [
+   "SELECT st.nome, sum(r.qta) FROM spedizioni s JOIN clienti c USING(id_cli) JOIN spedizioni_righe r USING(id_sped) JOIN lotti t USING(id_lotto) JOIN ordini_prod o USING(id_odp) JOIN linee l USING(id_linea) JOIN stabilimenti st ON st.cod_stab=l.cod_stab WHERE s.stato<>'A' AND s.causale='VEN' AND c.tipo_cli='EXT' AND s.data_sped BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1",
+   "SELECT c1 FROM (SELECT st.nome, sum(r.qta) FROM spedizioni s JOIN clienti c USING(id_cli) JOIN spedizioni_righe r USING(id_sped) JOIN lotti t USING(id_lotto) JOIN ordini_prod o USING(id_odp) JOIN linee l USING(id_linea) JOIN stabilimenti st ON st.cod_stab=l.cod_stab WHERE s.stato<>'A' AND s.causale='VEN' AND c.tipo_cli='EXT' AND s.data_sped BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1) AS r(c0, c1)"
+  ],
+  "naive_sql": "SELECT st.nome, sum(r.qta) FROM spedizioni s JOIN clienti c USING(id_cli) JOIN spedizioni_righe r USING(id_sped) JOIN stabilimenti st ON st.cod_stab=s.cod_stab_part WHERE s.stato<>'A' AND s.causale='VEN' AND c.tipo_cli='EXT' AND s.data_sped BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1",
+  "source": "Per risalire al produttore di un pezzo spedito si passa dal lotto all'ordine e dall'ordine alla linea."
+ },
+ "f12": {
+  "kind": "text",
+  "texts": [
+   "Direttore Operations",
+   "il Direttore Operations"
+  ],
+  "rejected": [
+   "responsabile di reparto",
+   "Amministratore Delegato",
+   "Responsabile di Produzione",
+   "capoturno più anziano"
+  ],
+  "source": "In assenza del Direttore di Stabilimento, le sue approvazioni di acquisto passano al Direttore Operations."
+ },
+ "f13": {
+  "kind": "text",
+  "texts": [
+   "10",
+   "10 giorni lavorativi",
+   "dieci"
+  ],
+  "rejected": [
+   "5",
+   "60",
+   "1",
+   "2"
+  ],
+  "source": "Entro 10 giorni lavorativi si invia il rapporto 8D con l'analisi delle cause e le azioni correttive."
+ },
+ "f14": {
+  "kind": "sql",
+  "sql": [
+   "SELECT extract(quarter from r.data_conf)::int, round(100.0*count(*) FILTER (WHERE s.data_consegna-r.data_conf <= CASE WHEN r.data_conf<'2026-04-01' THEN 3 ELSE 1 END)/count(*),2) FROM spedizioni s JOIN clienti c USING(id_cli) JOIN spedizioni_righe r USING(id_sped)\nWHERE s.stato<>'A' AND s.causale='VEN' AND c.tipo_cli='EXT' AND s.data_consegna IS NOT NULL AND r.data_conf BETWEEN '2026-01-01' AND '2026-06-30' GROUP BY 1 ORDER BY 1",
+   "SELECT c1 FROM (SELECT extract(quarter from r.data_conf)::int, round(100.0*count(*) FILTER (WHERE s.data_consegna-r.data_conf <= CASE WHEN r.data_conf<'2026-04-01' THEN 3 ELSE 1 END)/count(*),2) FROM spedizioni s JOIN clienti c USING(id_cli) JOIN spedizioni_righe r USING(id_sped)\nWHERE s.stato<>'A' AND s.causale='VEN' AND c.tipo_cli='EXT' AND s.data_consegna IS NOT NULL AND r.data_conf BETWEEN '2026-01-01' AND '2026-06-30' GROUP BY 1 ORDER BY 1) AS r(c0, c1)"
+  ],
+  "naive_sql": "SELECT extract(quarter from r.data_conf)::int, round(100.0*count(*) FILTER (WHERE s.data_consegna-r.data_conf <= 3)/count(*),2) FROM spedizioni s JOIN clienti c USING(id_cli) JOIN spedizioni_righe r USING(id_sped)\nWHERE s.stato<>'A' AND s.causale='VEN' AND c.tipo_cli='EXT' AND s.data_consegna IS NOT NULL AND r.data_conf BETWEEN '2026-01-01' AND '2026-06-30' GROUP BY 1 ORDER BY 1",
+  "source": "**per le righe con data confermata dal 1° aprile 2026** la tolleranza della puntualità di consegna passa da 3 giorni a 1 giorno"
+ },
+ "f15": {
+  "kind": "text",
+  "texts": [
+   "Responsabile Assicurazione Qualità",
+   "il Responsabile Assicurazione Qualità",
+   "Responsabile AQ"
+  ],
+  "rejected": [
+   "Direttore di Stabilimento",
+   "Direttore Operations",
+   "Responsabile di Produzione"
+  ],
+  "source": "**a partire dal 1° settembre 2026** l'accettazione in deroga di un lotto non conforme è autorizzata dal Responsabile Assicurazione Qualità e non più dal Direttore di Stabilimento."
+ },
+ "f16": {
+  "kind": "undefined"
+ }
+}

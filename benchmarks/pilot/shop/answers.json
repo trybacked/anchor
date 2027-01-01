@@ -1,0 +1,89 @@
+{
+ "q01": {
+  "kind": "sql",
+  "sql": [
+   "SELECT family, count(*) FROM products GROUP BY family"
+  ]
+ },
+ "q02": {
+  "kind": "sql",
+  "sql": [
+   "SELECT country, count(*) FROM customers GROUP BY country",
+   "SELECT country, count(*) FROM customers WHERE NOT is_test GROUP BY country"
+  ]
+ },
+ "q03": {
+  "kind": "sql",
+  "sql": [
+   "WITH o AS (SELECT o.id FROM orders o JOIN customers c ON c.id=o.customer_id WHERE NOT c.is_test AND o.status IN ('shipped','returned') AND o.ordered_at >= '2026-07-01' AND o.ordered_at < '2026-10-01') SELECT (SELECT sum(quantity*unit_price-discount) FROM order_lines WHERE order_id IN (SELECT id FROM o)) - (SELECT coalesce(sum(amount_cents),0)/100.0 FROM refunds WHERE order_id IN (SELECT id FROM o))"
+  ],
+  "naive_sql": "SELECT sum(quantity*unit_price) FROM order_lines l JOIN orders o ON o.id=l.order_id WHERE o.ordered_at >= '2026-07-01' AND o.ordered_at < '2026-10-01'",
+  "source": "Net sales is the value of shipped and returned orders at the price paid"
+ },
+ "q04": {
+  "kind": "sql",
+  "sql": [
+   "SELECT count(*) FROM (SELECT customer_id FROM orders WHERE status='shipped' AND ordered_at >= DATE '2026-12-31' - 180 GROUP BY customer_id HAVING count(*)>=2) x",
+   "SELECT count(*) FROM (SELECT customer_id FROM orders WHERE status='shipped' AND shipped_at >= DATE '2026-12-31' - 180 GROUP BY customer_id HAVING count(*)>=2) x",
+   "SELECT count(*) FROM (SELECT customer_id FROM orders JOIN customers c ON c.id=customer_id WHERE NOT c.is_test AND status='shipped' AND ordered_at >= DATE '2026-12-31' - 180 GROUP BY customer_id HAVING count(*)>=2) x"
+  ],
+  "naive_sql": "SELECT count(DISTINCT customer_id) FROM orders WHERE ordered_at >= DATE '2026-12-31' - 180",
+  "source": "a customer with at least two shipped orders in the last 180 days"
+ },
+ "q05": {
+  "kind": "sql",
+  "sql": [
+   "SELECT 100.0*count(*) FILTER (WHERE status='returned')/count(*) FILTER (WHERE status IN ('shipped','returned')) FROM orders WHERE ordered_at >= '2026-01-01'"
+  ],
+  "naive_sql": "SELECT 100.0*count(*) FILTER (WHERE status='returned')/count(*) FROM orders WHERE ordered_at >= '2026-01-01'",
+  "source": "the number of returned orders divided by the number of orders that left the warehouse"
+ },
+ "q06": {
+  "kind": "sql",
+  "sql": [
+   "SELECT count(*) FROM customers WHERE tier='P' AND NOT is_test"
+  ],
+  "source": "Tier P is known internally as the Coral club"
+ },
+ "q07": {
+  "kind": "sql",
+  "sql": [
+   "SELECT count(*) FROM orders WHERE channel='mkt' AND ordered_at >= '2026-01-01'",
+   "SELECT count(*) FROM orders o JOIN customers c ON c.id=o.customer_id WHERE NOT c.is_test AND channel='mkt' AND ordered_at >= '2026-01-01'"
+  ],
+  "source": "We call them \"third-party orders\" in reports"
+ },
+ "q08": {
+  "kind": "text",
+  "texts": [
+   "support agent",
+   "agent",
+   "nobody",
+   "no approval"
+  ],
+  "rejected": [
+   "Support Lead",
+   "Finance Desk"
+  ],
+  "source": "Refunds above 80 euro, no longer 50, need approval"
+ },
+ "q09": {
+  "kind": "sql",
+  "sql": [
+   "SELECT count(*) FROM refunds WHERE reason_code IN ('R1','R2','R3') AND refunded_at >= '2026-09-01'",
+   "SELECT count(*) FROM refunds r JOIN orders o ON o.id=r.order_id JOIN customers c ON c.id=o.customer_id WHERE NOT c.is_test AND reason_code IN ('R1','R2','R3') AND refunded_at >= '2026-09-01'"
+  ],
+  "naive_sql": "SELECT count(*) FROM refunds WHERE reason_code IN ('R1','R2') AND refunded_at >= '2026-09-01'",
+  "source": "A quality refund now also includes reason R3"
+ },
+ "q10": {
+  "kind": "text",
+  "texts": [
+   "Marta Rinaldi"
+  ],
+  "source": "The programme is owned by the Loyalty team, led by Marta Rinaldi"
+ },
+ "q11": {
+  "kind": "undefined"
+ }
+}

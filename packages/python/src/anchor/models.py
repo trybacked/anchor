@@ -129,12 +129,15 @@ class Attribute(Model):
 class Metric(Model):
     id: str
     name: str
+    synonyms: list[str] = []
     description: str = ""
     term: str | None = None
     formula: str | None = None
     sql: str | None = Field(default=None, repr=False)
     tables: list[str] = []
     unit: str | None = None
+    # The part of the organization where it holds. ``None`` is all of it.
+    domain: str | None = None
     verified: bool = False
     evidence: list[Evidence] = []
     origin: str = "model"
@@ -148,6 +151,7 @@ class Term(Model):
     synonyms: list[str] = []
     tables: list[str] = []
     attributes: list[Attribute] = []
+    domain: str | None = None
     evidence: list[Evidence] = []
     origin: str = "schema"
     metrics: list[Metric] = []
@@ -172,7 +176,39 @@ class Rule(Model):
     id: str
     statement: str
     terms: list[str] = []
+    domain: str | None = None
+    # Holds for every figure about its data, even when a question does not mention it.
+    always: bool = False
     evidence: list[Evidence] = []
+    # Id of the rule that replaces this one, when a newer document says so.
+    superseded_by: str | None = None
+
+
+class Context(Model):
+    """What the ontology says about a question. ``text`` is ready to show to a model."""
+
+    text: str
+    terms: list[str] = []
+    metrics: list[str] = []
+    rules: list[str] = []
+    tables: list[str] = []
+    passages: list[str] = []
+    # Parts of the organization the question names. Nothing from the others is shown.
+    domains: list[str] = []
+    named: list[str] = []
+    # Words of the question found nowhere: the organization has not defined them.
+    unknown: list[str] = []
+    truncated: bool = False
+    build_id: str
+
+
+class Overview(Model):
+    """The ontology at a glance. ``text`` is ready to show to a model."""
+
+    text: str
+    # Whether the text holds the whole ontology. If not, it is a map of it.
+    complete: bool
+    build_id: str
 
 
 class Answer(Model):

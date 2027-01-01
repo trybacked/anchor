@@ -1,0 +1,135 @@
+{
+ "q01": {
+  "kind": "sql",
+  "sql": [
+   "SELECT EXTRACT(MONTH FROM data_ora)::int AS mese, COUNT(*) AS controlli FROM controlli_qualita WHERE data_ora >= '2026-01-01' AND data_ora < '2027-01-01' GROUP BY 1 ORDER BY 1"
+  ]
+ },
+ "q02": {
+  "kind": "sql",
+  "sql": [
+   "SELECT famiglia, ROUND(AVG(peso_kg), 3) AS peso_medio FROM articoli GROUP BY famiglia ORDER BY famiglia"
+  ]
+ },
+ "q03": {
+  "kind": "sql",
+  "sql": [
+   "SELECT l.cod_linea, COUNT(*) AS registrazioni FROM fermi_macchina f JOIN linee l ON l.id_linea = f.id_linea WHERE f.ts_inizio >= '2025-01-01' AND f.ts_inizio < '2026-01-01' GROUP BY l.cod_linea ORDER BY l.cod_linea"
+  ]
+ },
+ "q04": {
+  "kind": "sql",
+  "sql": [
+   "WITH sc AS (SELECT id_odp, SUM(qta) AS q FROM scarti WHERE causale <> 'AVV' GROUP BY id_odp)\nSELECT l.cod_stab, ROUND(100.0 * SUM(COALESCE(sc.q,0)) / SUM(o.qta_buona + COALESCE(sc.q,0)), 2) AS tasso_scarto\nFROM ordini_prod o JOIN linee l ON l.id_linea = o.id_linea LEFT JOIN sc ON sc.id_odp = o.id_odp\nWHERE o.tipo_odp = 'PR' AND o.stato IN ('70','90') AND o.data_fine >= DATE '2026-01-01' AND o.data_fine < DATE '2027-01-01'\nGROUP BY l.cod_stab ORDER BY l.cod_stab"
+  ],
+  "naive_sql": "WITH sc AS (SELECT id_odp, SUM(qta) AS q FROM scarti  GROUP BY id_odp)\nSELECT l.cod_stab, ROUND(100.0 * SUM(COALESCE(sc.q,0)) / SUM(o.qta_buona + COALESCE(sc.q,0)), 2) AS tasso_scarto\nFROM ordini_prod o JOIN linee l ON l.id_linea = o.id_linea LEFT JOIN sc ON sc.id_odp = o.id_odp\nWHERE  o.stato IN ('70','90') AND o.data_fine >= DATE '2026-01-01' AND o.data_fine < DATE '2027-01-01'\nGROUP BY l.cod_stab ORDER BY l.cod_stab",
+  "source": "Si considerano soltanto gli ordini di tipo PR terminati, attribuiti al periodo secondo la data di fine."
+ },
+ "q05": {
+  "kind": "sql",
+  "sql": [
+   "SELECT l.cod_linea, ROUND((SUM(EXTRACT(EPOCH FROM (f.ts_fine - f.ts_inizio))) / 3600.0)::numeric, 2) AS ore\nFROM fermi_macchina f JOIN linee l ON l.id_linea = f.id_linea\nWHERE l.cod_stab = 'RE' AND f.causale IN ('GUA','MMA','AQU','ENE','MOP') AND f.ts_fine - f.ts_inizio >= INTERVAL '5 minutes'\n  AND f.ts_inizio >= '2026-07-01' AND f.ts_inizio < '2026-10-01'\nGROUP BY l.cod_linea ORDER BY l.cod_linea"
+  ],
+  "naive_sql": "SELECT l.cod_linea, ROUND((SUM(EXTRACT(EPOCH FROM (f.ts_fine - f.ts_inizio))) / 3600.0)::numeric, 2) AS ore\nFROM fermi_macchina f JOIN linee l ON l.id_linea = f.id_linea\nWHERE l.cod_stab = 'RE' AND f.causale <> 'PMP' AND f.ts_inizio >= '2026-07-01' AND f.ts_inizio < '2026-10-01'\nGROUP BY l.cod_linea ORDER BY l.cod_linea",
+  "source": "Sono non pianificati i fermi con causale GUA (guasto), MMA (mancanza materiale), AQU (attesa qualità), ENE (mancanza energia o aria compressa) e MOP (mancanza operatore)."
+ },
+ "q06": {
+  "kind": "sql",
+  "sql": [
+   "WITH primo AS (SELECT DISTINCT ON (id_lotto) id_lotto, esito, data_ora FROM controlli_qualita WHERE fase = 'FIN' ORDER BY id_lotto, data_ora)\nSELECT l.cod_stab, ROUND(100.0 * COUNT(*) FILTER (WHERE p.esito = 'C') / COUNT(*), 2) AS resa\nFROM primo p JOIN lotti t ON t.id_lotto = p.id_lotto JOIN ordini_prod o ON o.id_odp = t.id_odp JOIN linee l ON l.id_linea = o.id_linea\nWHERE o.tipo_odp = 'PR' AND p.data_ora >= '2026-01-01' AND p.data_ora < '2027-01-01'\nGROUP BY l.cod_stab ORDER BY l.cod_stab"
+  ],
+  "naive_sql": "SELECT l.cod_stab, ROUND(100.0 * COUNT(*) FILTER (WHERE q.esito IN ('C','CD')) / COUNT(*), 2) AS resa\nFROM controlli_qualita q JOIN lotti t ON t.id_lotto = q.id_lotto JOIN ordini_prod o ON o.id_odp = t.id_odp JOIN linee l ON l.id_linea = o.id_linea\nWHERE q.data_ora >= '2026-01-01' AND q.data_ora < '2027-01-01'\nGROUP BY l.cod_stab ORDER BY l.cod_stab",
+  "source": "Percentuale dei lotti il cui **primo** collaudo finale ha avuto esito C, sul totale dei lotti sottoposti a collaudo finale."
+ },
+ "q07": {
+  "kind": "sql",
+  "sql": [
+   "SELECT c.rag_soc, ROUND(SUM(r.val_riga_cent) / 100.0, 2) AS spedito_netto\nFROM spedizioni s JOIN spedizioni_righe r ON r.id_sped = s.id_sped JOIN clienti c ON c.id_cli = s.id_cli\nWHERE s.stato = 'E' AND s.causale = 'VEN' AND c.tipo_cli = 'EXT' AND s.data_sped BETWEEN '2026-01-01' AND '2026-12-31'\nGROUP BY c.id_cli, c.rag_soc ORDER BY 2 DESC LIMIT 5"
+  ],
+  "naive_sql": "SELECT c.rag_soc, ROUND(SUM(r.val_riga_cent) / 100.0, 2) AS valore\nFROM spedizioni s JOIN spedizioni_righe r ON r.id_sped = s.id_sped JOIN clienti c ON c.id_cli = s.id_cli\nWHERE s.data_sped BETWEEN '2026-01-01' AND '2026-12-31'\nGROUP BY c.id_cli, c.rag_soc ORDER BY 2 DESC LIMIT 5",
+  "source": "Valore in euro delle righe dei DDT non annullati, con causale VEN, intestati a clienti esterni (tipo EXT)."
+ },
+ "q08": {
+  "kind": "sql",
+  "sql": [
+   "SELECT l.cod_stab, SUM(t.qta) AS pezzi FROM lotti t JOIN ordini_prod o ON o.id_odp = t.id_odp JOIN linee l ON l.id_linea = o.id_linea\nWHERE t.stato_q = 'BLK' GROUP BY l.cod_stab ORDER BY l.cod_stab"
+  ],
+  "source": "**Purgatorio**: l'insieme dei lotti bloccati in attesa di una decisione (stato BLK)."
+ },
+ "q09": {
+  "kind": "sql",
+  "sql": [
+   "SELECT EXTRACT(QUARTER FROM o.data_fine)::int AS trimestre, SUM(o.qta_buona) AS pezzi_buoni\nFROM ordini_prod o JOIN linee l ON l.id_linea = o.id_linea\nWHERE l.cod_linea = 'LU-T01' AND o.stato IN ('70','90') AND o.data_fine BETWEEN '2026-01-01' AND '2026-12-31'\nGROUP BY 1 ORDER BY 1"
+  ],
+  "source": "**La Nonna**: la linea LU-T01, il plurimandrino di Lumezzane."
+ },
+ "q10": {
+  "kind": "sql",
+  "sql": [
+   "SELECT l.cod_stab, SUM(r.qta) AS pezzi\nFROM spedizioni s JOIN clienti c ON c.id_cli = s.id_cli JOIN spedizioni_righe r ON r.id_sped = s.id_sped\nJOIN lotti t ON t.id_lotto = r.id_lotto JOIN ordini_prod o ON o.id_odp = t.id_odp JOIN linee l ON l.id_linea = o.id_linea\nWHERE s.stato = 'E' AND s.causale = 'VEN' AND c.tipo_cli = 'EXT' AND s.data_sped BETWEEN '2026-01-01' AND '2026-12-31'\nGROUP BY l.cod_stab ORDER BY l.cod_stab"
+  ],
+  "naive_sql": "SELECT s.cod_stab_part, SUM(r.qta) AS pezzi\nFROM spedizioni s JOIN clienti c ON c.id_cli = s.id_cli JOIN spedizioni_righe r ON r.id_sped = s.id_sped\nWHERE s.stato = 'E' AND s.causale = 'VEN' AND c.tipo_cli = 'EXT' AND s.data_sped BETWEEN '2026-01-01' AND '2026-12-31'\nGROUP BY s.cod_stab_part ORDER BY s.cod_stab_part",
+  "source": "Per risalire al produttore di un pezzo spedito si passa dal lotto all'ordine e dall'ordine alla linea."
+ },
+ "q11": {
+  "kind": "sql",
+  "sql": [
+   "SELECT f.rag_soc, COUNT(*) AS articoli FROM art_forn af JOIN articoli a ON a.cod_art = af.cod_art JOIN fornitori f ON f.id_for = af.id_for\nWHERE af.flg_princ = 'S' AND a.stato = 'A' GROUP BY f.id_for, f.rag_soc ORDER BY 2 DESC LIMIT 3"
+  ],
+  "naive_sql": "SELECT f.rag_soc, COUNT(*) AS articoli FROM articoli a JOIN fornitori f ON f.cod_for = a.cod_for_std\nWHERE a.stato = 'A' GROUP BY f.id_for, f.rag_soc ORDER BY 2 DESC LIMIT 3",
+  "source": "Il **fornitore principale** in vigore è quello contrassegnato (flag S) nella tabella di collegamento articolo-fornitore, ed è uno solo per articolo."
+ },
+ "q12": {
+  "kind": "text",
+  "texts": [
+   "Direttore Operations",
+   "il Direttore Operations"
+  ],
+  "rejected": [
+   "Responsabile di Produzione",
+   "Direttore di Stabilimento",
+   "Responsabile Assicurazione Qualità",
+   "Amministratore Delegato"
+  ],
+  "source": "fino a 5.000 euro dal Responsabile di Produzione dello stabilimento; oltre 5.000 euro dal Direttore Operations."
+ },
+ "q13": {
+  "kind": "text",
+  "texts": [
+   "10",
+   "10 giorni lavorativi",
+   "dieci giorni lavorativi"
+  ],
+  "rejected": [
+   "1",
+   "5",
+   "60"
+  ],
+  "source": "Entro 10 giorni lavorativi si invia il rapporto 8D con l'analisi delle cause e le azioni correttive."
+ },
+ "q14": {
+  "kind": "text",
+  "texts": [
+   "Responsabile Assicurazione Qualità",
+   "il Responsabile Assicurazione Qualità",
+   "Responsabile AQ"
+  ],
+  "rejected": [
+   "Direttore di Stabilimento",
+   "Direttore Operations",
+   "Responsabile di Produzione"
+  ],
+  "source": "**a partire dal 1° settembre 2026** l'accettazione in deroga di un lotto non conforme è autorizzata dal Responsabile Assicurazione Qualità e non più dal Direttore di Stabilimento."
+ },
+ "q15": {
+  "kind": "sql",
+  "sql": [
+   "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE s.data_consegna - r.data_conf <= 1) / COUNT(*), 2) AS puntualita\nFROM spedizioni_righe r JOIN spedizioni s ON s.id_sped = r.id_sped JOIN clienti c ON c.id_cli = s.id_cli\nWHERE s.stato = 'E' AND s.causale = 'VEN' AND c.tipo_cli = 'EXT' AND s.data_consegna IS NOT NULL\n  AND r.data_conf BETWEEN DATE '2026-07-01' AND DATE '2026-09-30'"
+  ],
+  "naive_sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE s.data_consegna - r.data_conf <= 3) / COUNT(*), 2) AS puntualita\nFROM spedizioni_righe r JOIN spedizioni s ON s.id_sped = r.id_sped JOIN clienti c ON c.id_cli = s.id_cli\nWHERE s.stato = 'E' AND s.causale = 'VEN' AND c.tipo_cli = 'EXT' AND s.data_consegna IS NOT NULL\n  AND r.data_conf BETWEEN DATE '2026-07-01' AND DATE '2026-09-30'",
+  "source": "**per le righe con data confermata dal 1° aprile 2026** la tolleranza della puntualità di consegna passa da 3 giorni a 1 giorno"
+ },
+ "q16": {
+  "kind": "undefined"
+ }
+}

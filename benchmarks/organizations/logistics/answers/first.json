@@ -1,0 +1,133 @@
+{
+ "q01": {
+  "kind": "sql",
+  "sql": [
+   "SELECT EXTRACT(quarter FROM opened_on)::int AS quarter, count(*) AS claims FROM claims WHERE opened_on BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1"
+  ]
+ },
+ "q02": {
+  "kind": "sql",
+  "sql": [
+   "SELECT EXTRACT(month FROM run_date)::int AS month, sum(km_actual) AS km FROM route_runs WHERE run_date BETWEEN '2026-07-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1"
+  ]
+ },
+ "q03": {
+  "kind": "sql",
+  "sql": [
+   "SELECT route_type, round(avg(planned_km), 1) AS avg_km FROM routes GROUP BY route_type ORDER BY route_type"
+  ]
+ },
+ "q04": {
+  "kind": "sql",
+  "sql": [
+   "SELECT s.service_cd, round(100.0 * count(*) FILTER (WHERE s.delivered_at::date <= s.promised_date) / count(*), 1) AS otd_pct\nFROM shipments s JOIN customers c ON c.customer_id = s.customer_id\nWHERE c.cust_type = 'C' AND s.status_cd <> 'CX' AND s.promised_date BETWEEN '2026-07-01' AND '2026-09-30'\nAND NOT EXISTS (SELECT 1 FROM scan_events e WHERE e.shipment_id = s.shipment_id AND e.scan_type = 'EXC' AND e.reason_cd IN ('CNA','REF','BAD'))\nGROUP BY s.service_cd ORDER BY s.service_cd"
+  ],
+  "naive_sql": "SELECT service_cd, round(100.0 * count(*) FILTER (WHERE delivered_at::date <= promised_date) / count(*), 1) FROM shipments WHERE status_cd = 'DL' AND booked_at >= '2026-07-01' AND booked_at < '2026-10-01' GROUP BY 1 ORDER BY 1",
+  "source": "Shipments carrying an exception with a consignee or sender side reason (`CNA`, `REF`, `BAD`) are left out altogether, whether or not they arrived in time."
+ },
+ "q05": {
+  "kind": "sql",
+  "sql": [
+   "SELECT EXTRACT(quarter FROM s.delivered_at)::int AS quarter, round(sum(s.charge_cents) / 100.0, 2) AS net_freight_revenue_eur\nFROM shipments s JOIN customers c ON c.customer_id = s.customer_id WHERE c.cust_type = 'C' AND s.status_cd = 'DL' AND s.delivered_at >= '2026-01-01' AND s.delivered_at < '2027-01-01'\nGROUP BY 1 ORDER BY 1"
+  ],
+  "naive_sql": "SELECT EXTRACT(quarter FROM booked_at)::int, round(sum(charge_cents + surcharge_cents)/100.0, 2) FROM shipments WHERE status_cd <> 'CX' AND booked_at >= '2026-01-01' GROUP BY 1 ORDER BY 1",
+  "source": "Net freight revenue is the base freight charge of delivered shipments, dated by delivery."
+ },
+ "q06": {
+  "kind": "sql",
+  "sql": [
+   "SELECT s.service_cd, round(1000.0 * count(cl.claim_id) / count(DISTINCT s.shipment_id), 2) AS claim_frequency\nFROM shipments s JOIN customers c ON c.customer_id = s.customer_id\nLEFT JOIN claims cl ON cl.shipment_id = s.shipment_id AND cl.claim_type = 'DMG' AND cl.status_cd IN ('AP','PD')\nWHERE c.cust_type = 'C' AND s.status_cd = 'DL' AND s.delivered_at >= '2026-01-01' AND s.delivered_at < '2026-07-01'\nGROUP BY s.service_cd ORDER BY s.service_cd"
+  ],
+  "naive_sql": "SELECT s.service_cd, round(1000.0 * (SELECT count(*) FROM claims cl JOIN shipments x USING (shipment_id) WHERE x.service_cd = s.service_cd AND cl.opened_on BETWEEN '2026-01-01' AND '2026-06-30') / count(*), 2) FROM shipments s WHERE s.status_cd = 'DL' AND s.delivered_at >= '2026-01-01' AND s.delivered_at < '2026-07-01' GROUP BY 1 ORDER BY 1",
+  "source": "Claim frequency is the number of upheld damage claims per 1,000 delivered shipments."
+ },
+ "q07": {
+  "kind": "sql",
+  "sql": [
+   "SELECT c.segment_cd, count(*) AS active_customers FROM customers c\nWHERE c.cust_type = 'C' AND (SELECT count(*) FROM shipments s WHERE s.customer_id = c.customer_id AND s.status_cd <> 'CX'\nAND s.booked_at >= '2026-10-03' AND s.booked_at < '2027-01-01') >= 3 GROUP BY c.segment_cd ORDER BY c.segment_cd"
+  ],
+  "naive_sql": "SELECT segment_cd, count(*) FROM customers WHERE status_cd = 'A' GROUP BY 1 ORDER BY 1",
+  "source": "An active customer on a given date is a customer with at least three shipments booked in the 90 calendar days ending on that date (the date itself included), cancelled bookings not counted."
+ },
+ "q08": {
+  "kind": "sql",
+  "sql": [
+   "SELECT EXTRACT(quarter FROM s.booked_at)::int AS quarter, count(*) AS uglies FROM shipments s JOIN customers c ON c.customer_id = s.customer_id\nWHERE c.cust_type <> 'T' AND s.handling_cd = 'NC' AND s.booked_at >= '2026-01-01' AND s.booked_at < '2027-01-01' GROUP BY 1 ORDER BY 1"
+  ],
+  "source": "**Uglies.** Non-conveyable freight (handling code `NC`)"
+ },
+ "q09": {
+  "kind": "sql",
+  "sql": [
+   "SELECT EXTRACT(month FROM r.run_date)::int AS month, count(*) AS runs FROM route_runs r JOIN vehicles v USING (vehicle_id)\nWHERE v.ownership = 'S' AND r.status_cd = 30 AND r.run_date BETWEEN '2026-07-01' AND '2026-09-30' GROUP BY 1 ORDER BY 1"
+  ],
+  "source": "**Greybacks.** Vehicles belonging to subcontracted hauliers (ownership code `S`)."
+ },
+ "q10": {
+  "kind": "sql",
+  "sql": [
+   "SELECT k.am_name AS account_manager, count(DISTINCT k.customer_id) AS customers FROM contracts k JOIN customers c USING (customer_id)\nWHERE c.cust_type = 'C' AND k.status_cd = 'S' AND k.valid_from <= '2026-12-31' AND (k.valid_to IS NULL OR k.valid_to >= '2026-12-31')\nGROUP BY k.am_name ORDER BY k.am_name"
+  ],
+  "naive_sql": "SELECT c.acct_mgr, count(DISTINCT c.customer_id) FROM customers c JOIN contracts k USING (customer_id) WHERE k.status_cd='S' AND k.valid_from <= '2026-12-31' AND (k.valid_to IS NULL OR k.valid_to >= '2026-12-31') GROUP BY 1 ORDER BY 1",
+  "source": "The account manager responsible for a customer is the name on that customer's contract in force."
+ },
+ "q11": {
+  "kind": "sql",
+  "sql": [
+   "SELECT ro.route_code, count(DISTINCT e.shipment_id) AS shipments FROM scan_events e\nJOIN route_runs r ON r.run_id = e.run_id JOIN routes ro ON ro.route_id = r.route_id\nJOIN shipments s ON s.shipment_id = e.shipment_id JOIN customers c ON c.customer_id = s.customer_id\nWHERE e.scan_type = 'OFD' AND c.cust_type <> 'T' AND e.scanned_at >= '2026-10-01' AND e.scanned_at < '2027-01-01'\nGROUP BY ro.route_code ORDER BY shipments DESC, ro.route_code LIMIT 4"
+  ],
+  "naive_sql": "SELECT ro.route_code, count(DISTINCT rs.shipment_id) n FROM run_shipments rs JOIN route_runs r USING (run_id) JOIN routes ro USING (route_id) WHERE ro.route_type='DD' AND r.run_date BETWEEN '2026-10-01' AND '2026-12-31' GROUP BY 1 ORDER BY n DESC, 1 LIMIT 4",
+  "source": "What a run or route actually carried is taken from the scans recorded against the run; for delivery work that means the out-for-delivery scan."
+ },
+ "q12": {
+  "kind": "text",
+  "texts": [
+   "Head of Customer Service",
+   "The Head of Customer Service",
+   "Nanna Vestergaard"
+  ],
+  "rejected": [
+   "Claims Team Lead",
+   "Chief Financial Officer",
+   "Claims handler"
+  ],
+  "source": "| Over EUR 5,000 and up to EUR 20,000 | Head of Customer Service |"
+ },
+ "q13": {
+  "kind": "text",
+  "texts": [
+   "7",
+   "7 days",
+   "seven days",
+   "7 calendar days"
+  ],
+  "rejected": [
+   "2",
+   "14"
+  ],
+  "source": "Damage that could not be seen at delivery must be reported within 7 calendar days of delivery."
+ },
+ "q14": {
+  "kind": "sql",
+  "sql": [
+   "SELECT EXTRACT(month FROM s.booked_at)::int AS month, count(*) AS heavies FROM shipments s JOIN customers c ON c.customer_id = s.customer_id\nWHERE c.cust_type <> 'T' AND s.weight_kg > 25 AND s.booked_at >= '2026-10-01' AND s.booked_at < '2027-01-01' GROUP BY 1 ORDER BY 1"
+  ],
+  "naive_sql": "SELECT EXTRACT(month FROM booked_at)::int, count(*) FROM shipments WHERE weight_kg > 31.5 AND booked_at >= '2026-10-01' AND booked_at < '2027-01-01' GROUP BY 1 ORDER BY 1",
+  "source": "From 1 July 2026 a heavy is any parcel weighing more than 25 kg."
+ },
+ "q15": {
+  "kind": "text",
+  "texts": [
+   "21",
+   "21 days",
+   "21 calendar days"
+  ],
+  "rejected": [
+   "30"
+  ],
+  "source": "From 1 September 2026 the claims team gives a written decision within 21 calendar days of receiving a complete file."
+ },
+ "q16": {
+  "kind": "undefined"
+ }
+}

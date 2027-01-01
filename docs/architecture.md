@@ -61,7 +61,8 @@ anchor_engine/
   sources/      Read-only database access (PostgreSQL, SQLite), profiling, the SQL gate
   pipeline/     The build: knowledge extraction and grounding, schema inference,
                 semantics, metrics, prompts, orchestration
-  retrieval/    BM25 index, packed embeddings, rank fusion
+  retrieval/    What agents read: context for a question and overview; BM25 index,
+                packed embeddings, rank fusion
   ask/          Question answering
   errors.py     One hierarchy; messages are safe by construction
   testing.py    Scripted model and hashing embedder for offline tests
@@ -79,6 +80,13 @@ Design decisions:
   instead of failing.
 - **Checks instead of trust.** Quotes are searched in the source text, SQL is parsed and
   compiled, references are validated. See [concepts](concepts.md#what-keeps-a-model-honest).
+- **Links, not only similarity.** A look-up starts from the words of a question and is completed
+  by the links of the ontology: definitions bring what they rest on, measures their tables and
+  rules, tables the ones they join. Its length has a limit that does not depend on the size of
+  the organization, and entries of parts that the question does not name are never visited.
+- **Bounded requests.** Every step of a build sends a model a piece of bounded size: a passage, a
+  table, a group of related tables with the rules that concern them. A larger organization means
+  more requests, not longer ones.
 - **Safe errors.** `str(EngineError)` never contains provider output, SQL or data. Details are
   in `.detail` for logs. The server can therefore return engine messages verbatim.
 - **Cooperative cancellation.** The pipeline calls a `checkpoint()` between model requests and
@@ -125,6 +133,10 @@ re-checks the source, loads the documents, resolves the workspace's models and c
 `anchor_engine.build` with a progress callback (persisted on the job) and a checkpoint (deadline,
 cancellation, lease). The result is validated, stored with its vectors and published.
 
+**Context.** The route loads the published ontology from the same cache and runs
+`anchor_engine.look_up`. No chat model is involved. With stored vectors it embeds the question,
+which is the only call that leaves the server.
+
 **Ask.** The route loads the published ontology from a per-process cache keyed by digest, takes
 a query slot, and runs `anchor_engine.ask`, streaming its progress as server-sent events. The
 first event is produced before headers are sent, so a missing model or an unreachable source is
@@ -140,6 +152,7 @@ One tree, mirroring the packages:
 | `tests/server` | Every route, migrations, worker leases and tenancy against an embedded PostgreSQL. |
 | `tests/sdk` | SDK, CLI and MCP against mock transports; a loopback server that proves both SDKs issue identical requests and that documentation samples run. |
 | `tests/e2e` | The examples, run as written. |
+| `benchmarks/tests` | The bench: grading, statistics, and whether the published numbers follow from the evidence. |
 | `packages/typescript/tests` | The TypeScript client, the diff tool and the packed tarball. |
 
 No test makes a billable call. [Acceptance](acceptance.md) covers real providers and containers.

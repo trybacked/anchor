@@ -134,6 +134,7 @@ _FINDINGS = {
     "metrics": [
         {
             "name": "Net revenue",
+            "synonyms": ["NR"],
             "definition": "Amount paid on completed orders after refunds.",
             "formula": "amount paid on completed orders minus amount refunded",
             "unit": "EUR",
@@ -143,6 +144,7 @@ _FINDINGS = {
     "rules": [
         {
             "statement": "Only completed orders count toward revenue.",
+            "applies": "always",
             "concepts": ["Order"],
             "quote": "Only orders with status completed count toward revenue",
         }
@@ -173,6 +175,8 @@ def store_responder(schema: str = "main", *, broken_metric: bool = False) -> Any
     def respond(request: ChatRequest) -> Any:
         prompt = request.prompt
         match request.schema_name:
+            case "Domains":
+                return {"domains": []}
             case "DocumentFindings":
                 # A real model proposes; the pipeline keeps only quotes found in the text.
                 found = {

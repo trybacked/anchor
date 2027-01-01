@@ -50,7 +50,7 @@ def test_vectors_add_recall_and_degrade_gracefully(built):
     result, _ = built
     stored = Embeddings.from_bytes(result.embeddings.to_bytes())
     assert stored == result.embeddings and stored.dimensions == 64
-    assert [key for key, _ in texts(result.ontology)] == list(stored.keys)
+    assert [key for key, _ in texts(result.ontology, result.passages)] == list(stored.keys)
     index = SearchIndex(result.ontology, stored)
     embedder = HashingEmbedder()
     # "someone" appears only in a description; the vector ranking still surfaces the term.
@@ -155,5 +155,7 @@ def test_large_ontologies_send_only_the_relevant_part(built, store):
     large = ontology.model_copy(update={"terms": [*ontology.terms, *padding]})
     answer("What is net revenue?", ontology=large, chat=chat, database=store)
     prompt = chat.requests("AskPlan")[-1].prompt
-    assert "### main.payments" in prompt and "### main.refunds" in prompt
-    assert "Filler" not in prompt and "churned" not in prompt
+    assert "TABLES in schema main" in prompt
+    assert "- payments (" in prompt and "- refunds (" in prompt
+    entries = prompt.partition("FROM THE DOCUMENTS")[0]
+    assert "Filler" not in prompt and "churned" not in entries.lower()

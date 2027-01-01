@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anchor-bench"
+version = "0.1.0"
+description = "Does an agent answer better with Anchor? A reproducible comparison"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "anchor-engine[all]",
+    "anchor-mcp",
+    "mcp>=1.10",
+    # PostgreSQL in a wheel, and a small embedding model that needs no download.
+    "pgserver>=0.1.4",
+    "psycopg[binary]>=3.2",
+    "trybacked-anchor",
+    "wordllama>=0.4",
+    "tokenizers<1",
+]
+
+[project.optional-dependencies]
+# The real open-source Mem0 as an opponent, with its keyword search.
+memory = ["en-core-web-sm", "fastembed>=0.7", "mem0ai[nlp]>=2.2,<3"]
+
+[project.scripts]
+anchor-bench = "anchor_bench.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/anchor_bench"]
+
+[tool.uv.sources]
+anchor-engine = { path = "../packages/engine", editable = true }
+anchor-mcp = { path = "../packages/mcp", editable = true }
+trybacked-anchor = { path = "../packages/python", editable = true }
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=9.2.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["anchor_mcp.*", "fastembed.*", "mem0.*", "pgserver.*", "spacy.*", "sqlglot.*", "wordllama.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

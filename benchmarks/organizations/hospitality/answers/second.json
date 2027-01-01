@@ -1,0 +1,141 @@
+{
+ "f01": {
+  "kind": "sql",
+  "sql": [
+   "select count(*) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN'  join channels c on c.channel_id=b.channel_id where b.status<>'XD' and c.code='BKG' and b.booked_at>='2026-01-01' and b.booked_at<'2026-04-01'"
+  ]
+ },
+ "f02": {
+  "kind": "sql",
+  "sql": [
+   "select p.cluster_code,count(*) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN'  where b.status<>'XD' and b.status='NS' and b.arrival_date between '2026-01-01' and '2026-12-31' group by 1"
+  ]
+ },
+ "f03": {
+  "kind": "sql",
+  "sql": [
+   "with h as (select property_id,code from properties where cluster_code='ALP' and code<>'TRN'),\nd as (select x::date d from generate_series(date '2026-01-01',date '2026-03-31',interval '1 day') x),\nav as (select h.property_id,h.code,count(*) n from h join rooms r using(property_id) join room_types t on t.room_type_id=r.room_type_id and t.category<>'PSM' cross join d\n where not exists(select 1 from maintenance_blocks m where m.room_id=r.room_id and m.block_type='OOO' and d.d>=m.from_date and d.d<m.to_date) group by 1,2),\nsold as (select b.property_id,count(*) n from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN' join stays s on s.booking_id=b.booking_id  join rate_plans rp on rp.rate_plan_id=b.rate_plan_id join d on d.d>=s.arr_bdate and d.d<s.dep_bdate where b.status<>'XD' and rp.plan_class<>'NRV' group by 1)\nselect av.code,round(100.0*sold.n/av.n,1) from av join sold using(property_id)"
+  ],
+  "naive_sql": "with h as (select property_id,code from properties where cluster_code='ALP' and code<>'TRN'),\nd as (select x::date d from generate_series(date '2026-01-01',date '2026-03-31',interval '1 day') x),\nav as (select h.property_id,h.code,count(*) n from h join rooms r using(property_id) join room_types t on t.room_type_id=r.room_type_id  cross join d\n  group by 1,2),\nsold as (select b.property_id,count(*) n from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN' join stays s on s.booking_id=b.booking_id  join rate_plans rp on rp.rate_plan_id=b.rate_plan_id join d on d.d>=s.arr_bdate and d.d<s.dep_bdate where b.status<>'XD'  group by 1)\nselect av.code,round(100.0*sold.n/av.n,1) from av join sold using(property_id)",
+  "source": "House occupancy is paid room nights divided by available room nights, as a percentage. Each night is counted in the period in which it falls, not the period of departure."
+ },
+ "f04": {
+  "kind": "sql",
+  "sql": [
+   "with st as (select p.cluster_code cl,s.stay_id,case when rp.plan_class<>'NRV' then s.dep_bdate-s.arr_bdate else 0 end n from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN' join stays s on s.booking_id=b.booking_id  join rate_plans rp on rp.rate_plan_id=b.rate_plan_id where b.status<>'XD' and s.stay_status='OUT' and s.dep_bdate between '2026-04-01' and '2026-06-30'),\nr as (select stay_id,sum(net_cents) c from charges where charge_code in('ACC','ACCADJ') and not voided group by 1)\nselect cl,round(sum(coalesce(r.c,0))/100.0/sum(n),2) from st left join r using(stay_id) group by 1"
+  ],
+  "naive_sql": "select p.cluster_code,round(avg(c.net_cents+c.vat_cents)/100.0,2) from charges c join properties p using(property_id) where c.charge_code='ACC' and c.service_date between '2026-04-01' and '2026-06-30' group by 1",
+  "source": "It is net accommodation revenue (ACC plus ACCADJ, excluding VAT, excluding voided lines) of the stays that departed in the period, divided by the paid room nights of those same stays."
+ },
+ "f05": {
+  "kind": "sql",
+  "sql": [
+   "select p.cluster_code,round(100.0*count(*) filter(where b.status='CX')/count(*),1) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN'  where b.status<>'XD' and b.arrival_date between '2026-01-01' and '2026-06-30' group by 1"
+  ],
+  "naive_sql": "select p.cluster_code,round(100.0*count(*) filter(where b.status in('CX','NS'))/count(*),1) from bookings b join properties p using(property_id) where b.arrival_date between '2026-01-01' and '2026-06-30' group by 1",
+  "source": "Cancellation rate is the number of cancelled bookings divided by all bookings with an arrival date in the period, as a percentage."
+ },
+ "f06": {
+  "kind": "sql",
+  "sql": [
+   "select p.cluster_code,round(100.0*sum(s.dep_bdate-s.arr_bdate) filter(where c.code in('WEB','PHN','EML','WLK'))/sum(s.dep_bdate-s.arr_bdate),1) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN' join stays s on s.booking_id=b.booking_id  join channels c on c.channel_id=b.channel_id join rate_plans rp on rp.rate_plan_id=b.rate_plan_id\nwhere b.status<>'XD' and rp.plan_class<>'NRV' and s.stay_status='OUT' and s.dep_bdate between '2026-07-01' and '2026-09-30' group by 1"
+  ],
+  "naive_sql": "select p.cluster_code,round(100.0*sum(s.dep_bdate-s.arr_bdate) filter(where c.channel_group='DIRECT')/sum(s.dep_bdate-s.arr_bdate),1) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN' join stays s on s.booking_id=b.booking_id  join channels c on c.channel_id=b.channel_id join rate_plans rp on rp.rate_plan_id=b.rate_plan_id\nwhere b.status<>'XD' and rp.plan_class<>'NRV' and s.stay_status='OUT' and s.dep_bdate between '2026-07-01' and '2026-09-30' group by 1",
+  "source": "Direct share is the percentage of paid room nights, on stays departing in the period, whose booking came through the website, the telephone, an email enquiry or a walk-in (channel codes WEB, PHN, EML, WLK)."
+ },
+ "f07": {
+  "kind": "sql",
+  "sql": [
+   "select gg.country_code,sum(s.dep_bdate-s.arr_bdate) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN' join stays s on s.booking_id=b.booking_id  join rate_plans rp on rp.rate_plan_id=b.rate_plan_id join stay_guests sg on sg.stay_id=s.stay_id and sg.role='L' join guests gg on gg.guest_id=sg.guest_id\nwhere b.status<>'XD' and rp.plan_class<>'NRV' and s.stay_status='OUT' and s.dep_bdate between '2026-06-01' and '2026-08-31' group by 1 order by 2 desc limit 2"
+  ],
+  "naive_sql": "select g.country_code,count(*) from bookings b join guests g using(guest_id) where b.arrival_date between '2026-06-01' and '2026-08-31' group by 1 order by 2 desc limit 2",
+  "source": "Source markets are ranked on paid room nights of stays that departed in the period."
+ },
+ "f08": {
+  "kind": "sql",
+  "sql": [
+   "select p.cluster_code,count(*) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN'  where b.status<>'XD' and g.lantern_tier in('K','F') and b.arrival_date between '2026-01-01' and '2026-12-31' group by 1"
+  ],
+  "naive_sql": "select p.cluster_code,count(*) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN'  where b.status<>'XD' and g.lantern_tier is not null and b.arrival_date between '2026-01-01' and '2026-12-31' group by 1",
+  "source": "**Inner circle**: Lantern members at Keeper or Flame tier. Spark members are not inner circle."
+ },
+ "f09": {
+  "kind": "sql",
+  "sql": [
+   "select p.cluster_code,round(100.0*count(*) filter(where c.code in('BKG','EXP'))/count(*),1) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN'  join channels c on c.channel_id=b.channel_id where b.status<>'XD' and b.booked_at>='2026-01-01' and b.booked_at<'2027-01-01' group by 1"
+  ],
+  "naive_sql": "select p.cluster_code,round(100.0*count(*) filter(where c.channel_group='INDIRECT')/count(*),1) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN'  join channels c on c.channel_id=b.channel_id where b.status<>'XD' and b.booked_at>='2026-01-01' and b.booked_at<'2027-01-01' group by 1",
+  "source": "**The big two**: the two large online travel agencies we work with, Booking.com (channel code BKG) and Expedia Group (channel code EXP)."
+ },
+ "f10": {
+  "kind": "sql",
+  "sql": [
+   "select p.cluster_code,sum(s.dep_bdate-s.arr_bdate) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN' join stays s on s.booking_id=b.booking_id  join rooms r on r.room_id=s.room_id join room_types t on t.room_type_id=r.room_type_id where b.status<>'XD' and t.category='STE' and s.stay_status='OUT' and s.dep_bdate between '2026-01-01' and '2026-12-31' group by 1"
+  ],
+  "naive_sql": "select p.cluster_code,sum(s.dep_bdate-s.arr_bdate) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN' join stays s on s.booking_id=b.booking_id  join room_types t on t.room_type_id=b.room_type_id where b.status<>'XD' and t.category='STE' and s.stay_status='OUT' and s.dep_bdate between '2026-01-01' and '2026-12-31' group by 1",
+  "source": "Where a guest slept is the room assigned on the stay, and the category of that room is the category they slept in."
+ },
+ "f11": {
+  "kind": "sql",
+  "sql": [
+   "select p.cluster_code,count(*) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN'  join channels c on c.channel_id=b.channel_id where b.status<>'XD' and c.code='PHN' and b.arrival_date between '2025-01-01' and '2025-06-30' group by 1"
+  ],
+  "naive_sql": "select p.cluster_code,count(*) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN'  where b.status<>'XD' and b.src_code='TEL' and b.arrival_date between '2025-01-01' and '2025-06-30' group by 1",
+  "source": "The channel on the booking is the only record of where a booking came from."
+ },
+ "f12": {
+  "kind": "text",
+  "texts": [
+   "Group Technical Manager",
+   "the Group Technical Manager"
+  ],
+  "rejected": [
+   "Hotel General Manager",
+   "General Manager",
+   "Duty Manager",
+   "Director of Operations"
+  ],
+  "source": "Out of order for more than 3 nights: the Group Technical Manager approves, because longer closures usually involve a contractor and an insurance check."
+ },
+ "f13": {
+  "kind": "text",
+  "texts": [
+   "7",
+   "7 days",
+   "seven",
+   "seven days"
+  ],
+  "rejected": [
+   "14",
+   "30",
+   "90"
+  ],
+  "source": "When the bank raises a chargeback, the hotel must send Finance the registration card, the signed folio and any correspondence within 7 days of being asked."
+ },
+ "f14": {
+  "kind": "sql",
+  "sql": [
+   "select p.cluster_code,count(*) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN'  where b.status<>'XD' and b.status='CX' and b.arrival_date-b.cancelled_at::date<=3 and b.arrival_date between '2026-04-01' and '2026-09-30' group by 1"
+  ],
+  "naive_sql": "select p.cluster_code,count(*) from bookings b join guests g on g.guest_id=b.guest_id and g.guest_type<>'TST' join properties p on p.property_id=b.property_id and p.code<>'TRN'  where b.status<>'XD' and b.status='CX' and b.arrival_date-b.cancelled_at::date<=1 and b.arrival_date between '2026-04-01' and '2026-09-30' group by 1",
+  "source": "With effect from 1 March 2026, a late cancellation is a booking cancelled 3 days or less before the arrival date, counted in calendar days."
+ },
+ "f15": {
+  "kind": "text",
+  "texts": [
+   "100",
+   "EUR 100",
+   "€100",
+   "100 euros"
+  ],
+  "rejected": [
+   "150",
+   "EUR 150",
+   "€150"
+  ],
+  "source": "With effect from 1 July 2026, a Duty Manager may approve a goodwill refund of up to EUR 100 per stay."
+ },
+ "f16": {
+  "kind": "undefined"
+ }
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "q01",
+  "text": "What is the average number of days between the sale date and payment received date, rounded to 2 decimal places?",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q02",
+  "text": "Return the highest sale price for each make and model of cars that have been sold and are no longer in inventory, ordered by the sale price from highest to lowest. Use the most recent date in the inventory_snapshots table to determine that car's inventory status.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q03",
+  "text": "Who are the top 5 salespersons by total sales amount? Return their ID, first name, last name and total sales amount.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q04",
+  "text": "How many sales did each salesperson make in the past 30 days, inclusive of today's date? Return their ID, first name, last name and number of sales made, ordered from most to least sales.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q05",
+  "text": "Return the first name, last name, total sales amount, number of sales, and SR for each salesperson",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q06",
+  "text": "What is the total payments received per month? Also calculate the MoM change for each month.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q07",
+  "text": "What are the PMSPS and PMSR in the last 6 months excluding the current month, for salespersons hired between 2022 and 2023 (both inclusive)? Return all months in your answer, including those where metrics are 0. Order by month ascending.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q08",
+  "text": "How many Toyota cars were sold in the last 30 days inclusive of today? Return the number of sales and total revenue.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q09",
+  "text": "For sales with sale price over $30,000, how many payments were received in total and on weekends in each of the last 8 calendar weeks (excluding the current week)? Return the week (as a date), total payments received, and weekend payments received in ascending order.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q10",
+  "text": "What is the make, model and sale price of the car with the highest sale price that was sold on the same day it went out of inventory?",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q11",
+  "text": "What are the details and average sale price for cars that have 'Ford' in their make name or 'Mustang' in the model name? Return make, model, year, color, vin_number and avg_sale_price.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q12",
+  "text": "How many sales were made for each car model that has 'M5' in its VIN number? Return the make, model and number of sales.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q13",
+  "text": "What is the TSC in the past 7 days, inclusive of today?",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q14",
+  "text": "What is the ASP for sales made in the first quarter of 2023?",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q15",
+  "text": "Who are the top 3 salespersons by ASP? Return their first name, last name and ASP.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q16",
+  "text": "What is the GPM for all car sales in 2023?",
+  "category": "definition",
+  "answer_with": "sql"
+ }
+]

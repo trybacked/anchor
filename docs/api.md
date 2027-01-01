@@ -104,6 +104,8 @@ workspace. Every other operation here returns `409 not_ready` until a build is p
 | `GET` | `/v1/ontology/metrics` | |
 | `GET` | `/v1/ontology/rules` | |
 | `POST` | `/v1/search` | Body: `{"query": "…", "limit": 50}`. Terms ranked for the phrase, each with a `score`. |
+| `GET` | `/v1/overview?budget=30000` | The ontology as text for an agent: whole when it fits in `budget` characters (`complete: true`), otherwise a map. |
+| `POST` | `/v1/context` | Body: `{"question": "…", "budget": 8000}`. What an agent needs to know for a question, as text. No model. |
 | `POST` | `/v1/ask` | Body: `{"question": "…", "stream": false}`. Needs a model. |
 | `POST` | `/v1/export` | The published YAML bytes. Body: `{}` or `{"digest": "<sha256>"}` to require a version. |
 
@@ -115,6 +117,34 @@ SDKs do.
 `GET /v1/health` is anonymous and reports only that the process is alive. Use
 `/v1/readiness` to learn whether an ontology is published.
 
+## Context for agents
+
+An agent that writes its own SQL does not need Anchor to answer: it needs to know what the
+question means here. `POST /v1/context` returns that, and no model is involved:
+
+```json
+{
+  "query": "How many active customers do we have?",
+  "text": "Defined here: Active customer.\n\nDEFINITIONS\n- Active customer: …",
+  "terms": ["active_customer", "customer"],
+  "metrics": ["active_customers"],
+  "rules": ["test_customers_never_count"],
+  "tables": ["public.customers", "public.orders"],
+  "passages": [],
+  "domains": [],
+  "named": ["term:active_customer"],
+  "unknown": [],
+  "truncated": false,
+  "build_id": "…"
+}
+```
+
+`text` is what the agent should read; the other fields say what is in it. It never exceeds
+`budget` characters (1,000 to 60,000), whatever the size of the ontology. `named` lists the terms
+and metrics the question mentions, `domains` the parts of the organization it names, `unknown` the
+words found nowhere: a hint that something is not defined. `truncated` means that something
+relevant did not fit.
+
 ## Asking
 
 ```json
@@ -122,7 +152,7 @@ SDKs do.
   "answer": "Net revenue for completed orders is 140.00.",
   "sql": "SELECT SUM(…) AS value FROM …",
   "columns": ["value"],
-  "rows": [["140.00"]],
+  "rows": [{"value": "140.00"}],
   "terms": ["payment", "order", "refund"],
   "sources": ["<source id>"],
   "metadata": {"build_id": "…", "attempts": 1, "truncated": false, "usage": {…}}

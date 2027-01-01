@@ -1,0 +1,3254 @@
+{
+ "all-hands-quarterly-memo.md": [
+  {
+   "kind": "rule",
+   "statement": "From April 2026 the company all-hands moves from monthly to once a quarter.",
+   "quote": "From April 2026 the company all-hands will take place once a quarter instead of once a month",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The 2026 all-hands sessions fall on 23 April, 23 July and 22 October.",
+   "quote": "The next three dates are 23 April, 23 July and 22 October 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each all-hands session runs 45 minutes and starts at 10:00 CET.",
+   "quote": "Each session runs for 45 minutes, starting at 10:00 CET",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Questions for the all-hands can be submitted in advance through the linked form.",
+   "quote": "Questions can be submitted in advance through the form linked in the calendar invitation",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "All-hands attendance had fallen to about 60 per cent of the company.",
+   "quote": "Attendance had fallen to about 60 per cent of the company",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The all-hands arrangement will be reviewed after the July session.",
+   "quote": "The arrangement will be reviewed after the July session",
+   "concepts": []
+  }
+ ],
+ "audit-calendar-2027.md": [
+  {
+   "kind": "rule",
+   "statement": "The 2027 statutory financial audit for year 2026 is led by the Finance Controller in February and March.",
+   "quote": "Statutory financial audit, year 2026 | Finance Controller | FIN",
+   "concepts": [
+    "Audit calendar 2027"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Evidence collection for each audit starts six weeks before the audit date.",
+   "quote": "Evidence collection starts six weeks before each audit",
+   "concepts": [
+    "Audit calendar 2027"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each audit has one named person who holds its evidence index until the audit closes.",
+   "quote": "The lead names one person to hold the evidence index for that audit",
+   "concepts": [
+    "Evidence index"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The insurance risk survey is paid from the insurance line, because the insurer requires it as a condition of cover.",
+   "quote": "The insurance survey is paid from the insurance line, not from the audit line, because the insurer requires it as a condition of cover",
+   "concepts": [
+    "Insurance survey"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A changed audit date is recorded in the calendar within two working days.",
+   "quote": "Operations administration, who updates this calendar and the shared folder within two working days",
+   "concepts": [
+    "Audit calendar 2027"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A missed evidence deadline is reported to the Finance Controller at the next monthly steering meeting.",
+   "quote": "A missed evidence deadline is reported to the Finance Controller at the next monthly steering meeting",
+   "concepts": [
+    "Audit calendar 2027"
+   ]
+  }
+ ],
+ "benelux-partner-quarterly-review-minutes-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Partner-introduced customers are the only ones whose renewal dates the Head of Sales shares with the partner.",
+   "quote": "but only for customers that the partner introduced",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Solutions Engineer refreshes the partner demo workspace on the first Monday of each month.",
+   "quote": "The Solutions Engineer will refresh it on the first Monday of each month",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Qualified lead",
+   "statement": "A lead that the partner's consultants have checked before passing it to us.",
+   "quote": "were qualified by the partner's own consultants before they reached us",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The number of leads the partner must register for the Amsterdam breakfast is left open until a written proposal.",
+   "quote": "The question of how many leads the partner must register for the event was left open",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Partner logos on the Benelux page wait for a check of the logo approval terms with Legal.",
+   "quote": "check the logo approval terms with Legal",
+   "concepts": []
+  }
+ ],
+ "booth-staff-training-munich-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Staff wear a red lanyard, and guests and partners wear blue lanyards.",
+   "quote": "Staff wear a red lanyard",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Staff never promise a release date for a feature that is not already announced.",
+   "quote": "Do not promise a release date for any feature that is not already announced",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Staff do not discuss our internal plans for any customer at the stand.",
+   "quote": "Do not discuss our internal plans for any customer",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Every conversation of more than two minutes is logged in the lead scanner app.",
+   "quote": "Every conversation of more than two minutes is logged in the lead scanner app",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Yellow card",
+   "statement": "The card on which a visitor's question about an unannounced feature is written, to be answered by the Product team within a week.",
+   "quote": "write the question on the yellow card",
+   "concepts": []
+  }
+ ],
+ "brightroom-supplier-note.md": [
+  {
+   "kind": "rule",
+   "statement": "The Brightroom licence costs 140 euros per room per year.",
+   "quote": "The licence is 140 euros per room per year",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The contract renews automatically unless notice is given 60 days before 30 June.",
+   "quote": "renews automatically unless notice is given 60 days before the end date",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "The wall panels",
+   "statement": "The wall panels are supplied and maintained by the booking vendor under a separate contract.",
+   "quote": "The wall panels are supplied and maintained by the vendor, who is contracted separately from the software licence",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Faults with the booking tool are reported with the room name, the date and a screenshot of panel and web view.",
+   "quote": "Faults should be reported with the room name, the date and a screenshot of the panel and of the web view side by side",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Booking tool billing questions do not go to the vendor, but to Finance.",
+   "quote": "Do not contact the vendor about billing, because the invoices are handled by Finance",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The booking tool contract is due for review before renewal in May 2027.",
+   "quote": "A review of the market will be done before the next renewal in May 2027",
+   "concepts": []
+  }
+ ],
+ "cable-label-audit-2026-10.md": [
+  {
+   "kind": "rule",
+   "statement": "Labels for relabelled leads are printed only by the night desk.",
+   "quote": "Only the night desk prints labels, and each printed label is ticked on the sheet against the lead it was made for",
+   "concepts": [
+    "Label printer"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Faded labels are cut off rather than written over.",
+   "quote": "Old faded labels are cut off, not written over",
+   "concepts": [
+    "Label printer"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The sixteen mismatched row B leads are relabelled by 20 October 2026.",
+   "quote": "Relabelling of the sixteen row B leads is complete by 20 October 2026",
+   "concepts": [
+    "Cable label audit"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Discrepancy",
+   "statement": "A lead whose label does not match the port or the wiring diagram, written on the audit sheet.",
+   "quote": "Discrepancies were written on the audit sheet in the rack room",
+   "concepts": [
+    "Cable label audit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Nothing is re-labelled during the audit itself.",
+   "quote": "Nothing was re-labelled during the audit itself, so that the sheet shows the state as found",
+   "concepts": [
+    "Cable label audit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The audit is repeated after the cooling plant service.",
+   "quote": "The audit repeats after the cooling plant service",
+   "concepts": [
+    "Cable label audit"
+   ]
+  }
+ ],
+ "case-study-logistics-customer-interview-notes-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "A case study does not claim a percentage of time saved unless the customer has measured it.",
+   "quote": "not claim a percentage of time saved, because they had not measured it formally",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The customer must see the final layout of a case study before publication.",
+   "quote": "asked to see the final layout before publication. This is agreed",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Delay notice",
+   "statement": "An automation that sends a message to the customer when one of its trucks is more than an hour late.",
+   "quote": "sends a delay notice to the customer when a truck is more than an hour late",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The forms story in a case study is kept to a single line.",
+   "quote": "The forms story is weaker and should be a single line",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Interview notes separate the facts from the writer's opinion.",
+   "quote": "The writer's view is that the delay notice is the strongest story",
+   "concepts": []
+  }
+ ],
+ "catering-supplier-evaluation-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Saltmarsh Kitchen is engaged for the Hamburg office on a six-month trial from 1 September 2025.",
+   "quote": "Saltmarsh Kitchen is engaged for Hamburg on a six-month trial from 1 September 2025",
+   "concepts": [
+    "Catering supplier"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Fenwick and Oak Catering is engaged for the Leiden office on the strength of its price.",
+   "quote": "Fenwick and Oak Catering is engaged for Leiden, where its price advantage is the deciding factor",
+   "concepts": [
+    "Catering supplier"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A catering supplier that cannot provide a written allergen matrix for its standard dishes scores zero on the allergen criterion.",
+   "quote": "A supplier that cannot provide a written allergen matrix for its standard dishes scores zero on this criterion",
+   "concepts": [
+    "Allergen matrix"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Lindqvist Kantine could not supply an allergen matrix and was not selected.",
+   "quote": "Lindqvist could not supply an allergen matrix and scored zero on that criterion",
+   "concepts": [
+    "Catering supplier"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Hamburg catering trial is converted to a permanent contract at 14.50 euros per head in March 2026.",
+   "quote": "The trial is converted to a permanent contract at 14.50 euros per head",
+   "concepts": [
+    "Catering supplier"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Hamburg coordinator counted 2 catering complaints a month during the trial, against a target of fewer than 3.",
+   "quote": "counted 2 complaints a month across the trial, against a target of fewer than 3",
+   "concepts": [
+    "Catering trial"
+   ]
+  }
+ ],
+ "certificate-of-insurance-request-how-to.md": [
+  {
+   "kind": "rule",
+   "statement": "A certificate of insurance for a tender is requested from the broker's tender desk, not its general mailbox.",
+   "quote": "Use this route, not the broker's general mailbox, so that the request is tracked",
+   "concepts": [
+    "Certificate of insurance"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The broker needs three working days to issue a certificate of insurance.",
+   "quote": "Allow three working days for the certificate",
+   "concepts": [
+    "Certificate of insurance"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A certificate of insurance must cover the whole contract period.",
+   "quote": "Check that the certificate's dates cover the whole contract period",
+   "concepts": [
+    "Certificate of insurance"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A certificate naming the wrong legal entity is not sent to a buyer.",
+   "quote": "A certificate that names the wrong legal entity is sent back by most buyers",
+   "concepts": [
+    "Certificate of insurance"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Requests for a higher insurance limit than the policy holds are referred to the Head of Operations.",
+   "quote": "ask the Head of Operations how to respond",
+   "concepts": [
+    "Insurance limits"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Corran Risk Partners tender desk",
+   "statement": "The tender desk at Corran Risk Partners issues certificates of insurance for tender requests.",
+   "quote": "Email the broker, Corran Risk Partners, at its tender desk",
+   "concepts": [
+    "Insurance broker"
+   ]
+  }
+ ],
+ "contract-register-how-to.md": [
+  {
+   "kind": "rule",
+   "statement": "A contract register row is given a new version, not a new row, when the supplier's contract is amended.",
+   "quote": "add a new version to that row rather than a new row",
+   "concepts": [
+    "Contract register"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The notice date in the contract register is checked against the paper contract after it is calculated.",
+   "quote": "Check that the date it shows matches the paper contract",
+   "concepts": [
+    "Contract register"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Two reminders are set for each contract, 90 and 30 days before its notice date.",
+   "quote": "one 90 days before the notice date and one 30 days before it",
+   "concepts": [
+    "Contract register"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Signatory",
+   "statement": "The signatory is the person named on the signed contract document.",
+   "quote": "The signatory is the person named on the signed document, not the person who negotiated it",
+   "concepts": [
+    "Contract signatory"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "When the register and the paper original disagree, the paper original is correct and the register is fixed the same day.",
+   "quote": "If the register and the paper original disagree, the paper original wins",
+   "concepts": [
+    "Contract register"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Contract PDFs are named with the supplier code and the year and month of signature.",
+   "quote": "Name the PDF with the supplier code, then the year and month of signature",
+   "concepts": [
+    "Contract register"
+   ]
+  }
+ ],
+ "cyber-and-liability-insurance-renewal-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Operations recommends accepting the insurance renewal as offered, with a 10,000 euro cyber excess.",
+   "quote": "Recommendation: option A. The difference between A and B is 7,700 euros a year",
+   "concepts": [
+    "Insurance renewal 2026"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The 2025 cyber claim followed a phishing email that led to a supplier payment being sent to a changed account.",
+   "quote": "after a phishing email led to a supplier payment being sent to a changed account",
+   "concepts": [
+    "Cyber insurance"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The renewal decision must be made by 20 February 2026 so that cover can be bound before 1 April.",
+   "quote": "A decision is needed by 20 February 2026 so that the broker can bind cover before 1 April",
+   "concepts": [
+    "Insurance renewal 2026"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Chief Financial Officer signs off the insurance renewal after the Head of Operations confirms the recommendation.",
+   "quote": "The Chief Financial Officer signs off the renewal once the Head of Operations has confirmed the recommendation",
+   "concepts": [
+    "Insurance renewal 2026"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Corran Risk Partners",
+   "statement": "Corran Risk Partners is the insurance broker for the company's cyber, professional indemnity and public liability package.",
+   "quote": "Our broker, Corran Risk Partners, has returned renewal terms",
+   "concepts": [
+    "Insurance broker"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Dublin site would need a separate risk survey, which takes about eight weeks, before a new insurer could cover it.",
+   "quote": "neither will cover the Dublin site without a separate risk survey, which takes about eight weeks",
+   "concepts": [
+    "Dublin office"
+   ]
+  }
+ ],
+ "dock-and-monitor-setup-howto.md": [
+  {
+   "kind": "rule",
+   "statement": "The dock is plugged into the wall socket on the desk, not into the shared power strip.",
+   "quote": "then the dock into the wall socket on the desk, not into the power strip under the desk, which is shared",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Both monitors are set to 2560 by 1440 resolution at 60 hertz in the display settings.",
+   "quote": "Set both to 2560 by 1440 and 60 hertz",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The old keyboard and mouse receiver from a previous desk should not be used.",
+   "quote": "Do not use the dongle from the old desk, as it may still be paired with the old machine",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Fan noise from the dock usually means it is overheating near a radiator.",
+   "quote": "Fan noise from the dock usually means it is too hot; move it away from the radiator",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "The asset tag",
+   "statement": "The asset tag is the number on the laptop that identifies it in IT requests.",
+   "quote": "Write the desk number and the laptop's asset tag in the request",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The standard desk setup applies to Rotterdam and Dublin desks as of November 2026.",
+   "quote": "Applies to the standard laptop and the Rotterdam and Dublin desks as of November 2026",
+   "concepts": []
+  }
+ ],
+ "dublin-archive-water-incident-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "A supply pipe above the Dublin archive room split on 6 March 2026, releasing about 300 litres of water.",
+   "quote": "released about 300 litres of water",
+   "concepts": [
+    "Dublin archive incident"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Fourteen of the sixty-two archive boxes were soaked, and four of them proved unrecoverable.",
+   "quote": "Four boxes are unrecoverable",
+   "concepts": [
+    "Dublin archive incident"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Leak sensors are installed in the Dublin archive room and ground-floor kitchen by 30 April 2026.",
+   "quote": "install leak sensors in the archive room and the ground-floor kitchen by 30 April 2026",
+   "concepts": [
+    "Dublin archive incident"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Remaining Dublin archive boxes are scanned, and each scan linked to its register row, by 30 September 2026.",
+   "quote": "scan the remaining archive boxes and link each scan to its contract register row by 30 September 2026",
+   "concepts": [
+    "Dublin archive scanning"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The contents insurer was notified of the Dublin archive damage under claim reference CNT-44910.",
+   "quote": "The contents insurer has been notified under claim reference CNT-44910",
+   "concepts": [
+    "Dublin archive incident"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Dublin archive pipe joint failed because a pipe fitted in 2008 had no leak sensor in the room.",
+   "quote": "The joint on a pipe fitted in 2008 failed. The archive room had no leak sensor",
+   "concepts": [
+    "Dublin archive incident"
+   ]
+  }
+ ],
+ "dublin-hot-desk-pilot-plan.md": [
+  {
+   "kind": "rule",
+   "statement": "The Dublin office has 38 assigned desks and typically 22 people in on a given day.",
+   "quote": "The Dublin office has 38 assigned desks and typically 22 people in on a given day",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Dublin hot desk pilot runs from 1 February 2027 to 26 March 2027.",
+   "quote": "The pilot starts on 1 February 2027 and ends on 26 March 2027",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Dublin pilot uses twelve shared hot desks on the second floor.",
+   "quote": "twelve shared hot desks on the second floor can replace some of the assigned desks",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Pilot hot desks may be booked for a full day or a half day through the Brightroom desk module.",
+   "quote": "They can be booked for a full day or a half day, through the Brightroom desk module",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The pilot will not measure individuals, only desk counts and team comments.",
+   "quote": "We will not measure individuals",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The committee proposes a permanent layout only if at least 70 per cent of hot desk days are booked.",
+   "quote": "If at least 70 per cent of hot desk days are booked during the pilot",
+   "concepts": []
+  }
+ ],
+ "dublin-service-charge-memo-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The Dublin service charge statement for 2024 billed 58,700 euros, 21 percent above the 2023 figure.",
+   "quote": "bills 58,700 euros for the Dublin office. That is 21 percent above the 2023 figure of 48,500 euros",
+   "concepts": [
+    "Dublin service charge"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Operations disputes 14,200 euros of the 2024 Dublin service charge statement.",
+   "quote": "We dispute 14,200 euros of the statement",
+   "concepts": [
+    "Dublin service charge"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Operations accepts a landlord settlement of 51,000 euros or less on the Dublin service charge.",
+   "quote": "If the landlord settles at 51,000 euros or less, we accept and close the dispute",
+   "concepts": [
+    "Dublin service charge"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A settlement on the Dublin service charge is confirmed by the Chief Financial Officer before it is offered.",
+   "quote": "The Chief Financial Officer confirms the fallback figure before any settlement is offered",
+   "concepts": [
+    "Dublin service charge"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The landlord has until 22 September 2025 to respond to the Dublin service charge dispute.",
+   "quote": "The landlord has until 22 September 2025 to respond",
+   "concepts": [
+    "Dublin service charge"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "An independent surveyor reviews the Dublin service charge statement, with the fee shared equally.",
+   "quote": "an independent surveyor is asked to review the statement. The surveyor's fee is shared equally",
+   "concepts": [
+    "Dublin service charge"
+   ]
+  }
+ ],
+ "equipment-loan-drawer-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "A borrowed loan laptop may be kept for up to ten working days.",
+   "quote": "A laptop may be borrowed for up to ten working days",
+   "concepts": [
+    "Loan drawer"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "No device from the loan drawer goes to a customer site without the Head of Operations agreeing first.",
+   "quote": "no device is taken to a customer site without the Head of Operations agreeing first",
+   "concepts": [
+    "Loan drawer"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A device returned damaged is recorded on the sheet and reported to Operations the same day.",
+   "quote": "is recorded on the sheet and reported to Operations the same day",
+   "concepts": [
+    "Loan drawer"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "LOAN number",
+   "statement": "The label on each loan laptop, from L-01 to L-08.",
+   "quote": "Each laptop has a label with a LOAN number from L-01 to L-08",
+   "concepts": [
+    "Loan drawer"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Devices are returned to the desk, not to the drawer.",
+   "quote": "Return the device to the desk, not to the drawer",
+   "concepts": [
+    "Loan drawer"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Lost is written on the loan sheet only after Operations has been told.",
+   "quote": "Lost is only written after Operations has been told",
+   "concepts": []
+  }
+ ],
+ "events-calendar-plan-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Every event needs a named owner and a one-page purpose statement before it is booked.",
+   "quote": "Every event needs a named owner and a one-page purpose statement before any booking",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Only the Marketing lead chooses speakers, and no one else makes a written commitment to a speaker.",
+   "quote": "Speakers are chosen by the Marketing lead, and nobody else makes a commitment to a speaker in writing",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Attendance at Ferrowick Day in London is by invitation only, with a maximum of 120 guests.",
+   "quote": "Attendance by invitation only, with a maximum of 120 guests",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each event is reviewed within two weeks of closing and the review goes to the Head of Sales.",
+   "quote": "Each event is reviewed within two weeks of closing",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Ferrowick Day",
+   "statement": "Our own customer day for Enterprise accounts, held in London in September 2026.",
+   "quote": "Our own customer day for Enterprise accounts",
+   "concepts": []
+  }
+ ],
+ "expense-app-trial-training-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "The expense app trial runs until 31 January 2027.",
+   "quote": "Its trial was extended by a month and now runs until 31 January 2027",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Expense claims in the app use photos of receipts, not screenshots of payment pages.",
+   "quote": "Upload a photo of each receipt, not a screenshot of a payment page",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each trial user sends one sentence of feedback to the Head of Operations by 31 January 2027.",
+   "quote": "Each person who uses the app during the trial should send one sentence of feedback to the Head of Operations by 31 January 2027",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Project codes start with a two-letter prefix for the team.",
+   "statement": "Project codes start with a two-letter prefix for the team.",
+   "quote": "Project codes start with a two-letter prefix for the team",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A claim saved as a draft is not visible in the Finance queue until it is submitted.",
+   "quote": "A claim saved as a draft does not appear in the Finance queue until it is submitted",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Head of Operations reports back on the app in February 2027.",
+   "quote": "The Head of Operations will report back in February",
+   "concepts": []
+  }
+ ],
+ "facilities-committee-minutes-march-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Portable heaters are not allowed on the Dublin second floor because of the cable load.",
+   "quote": "portable heaters are not allowed on the floor because of the cable load",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Rotterdam hot desk sign-up trial runs for six weeks from 1 April 2026.",
+   "quote": "It will run for six weeks from 1 April and be reviewed at the June meeting",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The committee will consider a deduction from the cleaning invoice if the improvement plan is not met.",
+   "quote": "will consider a small deduction from the monthly invoice if the plan is not met",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A digital visitor sign-in system was priced at 1,100 euros a year.",
+   "quote": "A digital sign-in has been priced at 1,100 euros a year",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The committee waits for the April 2027 floor move before buying a digital visitor sign-in.",
+   "quote": "The committee preferred to wait until the move to the new floor, which is planned for April 2027, before buying anything",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Unclaimed items in the floor 2 fridge are taken to the food bank after the last Friday of the month.",
+   "quote": "Items left after that are taken to the food bank",
+   "concepts": []
+  }
+ ],
+ "faq-customer-session-rescheduling-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "A rescheduled session carries over the registration, so customers do not register again.",
+   "quote": "Your registration carries over to the new date",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Questions the presenter cannot answer on the day are answered in writing within a week.",
+   "quote": "are answered in writing within a week",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Account questions go to the Customer Success Manager, not to the series mailbox.",
+   "quote": "Please contact your Customer Success Manager, not the series mailbox",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Series mailbox",
+   "statement": "The shared mailbox for questions about the Forms in practice webinars, read on weekdays.",
+   "quote": "Send your question in advance to the series mailbox",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Recordings are posted to the customer portal within two working days of each session.",
+   "quote": "are posted to the customer portal within two working days of each session",
+   "concepts": []
+  }
+ ],
+ "faq-night-desk-calls.md": [
+  {
+   "kind": "rule",
+   "statement": "The night desk cannot restart a server without the owner's agreement.",
+   "quote": "No, not without the owner's say-so",
+   "concepts": [
+    "Night desk"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The night desk may power a server off at the console only to protect its disks.",
+   "quote": "The night desk can power a server off at the console only to protect its disks",
+   "concepts": [
+    "Night desk"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Every night call is written on the sheet with the name of the person who answered and the time.",
+   "quote": "writes the call on the sheet with the name of the person who answered and the time",
+   "concepts": [
+    "Night desk"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A person who cannot answer a night call says so on the call line.",
+   "quote": "Say so on the call line and tell the night desk when you will be reachable",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Due test",
+   "statement": "A planned check that the calendar has marked for that night.",
+   "quote": "Many calls are about a due test or a sensor reset",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A person called about a cooling alarm must not walk into row C alone.",
+   "quote": "Do not walk into row C alone",
+   "concepts": [
+    "Cooling log"
+   ]
+  }
+ ],
+ "faq-prospect-demo-workspaces.md": [
+  {
+   "kind": "rule",
+   "statement": "A demo workspace stays open for 14 days after the meeting and cannot be extended by the prospect.",
+   "quote": "stays open for 14 days after the meeting. After that it is closed, and a new one must be asked for. It cannot be extended by the prospect",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Nobody uploads a prospect's real files into a demo workspace.",
+   "quote": "nobody should upload a prospect's real files into one",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Demo workspace",
+   "statement": "A sandbox prepared by Solutions Engineering for a prospect, with sample projects and invented figures, and nothing billed.",
+   "quote": "A demo workspace is a sandbox that a Solutions Engineer prepares for a prospect",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The prospect is invited to a demo workspace as a guest, who can view and comment but not edit.",
+   "quote": "Invite the prospect as a guest so that they can view and comment, but not edit",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each prospect gets a fresh copy of the demo workspace from the template.",
+   "quote": "Each prospect gets a fresh copy from the template",
+   "concepts": []
+  }
+ ],
+ "fire-extinguisher-monthly-check.md": [
+  {
+   "kind": "rule",
+   "statement": "An extinguisher needle in the red band is taken out of use at once.",
+   "quote": "A unit with a needle in the red band is not used again",
+   "concepts": [
+    "Extinguisher"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Failed extinguishers are replaced the same day.",
+   "quote": "Any unit that fails a check is taken off the wall and replaced the same day",
+   "concepts": [
+    "Extinguisher"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Inspection tags are written in pen only.",
+   "quote": "Facilities has asked for pen only, because pencil fades",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The night desk is told when the monthly check is under way.",
+   "quote": "Tell the night desk that the check is under way",
+   "concepts": [
+    "Night desk"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Red box",
+   "statement": "The box by the loading bay where failed extinguishers wait for the service company.",
+   "quote": "The old unit is put in the red box by the loading bay for the service company",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The cage extinguisher is checked first.",
+   "quote": "The cage extinguisher is the one that matters most to the night desk, so check it first",
+   "concepts": [
+    "The cage"
+   ]
+  }
+ ],
+ "hamburg-office-plan-2027.md": [
+  {
+   "kind": "rule",
+   "statement": "A break on the Hamburg third floor needs written notice six months before the break date, so it must reach the landlord by 31 March 2027.",
+   "quote": "A break on the third floor is possible if written notice is given six months before the break date",
+   "concepts": [
+    "Hamburg lease"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Hamburg office plan recommends giving up the third floor at the break date and keeping the second floor.",
+   "quote": "Option B. It saves the most money and keeps a desk for everyone on an ordinary day",
+   "concepts": [
+    "Hamburg office plan"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Hamburg booking rule is piloted for three months before it is made permanent.",
+   "quote": "The booking rule should be piloted for three months before it is made permanent",
+   "concepts": [
+    "Hamburg office plan"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Hamburg lease decision is taken at the October 2026 leadership review.",
+   "quote": "A decision by 31 October 2026, so that notice can be given well before the March deadline",
+   "concepts": [
+    "Hamburg office plan"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Headcount in Hamburg grew from 26 in January 2025 to 41 in December 2026.",
+   "quote": "Headcount in Hamburg has grown from 26 in January 2025 to 41 in December 2026",
+   "concepts": [
+    "Hamburg office"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Chief Financial Officer confirms the Hamburg rent figures before the notice goes to the landlord.",
+   "quote": "The Chief Financial Officer confirms the rent figures used in the decision before the notice goes out",
+   "concepts": [
+    "Hamburg lease"
+   ]
+  }
+ ],
+ "hamburg-trade-fair-debrief-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Each meeting from the fair must be logged in the CRM within two working days by the person who held it.",
+   "quote": "must be logged in the CRM within two working days by the person who held it",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Meetings not logged in time pass to the Account Executive who owns the region.",
+   "quote": "Meetings not logged by then go to the Account Executive who owns the region",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Events lead removes competitors and students from the badge list before it goes to Sales.",
+   "quote": "remove every competitor and student from it",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Lead scanner",
+   "statement": "The app that records badge scans at events and counts each scan as a contact.",
+   "quote": "The scanner also counts competitors and students as contacts",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Hamburg fair stand is to be requested in the same hall for 2026, in a corner position.",
+   "quote": "ask for a corner position",
+   "concepts": []
+  }
+ ],
+ "hearthline-catering-supplier.md": [
+  {
+   "kind": "definition",
+   "name": "Hearthline Catering",
+   "statement": "Hearthline Catering is the family supplier that cooks the Tuesday and Thursday team lunch in Rotterdam.",
+   "quote": "Hearthline is a small family business two streets from the Rotterdam office",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Tuesday lunch orders are placed with Facilities by 10:00 on Monday.",
+   "quote": "Orders for the Tuesday lunch must be placed with Facilities by 10:00 on Monday",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The lunch price is 11.50 euros a head, fixed until August 2026.",
+   "quote": "The lunch price is 11.50 euros a head, including delivery, and is fixed until August 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Two complaints in one month trigger a call from the Facilities Coordinator to the owner.",
+   "quote": "Two complaints in one month trigger a call from the Facilities Coordinator to the owner",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Hearthline changed its rice supplier in March 2026 after a complaint.",
+   "quote": "In March 2026 the owner changed the rice supplier after a complaint",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Drinks for events need 48 hours notice to the building caretaker to open the cellar.",
+   "quote": "needs 48 hours' notice to open the cellar",
+   "concepts": []
+  }
+ ],
+ "how-to-book-demo-in-crm.md": [
+  {
+   "kind": "rule",
+   "statement": "Every product demo is logged as an activity in the CRM before the meeting takes place.",
+   "quote": "must be logged as an activity in the CRM before the meeting",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Workshops need a second Solutions Engineer named on the activity.",
+   "quote": "Workshops need a second Solutions Engineer named on the activity",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "DEM-30",
+   "statement": "The activity code for a thirty-minute product demo in the CRM.",
+   "quote": "Use the code DEM-30 for thirty-minute demos",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The source field is left empty for contacts the seller already knew.",
+   "quote": "Leave the field \"Source\" empty for people you already knew",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A duplicate company is merged and reported to Sales Operations, not kept as a second account.",
+   "quote": "merge the two and tell Sales Operations",
+   "concepts": []
+  }
+ ],
+ "how-to-replace-failed-disk.md": [
+  {
+   "kind": "rule",
+   "statement": "Two storage rebuilds must not run on shelf 4 at the same time.",
+   "quote": "Do not start a second rebuild on the same shelf until the first has finished",
+   "concepts": [
+    "Shelf 4"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A drive showing a flashing green light is already rebuilding and must not be removed.",
+   "quote": "A flashing green light means the drive is rebuilding already and must not be removed",
+   "concepts": [
+    "Shelf 4"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "SPARES SHELF 4",
+   "statement": "The cupboard in the rack room that holds replacement drives for shelf 4.",
+   "quote": "one replacement drive from the cupboard marked SPARES SHELF 4",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A replacement drive is checked against the console serial before it is fitted.",
+   "quote": "If they do not match, stop and call the storage on-call engineer",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The old drive goes into the return box, labelled with its serial, for the supplier.",
+   "quote": "places the old drive in the return box, labelled with the serial, for the supplier",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The rebuild takes between six and nine hours.",
+   "quote": "The rebuild takes between six and nine hours",
+   "concepts": [
+    "Rebuild"
+   ]
+  }
+ ],
+ "incident-badge-reader-outage-2026-06.md": [
+  {
+   "kind": "rule",
+   "statement": "The door panel badge reader moves to its own power branch by the end of July 2026.",
+   "quote": "The reader moves to its own power branch by the end of July 2026",
+   "concepts": [
+    "Door panel"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Entries made with the manual key are written on the sheet with the word manual.",
+   "quote": "Entries made by the manual key are written on the sheet by the night desk lead, with the time and the word manual",
+   "concepts": [
+    "Manual key"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Manual key",
+   "statement": "The spare key to the rack room door kept in the desk cupboard.",
+   "quote": "the manual key kept in the desk cupboard",
+   "concepts": [
+    "Door panel"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Facilities tests the manual key once a quarter.",
+   "quote": "Facilities will test the manual key once a quarter",
+   "concepts": [
+    "Manual key"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The door panel log export carries a note about the gap in entries during the outage.",
+   "quote": "Facilities has added a note to the log export so that the gap is not mistaken for a missing entry",
+   "concepts": [
+    "Door panel log"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The reader and the corridor switch shared one power branch.",
+   "quote": "The reader and the switch were on the same power branch",
+   "concepts": []
+  }
+ ],
+ "incident-report-webinar-login-outage-2025.md": [
+  {
+   "kind": "definition",
+   "name": "Landing page subdomain",
+   "statement": "The public web address through which the sign-up pages for marketing events are served.",
+   "quote": "the landing page subdomain",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Certificates for public Ferrowick subdomains are kept on one shared list with a team as owner.",
+   "quote": "sit on one list with a named owner, and the owner is the team, not a person",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A reminder about an expiring certificate goes to the shared Marketing Operations mailbox 45 days before expiry.",
+   "quote": "45 days before expiry",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The partner webinar template includes a test of the sign-up page on the morning of the event.",
+   "quote": "includes a test of the sign-up page the morning of the event",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Shared renewal list",
+   "statement": "The list of certificates and domains whose renewal is tracked by a team rather than a person.",
+   "quote": "was not on the shared renewal list",
+   "concepts": []
+  }
+ ],
+ "incident-ups-b-alarm-2025-05.md": [
+  {
+   "kind": "rule",
+   "statement": "A second display for UPS B will be fitted on the desk side of the door by the end of June 2025.",
+   "quote": "A second display will be fitted on the desk side of the door, by the end of June 2025",
+   "concepts": [
+    "UPS B"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The string 2 cells are tested monthly until the supplier's warranty report arrives.",
+   "quote": "The string 2 cells will be tested monthly until the supplier's warranty report arrives",
+   "concepts": [
+    "String 2"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "String 2",
+   "statement": "The second group of batteries in UPS B.",
+   "quote": "String 2 means the second group of batteries in UPS B",
+   "concepts": [
+    "UPS B"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Bypass",
+   "statement": "The mains feeding the racks directly, without the batteries in the path.",
+   "quote": "Bypass means the mains feeds the racks directly, without the batteries in the path",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The night desk did not touch the UPS B cabinet during the alarm.",
+   "quote": "did not touch the cabinet",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The monthly UPS test is recorded on the wall calendar as a due test.",
+   "quote": "The monthly test goes on the wall calendar as a due test",
+   "concepts": [
+    "Due test"
+   ]
+  }
+ ],
+ "internal-audit-purchase-orders-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The Q3 2025 purchase order audit sampled sixty supplier invoices, weighted towards invoices above 1,000 euros.",
+   "quote": "Sixty supplier invoices were selected from the 412 received in the quarter",
+   "concepts": [
+    "Purchase order audit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "From 1 January 2026, invoices above 1,000 euros are approved by budget holders in the purchasing tool only.",
+   "quote": "From 1 January 2026, budget holders approve invoices above 1,000 euros in the purchasing tool only",
+   "concepts": [
+    "Invoice approval"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Email approval is not an adequate record for supplier payments above 1,000 euros.",
+   "quote": "approval by email is not an adequate record for payments above 1,000 euros",
+   "concepts": [
+    "Invoice approval"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Head of Operations adds a covering-approver field to the supplier record by 31 March 2026.",
+   "quote": "The Head of Operations will add a covering-approver field to the supplier record by 31 March 2026",
+   "concepts": [
+    "Covering approver"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Four invoices in the Q3 2025 sample were paid with no purchase order, after email approval.",
+   "quote": "4 invoices had no purchase order. They were paid after the budget holder approved them by email",
+   "concepts": [
+    "Purchase order audit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Operations administration repeats the purchase order sample in Q1 2026 and reports to the Finance Controller in April.",
+   "quote": "report the result to the Finance Controller in April",
+   "concepts": [
+    "Purchase order audit"
+   ]
+  }
+ ],
+ "internal-channels-faq.md": [
+  {
+   "kind": "rule",
+   "statement": "Company announcements go to the general channel and nowhere else.",
+   "quote": "Company announcements go to the general channel, and nowhere else",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Questions about a tool go to the tools channel, not to the supplier directly.",
+   "quote": "Do not message the supplier directly, because they will reply to you and not to the channel",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "The weekly digest",
+   "statement": "The weekly digest is posted each Thursday at 08:30 by Operations.",
+   "quote": "Each Thursday at 08:30 Operations posts a digest of what changed in the week",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Digest items must reach Operations by Wednesday at noon.",
+   "quote": "send it to Operations by Wednesday at noon",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The wins channel posts are limited to two lines and tag teams rather than individuals.",
+   "quote": "Keep each post to two lines and tag the team, not individuals, unless the person has agreed",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Office channels may use the local language if everyone in them speaks it.",
+   "quote": "Office channels may use the local language when everyone in them speaks it",
+   "concepts": []
+  }
+ ],
+ "intranet-refresh-project-notes.md": [
+  {
+   "kind": "rule",
+   "statement": "The new intranet front page shows four tiles: holidays, IT help, offices and the weekly digest.",
+   "quote": "The front page will show four tiles only: holidays, IT help, offices, and the weekly digest",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Intranet pages older than three years are archived rather than deleted.",
+   "quote": "Pages older than three years are archived rather than deleted",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A page without a named owner is marked orphaned on the front page after 30 days.",
+   "quote": "A page without an owner is marked as orphaned on the front page after 30 days",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The first visible version of the intranet goes to a pilot group on 14 April 2026.",
+   "quote": "The first visible version goes to a pilot group on 14 April",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The phrase see the wiki appears on about 200 pages.",
+   "quote": "the phrase \"see the wiki\" appears on about 200 pages",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The new intranet page names are short and in sentence case.",
+   "quote": "the new page names should be short and sentence case",
+   "concepts": []
+  }
+ ],
+ "iso-27001-surveillance-audit-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The ISO 27001 surveillance audit is scheduled for 14 and 15 May 2026, on site in Leiden and by video for Dublin.",
+   "quote": "Audit dates: 14 and 15 May 2026, on site in Leiden and by video for the Dublin team",
+   "concepts": [
+    "ISO 27001 surveillance audit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Sandbox environments stay out of scope for the ISO 27001 surveillance audit.",
+   "quote": "Sandbox environments stay out of scope, as in the previous cycle",
+   "concepts": [
+    "ISO 27001 surveillance audit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Evidence for each control is kept in one folder named by the control number, with the review date in the folder name.",
+   "quote": "Evidence is kept in one folder per control, named by the control number",
+   "concepts": [
+    "Evidence folder"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Dublin archive water damage of March 2026 was filed as DUB-ARC-2026-01 and classed as a physical security event.",
+   "quote": "It is filed under DUB-ARC-2026-01 and was classed as a physical security event",
+   "concepts": [
+    "Dublin archive incident"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The supplier list used for audits must agree with the data terms recorded during supplier onboarding.",
+   "quote": "the two records must agree",
+   "concepts": [
+    "Supplier data access list"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Q1 2026 access review export for the Dublin team is owned by the ENG team lead, with a target of 15 April 2026.",
+   "quote": "The ENG team lead owns it and the target is 15 April 2026",
+   "concepts": [
+    "Access review"
+   ]
+  }
+ ],
+ "lakeside-data-halls-supplier-note.md": [
+  {
+   "kind": "rule",
+   "statement": "Requests to enter the Maasvlakte hall go through the supplier's portal at least one working day ahead.",
+   "quote": "Requests to enter the hall go through the supplier's portal at least one working day ahead",
+   "concepts": [
+    "Maasvlakte Data Halls"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Work inside the cage is done only by Ferrowick staff unless agreed in writing for that visit.",
+   "quote": "Work inside the cage is done only by our staff, never by the supplier's engineers on our behalf, unless we have agreed it in writing for that visit",
+   "concepts": [
+    "The cage"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Visit log",
+   "statement": "The record in the operations folder of each visit to the hall, with the time in and out.",
+   "quote": "A visit log is kept in the operations folder with the time in and out",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A feed failure at the backup hall must be restored within four hours under the supplier's contract.",
+   "quote": "a feed failure is restored within four hours",
+   "concepts": [
+    "Maasvlakte Data Halls"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Growth on the backup site needs a new contract, because the hall has no spare tap-off for a seventh rack.",
+   "quote": "any growth on the backup site needs a new contract, not a new cable",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Wall card",
+   "statement": "The card in the Rotterdam rack room that lists the supplier's duty desk number.",
+   "quote": "The site duty desk is staffed around the clock",
+   "concepts": []
+  }
+ ],
+ "laptop-delivery-post-mortem.md": [
+  {
+   "kind": "rule",
+   "statement": "Eighteen laptops for the spring Lisbon cohort were ordered on 2 March 2026.",
+   "quote": "Eighteen laptops for the spring Lisbon cohort were ordered on 2 March 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The order form asked for screen size in inches, but the catalogue lists models by diagonal in centimetres.",
+   "quote": "The order form asked for screen size in inches, but the supplier's catalogue lists the same models by diagonal in centimetres",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The order form now has a drop-down for screen size populated from the current catalogue.",
+   "quote": "The order form now has a drop-down for screen size, populated from the current catalogue",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The IT coordinator checks each laptop order against the catalogue before it is sent.",
+   "quote": "The IT coordinator checks each order against the catalogue before it goes out",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Four new starters spent their first week shadowing Support on borrowed machines.",
+   "quote": "Four new starters could not begin on their first day and spent the first week shadowing Support on borrowed machines",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The spare stock count in the Lisbon store is due by the end of April 2026.",
+   "quote": "The IT coordinator will do that by the end of April",
+   "concepts": []
+  }
+ ],
+ "launch-checklist-automation-builder.md": [
+  {
+   "kind": "definition",
+   "name": "Beta cohort",
+   "statement": "The group of accounts that have the builder switched on before the general launch.",
+   "quote": "the builder is switched on for the beta cohort only",
+   "concepts": [
+    "Beta cohort"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Marketing does not contact the twelve Enterprise accounts directly; the account owner does.",
+   "quote": "Marketing does not contact them directly",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The help centre article is published at 09:00 CET, before the launch email goes out.",
+   "quote": "Publish the help centre article at 09:00 CET, before the email goes out",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The phrase \"still in beta\" must appear in the first line of the company channel post.",
+   "quote": "Keep the phrase \"still in beta\" in the first line",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "If the signup form takes more than four minutes to load, the email is paused and the VP Engineering is told in the incident channel.",
+   "quote": "If it takes more than four minutes to load",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "No adoption figures go into external messages before the first monthly review has finished.",
+   "quote": "Do not claim adoption figures in any external message until the first monthly review has finished",
+   "concepts": []
+  }
+ ],
+ "leiden-move-staff-faq.md": [
+  {
+   "kind": "definition",
+   "name": "Facilities mailbox",
+   "statement": "The facilities mailbox is where staff send desk change requests and other questions about the Leiden building.",
+   "quote": "Send it to the facilities mailbox",
+   "concepts": [
+    "Facilities mailbox"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Desk change requests in Leiden after 1 December 2025 go through the facilities mailbox.",
+   "quote": "Requests to change desks after 1 December 2025 go through the facilities mailbox",
+   "concepts": [
+    "Leiden office move"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The old Leiden space closes to staff after 5 December 2025, and keys are returned to the building manager.",
+   "quote": "After that the keys go back to the building manager",
+   "concepts": [
+    "Kanaal building"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Visitors to the Leiden office sign in at reception and wear a visitor badge, which they return when they leave.",
+   "quote": "Visitors and guests get a visitor badge, which they return when they leave",
+   "concepts": [
+    "Visitor badge"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Fenwick and Oak Catering",
+   "statement": "Fenwick and Oak Catering provides catering on the new Leiden floor from a kitchen on the ground floor.",
+   "quote": "Catering on the new floor is provided by Fenwick and Oak Catering",
+   "concepts": [
+    "Catering supplier"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Network faults are reported to the IT helpdesk mailbox so that they are logged.",
+   "quote": "Report faults to the IT helpdesk mailbox, not to a colleague's chat, so that the fault is logged",
+   "concepts": [
+    "IT helpdesk"
+   ]
+  }
+ ],
+ "leiden-network-outage-postmortem-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The Leiden office lost its internet link from 09:12 to 12:47 on 18 November 2025.",
+   "quote": "lost its internet link from 09:12 to 12:47",
+   "concepts": [
+    "Leiden network outage"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Forty-six staff in Leiden lost access to shared drives and the internet during the outage.",
+   "quote": "Forty-six staff lost access to shared drives and the internet",
+   "concepts": [
+    "Leiden network outage"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The VLAN step of the cutover runbook must name a second checker, applied from 31 January 2026.",
+   "quote": "add a named second checker to the VLAN step of the runbook by 31 January 2026",
+   "concepts": [
+    "Cutover runbook"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Failover is tested before any future office move, with the result recorded in the project folder.",
+   "quote": "test failover before any future office move, and record the result in the project folder",
+   "concepts": [
+    "Office move"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Calls to the Leiden office were routed to the Hamburg backup line during the outage, which worked.",
+   "quote": "Calls to the Leiden office were routed to the Hamburg backup line, which worked",
+   "concepts": [
+    "Leiden network outage"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A cutover runbook that names no person to check a step does not count as checked.",
+   "quote": "did not name the person to check it, so no second engineer signed it off",
+   "concepts": [
+    "Cutover runbook"
+   ]
+  }
+ ],
+ "lifting-and-moving-kit-training-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "Two people lift anything over 15 kilograms.",
+   "quote": "Two people lift anything over 15 kilograms",
+   "concepts": [
+    "Lifting team"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Three people lift a UPS battery module or a full crate.",
+   "quote": "Three people lift a UPS battery module or a full crate",
+   "concepts": [
+    "Lifting team"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A frayed trolley strap goes in the red box and is not returned to the trolley.",
+   "quote": "A frayed strap goes in the red box and not back on the trolley",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The goods lift is used for racks only with facilities present.",
+   "quote": "Use the goods lift only with facilities present and only for crates, never for racks",
+   "concepts": [
+    "Goods lift"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Crate",
+   "statement": "Any box that holds more than one piece of kit.",
+   "quote": "A crate is any box that holds more than one piece of kit",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Any strain or dropped item is reported to the night desk the same day.",
+   "quote": "Report any strain, slip or dropped item to the night desk the same day",
+   "concepts": [
+    "Night desk"
+   ]
+  }
+ ],
+ "lone-working-training-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "Interns and new starters need the lone-working briefing before their first solo shift.",
+   "quote": "Interns and new starters need the briefing before their first solo shift, not after it",
+   "concepts": [
+    "Lone-working briefing"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Staff sign the lone-working sheet after a walk-through with the night desk lead.",
+   "quote": "Staff sign the sheet after a walk-through with the night desk lead",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Emergency stop",
+   "statement": "The red button by the door panel that cuts the power to row A only.",
+   "quote": "The red button by the door panel cuts the power to row A only",
+   "concepts": [
+    "Door panel"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Do not lift a server alone, even a small one.",
+   "quote": "Do not lift a server alone, even a small one",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "The cage",
+   "statement": "The lockable section of the rack room at the far end of row D.",
+   "quote": "The cage is the lockable section of the rack room at the far end of row D",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Broken optical leads go into the box in the cage, not into the bin drawer.",
+   "quote": "Do not put them in the bin drawer",
+   "concepts": [
+    "Bin drawer"
+   ]
+  }
+ ],
+ "marketing-weekly-minutes-january-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The phrase the best workspace for teams was removed from the homepage and may not be used again.",
+   "quote": "the phrase \"the best workspace for teams\" was removed from the homepage on the day",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "No superlatives are used on any page of the website.",
+   "quote": "The team agreed not to add superlatives to any page",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Warm list",
+   "statement": "The group of contacts who opened at least three marketing emails during the quarter.",
+   "quote": "the \"warm list\", which is the group of contacts who opened at least three emails in the quarter",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The comparison page plans are described in the words used by the billing policy.",
+   "quote": "every plan is described in the words used in the billing policy",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The search campaign for the forms module is paused for a week while its landing text is changed.",
+   "quote": "The campaign will be paused for a week while the landing text is changed",
+   "concepts": []
+  }
+ ],
+ "meeting-notes-workshop-training-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "Meeting notes carry three parts: the discussion, the decision with its reason, and the next steps.",
+   "quote": "Every note has the same three parts: what was discussed in one or two sentences, what was decided with the reason, and what happens next with an owner and a date",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "An action in a note starts with a verb and names one owner.",
+   "quote": "An action starts with a verb and names one owner",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Meeting note titles carry the date in the form YYYY-MM-DD.",
+   "quote": "The title carries the date in the form YYYY-MM-DD",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The meeting notes workshop was delivered in Rotterdam on 9 September 2025.",
+   "quote": "Delivered on 9 September 2025 in Rotterdam and repeated in Lisbon on 16 September",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Most first drafts of the workshop exercise ran to 300 words.",
+   "quote": "Most drafts ran to 300 words",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The most common note problem was a missing date.",
+   "quote": "The most common problem was a missing date",
+   "concepts": []
+  }
+ ],
+ "memo-cage-badge-process.md": [
+  {
+   "kind": "rule",
+   "statement": "From 1 March 2026 only the people named on the cage list can open the storage cage.",
+   "quote": "From March, only the people named on the cage list can open it",
+   "concepts": [
+    "Cage list"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A temporary entry on the cage list expires at the end of the task.",
+   "quote": "the entry expires at the end of the task",
+   "concepts": [
+    "Cage list"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The cage code is given to each person on the list in person, not by email.",
+   "quote": "Operations will give the code to each person on the list in person, not by email",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The cage code is changed every three months.",
+   "quote": "it is changed every three months",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Cage list",
+   "statement": "The list of people allowed to open the storage cage, kept by operations.",
+   "quote": "The list starts with the night desk lead, the afternoon shift lead, two storage engineers and the facilities lead",
+   "concepts": [
+    "The cage"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The first review of the cage list is on 1 June 2026.",
+   "quote": "The first review of the list will be on 1 June 2026",
+   "concepts": [
+    "Cage list"
+   ]
+  }
+ ],
+ "memo-website-copy-review-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Pages describing a policy must match the policy document, which is the source.",
+   "quote": "where a page describes a policy, the policy document is the source and the page must match it",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The plan names on the comparison page are written exactly as Team, Business and Enterprise, with capital letters.",
+   "quote": "use the plan names Team, Business and Enterprise exactly as written, with capital letters",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Headings on the public website use sentence case.",
+   "quote": "Use sentence case in headings",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The words best, leading and easiest are not used anywhere on the public site.",
+   "quote": "Do not use the words \"best\", \"leading\" or \"easiest\" anywhere on the site",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Charity page",
+   "statement": "The public page that describes the discounted version of the Team plan for registered charities.",
+   "quote": "the wording describes a discounted plan",
+   "concepts": []
+  }
+ ],
+ "newsletter-ferrowick-notes-procedure.md": [
+  {
+   "kind": "rule",
+   "statement": "Ferrowick Notes goes out on the second Tuesday of each month at 10:00 CET.",
+   "quote": "It goes out on the second Tuesday of each month at 10:00 CET",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Every item naming a customer needs a written yes from the Head of Customer Success before the send.",
+   "quote": "wait for a written yes",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The reviewer of an issue is always a different person from its writer.",
+   "quote": "the reviewer, who is always a different person from the writer",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The partner issue is never sent in the same batch as the customer issue.",
+   "quote": "Nobody sends a copy to both segments in one go",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Notes base",
+   "statement": "The saved Mailharbour template that all issues are built from.",
+   "quote": "the saved template called \"Notes base\"",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Hard bounces are removed in Mailharbour, not in the CRM.",
+   "quote": "Remove hard bounces from the list in Mailharbour and not in the CRM",
+   "concepts": []
+  }
+ ],
+ "night-desk-handover-checklist.md": [
+  {
+   "kind": "rule",
+   "statement": "Before leaving, the night desk must check that the door panel log shows its badge out of the rack room.",
+   "quote": "Check that the door panel log shows your badge out of the rack room",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A gap of more than an hour in the cooling log counts as an open item.",
+   "quote": "A gap of more than an hour is an open item",
+   "concepts": [
+    "Cooling log"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "If a call is in progress at handover, the incoming person takes it.",
+   "quote": "If a call is in progress, the incoming person takes it",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Quiet night",
+   "statement": "A night with no open items at handover.",
+   "quote": "A quiet night is the phrase used for a night with no open items at handover",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Due test",
+   "statement": "A planned check that the calendar has marked for that night.",
+   "quote": "A due test is a planned check that the calendar has marked for that night",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The LOAN laptop is kept in the desk cupboard.",
+   "quote": "The LOAN laptop was moved from the bin drawer to the desk cupboard",
+   "concepts": [
+    "LOAN laptop"
+   ]
+  }
+ ],
+ "office-move-steering-minutes-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The Leiden office move takes place over the weekend of 15 and 16 November 2025, with desks live on 17 November.",
+   "quote": "will take place over the weekend of 15 and 16 November 2025",
+   "concepts": [
+    "Leiden office move"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Brenner Relocations was selected as the mover for the Leiden move at 18,400 euros.",
+   "quote": "Brenner Relocations was chosen at 18,400 euros including packing and two days of storage",
+   "concepts": [
+    "Leiden office move",
+    "Movers"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Total spend on the Leiden move is capped at 48,000 euros.",
+   "quote": "The total budget is capped at 48,000 euros",
+   "concepts": [
+    "Leiden office move budget"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The old Leiden space stays open as a fallback until 5 December 2025.",
+   "quote": "The old space stays open as a fallback until 5 December, when its lease ends",
+   "concepts": [
+    "Kanaal building"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Finance Controller reports move spend against the cap at every meeting, with committed costs shown apart from invoices.",
+   "quote": "committed costs shown separately from invoices received",
+   "concepts": [
+    "Leiden office move budget"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The network cutover runbook must be checked by a second engineer before use.",
+   "quote": "The group asked for the cutover runbook to be checked by a second engineer before it is used",
+   "concepts": [
+    "Cutover runbook"
+   ]
+  }
+ ],
+ "old-wiki-retirement-notes.md": [
+  {
+   "kind": "rule",
+   "statement": "Read-only access to the old wiki starts on 1 December 2026.",
+   "quote": "Read-only access starts on 1 December 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The old wiki is switched off on 30 September 2027.",
+   "quote": "The wiki is switched off on 30 September 2027",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The old wiki holds around 1,240 pages.",
+   "quote": "holds around 1,240 pages",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The 40 most visited wiki pages are redirected to their new home on the intranet.",
+   "quote": "The IT coordinator has a list of the 40 most visited pages, and those will be redirected to their new home on the intranet",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Team leads confirm the wiki pages their teams still need by 15 January 2027.",
+   "quote": "Team leads are asked to confirm the pages their teams still need by 15 January 2027",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Nothing is deleted from the wiki until someone other than its maker has opened the archive.",
+   "quote": "Nothing will be deleted until the archive has been opened successfully by someone other than the person who made it",
+   "concepts": []
+  }
+ ],
+ "operations-budget-2027-request.md": [
+  {
+   "kind": "rule",
+   "statement": "Operations requests a 2027 facilities and office services budget of 1,284,000 euros.",
+   "quote": "Operations asks for a 2027 budget of 1,284,000 euros for facilities and office services",
+   "concepts": [
+    "Operations budget 2027"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The 2027 contingency of 40,000 euros is released only with the Chief Financial Officer's agreement.",
+   "quote": "held by the Head of Operations and released only with the Chief Financial Officer's agreement",
+   "concepts": [
+    "Operations contingency"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Lunch box rate",
+   "statement": "The Hamburg lunch box rate is 14.50 euros per head.",
+   "quote": "at the Hamburg rate of 14.50 euros per head for a lunch box",
+   "concepts": [
+    "Catering rate"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The facilities line of the 2027 budget already has the Project Lantern savings netted out.",
+   "quote": "This line already has the savings from Project Lantern netted out",
+   "concepts": [
+    "Project Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Hamburg lease decision for 2027 is kept out of the leases line and set out in a separate plan.",
+   "quote": "The Hamburg lease decision for 2027 is not included in the leases line; the options are in a separate plan",
+   "concepts": [
+    "Hamburg office"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The 2027 budget must be approved by 15 December 2026 so it is loaded before the January billing period.",
+   "quote": "Approval of the total and the contingency rule by 15 December 2026",
+   "concepts": [
+    "Operations budget 2027"
+   ]
+  }
+ ],
+ "partner-webinar-run-sheet-spring-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Our team does not add webinar attendees to the marketing list unless they opt in on the form.",
+   "quote": "Our team does not add these people to our marketing list unless they opt in on the form",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Attendees who joined from a customer company are thanked but not pitched, and are marked with the letter C in the sheet.",
+   "quote": "are thanked, but not pitched",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The webinar recording is posted on the partner page within two working days.",
+   "quote": "The recording is posted on the partner page within two working days",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Webinars/2025 folder",
+   "statement": "The shared drive folder that holds the recorded clips used as a fallback during partner webinars.",
+   "quote": "the recorded clip saved in the shared drive folder called Webinars/2025",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The file name of the slide deck carries today's date.",
+   "quote": "Rename it with today's date before uploading",
+   "concepts": []
+  }
+ ],
+ "post-event-survey-summary-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Survey responses are kept in the events folder for 2026, and personal details in them are not copied elsewhere.",
+   "quote": "Personal details in the answers must not be copied into any other document",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Printed price sheets are not handed out at the stand.",
+   "quote": "This is not planned, because prices are in the billing policy and sales conversations should be in person",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The hall map is checked 60 days before the next fair.",
+   "quote": "Ask the organiser for a hall map check 60 days before the 2027 fair",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Forklift sensor demo",
+   "statement": "The stand demonstration of the sensor kit that shows forklift movements to visitors without a presenter.",
+   "quote": "the speed of the forklift sensor demo",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Follow-up calls to survey respondents who asked for materials go through their Account Executive.",
+   "quote": "through their Account Executive",
+   "concepts": []
+  }
+ ],
+ "postmortem-misdirected-launch-email-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "From November 2025 every audience is confirmed by a second person before a send.",
+   "quote": "every audience is confirmed by a second person",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Segments copied from earlier campaigns are archived on copy and must be rebuilt.",
+   "quote": "are archived on copy and must be rebuilt",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Preview count",
+   "statement": "The number of contacts a segment shows on the send screen before a campaign goes out.",
+   "quote": "The preview count on the screen showed 1,140 contacts",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The apology for the misdirected email is sent from the Head of Customer Success, with a named contact.",
+   "quote": "with a named contact for questions",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A launch plan states the expected audience count, which is checked before sending.",
+   "quote": "the expected number written on the launch plan",
+   "concepts": []
+  }
+ ],
+ "postmortem-row-c-cooling-2025-07.md": [
+  {
+   "kind": "rule",
+   "statement": "When one cooling unit is down, the shift lead names a person to watch the other unit's readings on the hour.",
+   "quote": "When one cooling unit is down, the shift lead names a person to watch the other unit's readings on the hour",
+   "concepts": [
+    "Cooling unit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Float switches on the cooling units carry a label saying not to paint over them.",
+   "quote": "Put a label on each float switch that says not to paint over it",
+   "concepts": [
+    "Float switch"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Cold aisle",
+   "statement": "The corridor of racks where the cool air is delivered to the server fronts.",
+   "quote": "the cold aisle temperature rose by about four degrees in twenty minutes",
+   "concepts": [
+    "Cold aisle"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The condensate pump state is shown on the amber board.",
+   "quote": "Add the condensate pump state to the amber board",
+   "concepts": [
+    "Amber board"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Cooling log",
+   "statement": "The logbook of cooling readings kept by the night desk and the afternoon shift lead.",
+   "quote": "The cooling log had a gap of forty minutes in the afternoon",
+   "concepts": [
+    "Cooling log"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The affected workspaces were not counted as an outage for internal reporting.",
+   "quote": "The affected workspaces were not counted as an outage for internal reporting",
+   "concepts": []
+  }
+ ],
+ "project-lantern-charter.md": [
+  {
+   "kind": "rule",
+   "statement": "Project Lantern aims to reduce office-service vendors from fourteen to six across Leiden, Dublin and Hamburg.",
+   "quote": "Reduce the number of office-service vendors from fourteen to six across Leiden, Dublin and Hamburg",
+   "concepts": [
+    "Project Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Project Lantern targets an annual saving of 63,000 euros, with the change complete by 30 September 2026.",
+   "quote": "Cut the annual cost of those services by 63,000 euros, with the change complete by 30 September 2026",
+   "concepts": [
+    "Project Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Catering contracts signed in 2025 are outside the scope of Project Lantern.",
+   "quote": "Catering is out of scope, because the catering contracts signed in 2025 run to 2027",
+   "concepts": [
+    "Project Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Finance Controller verifies the Project Lantern saving against 2025 spend in October 2026.",
+   "quote": "The annual saving is verified against 2025 spend by the Finance Controller in October 2026",
+   "concepts": [
+    "Project Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Any shortfall against the Project Lantern saving is reported to the steering group with a named reason.",
+   "quote": "Any shortfall is reported to the steering group with a named reason",
+   "concepts": [
+    "Project Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Project Lantern charter was approved on 14 January 2026.",
+   "quote": "Charter approved: 14 January 2026",
+   "concepts": [
+    "Project Lantern"
+   ]
+  }
+ ],
+ "project-lantern-steering-minutes-2026-04.md": [
+  {
+   "kind": "rule",
+   "statement": "The steering group agrees to consolidate waste and recycling with Greenweir Waste from 1 July 2026.",
+   "quote": "The steering group agreed to consolidate waste and recycling with Greenweir Waste from 1 July 2026",
+   "concepts": [
+    "Project Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Greenweir waste contract is signed by the Head of Operations and the Chief Financial Officer together, because its value is above 10,000 euros.",
+   "quote": "under the signing levels it is signed by the Head of Operations and the Chief Financial Officer together",
+   "concepts": [
+    "Signing authority"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Project Lantern savings forecast stood at 58,000 euros a year in April 2026, against a target of 63,000.",
+   "quote": "The current forecast is 58,000 euros a year against the 63,000 euro target",
+   "concepts": [
+    "Project Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Dublin cleaning contract change is deferred to the May 2026 steering meeting.",
+   "quote": "the decision is deferred to the May meeting",
+   "concepts": [
+    "Project Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Two verbal supplier arrangements are converted to written contracts by 30 April 2026.",
+   "quote": "to be converted to written contracts by 30 April 2026",
+   "concepts": [
+    "Project Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The printing lease lock-in was raised at the April 2026 steering meeting.",
+   "quote": "The printing lease lock-in was raised",
+   "concepts": [
+    "Printing lease"
+   ]
+  }
+ ],
+ "project-notes-forms-module-beta-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Beta customers receive a personal thank-you from the product manager, not a marketing email.",
+   "quote": "The beta cohort gets a personal thank-you from the product manager, not a marketing email",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Conditional questions for forms are not promised to anyone outside the beta.",
+   "quote": "is not promised to anyone outside the beta yet",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Intake process",
+   "statement": "A business process in which a customer collects information from outside people, and the main use case for forms.",
+   "quote": "because they run intake processes, which is the main use case for forms",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Whether guests may attach files to a form is an open question until the data protection review is finished.",
+   "quote": "the data protection review is not finished",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The forms module goes to general availability in Germany and the Netherlands in March 2026, and Denmark follows in the autumn.",
+   "quote": "goes to general availability in Germany and the Netherlands in March 2026, and that Denmark follows in the autumn",
+   "concepts": []
+  }
+ ],
+ "project-notes-row-c-consolidation.md": [
+  {
+   "kind": "rule",
+   "statement": "No server move is started after 16:00 on a working day.",
+   "quote": "No move is started after 16:00 on a working day",
+   "concepts": [
+    "Row C consolidation"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A move is not closed until the old slot is cleared on the sheet.",
+   "quote": "the old slot is cleared on the sheet",
+   "concepts": [
+    "Row C consolidation"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The row B spare slots are not used for the migration without the shift lead's written agreement.",
+   "quote": "are not used for the migration without the shift lead's written agreement",
+   "concepts": [
+    "Row B spare slots"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Row C consolidation",
+   "statement": "The move of the workloads from the eleven old servers in row C onto the newer units in row B.",
+   "quote": "Move the workloads from the eleven old servers in row C onto the newer units in row B",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Row C must be empty before the cooling plant is serviced in October 2026.",
+   "quote": "so that row C can be emptied before the cooling plant is serviced in October 2026",
+   "concepts": [
+    "Cooling plant"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The last planned server move is on 25 September 2026.",
+   "quote": "Last planned move: 25 September 2026",
+   "concepts": [
+    "Row C consolidation"
+   ]
+  }
+ ],
+ "rack-room-shift-routine.md": [
+  {
+   "kind": "rule",
+   "statement": "Nobody works alone in the rack room after 19:00 unless they have done the lone-working briefing.",
+   "quote": "Nobody works alone in the rack room after 19:00 unless they have done the lone-working briefing",
+   "concepts": [
+    "Lone-working briefing"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Two people are needed to lift a server out of a rack.",
+   "quote": "Two people are needed to lift a server out of a rack",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Bin drawer",
+   "statement": "The drawer under the bench that holds spare patch leads, PDU fuses and the label printer roll.",
+   "quote": "The drawer under the bench is called the bin drawer",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Shift leads sign the rack room sheet at 14:00 and again at 22:00.",
+   "quote": "Shift leads sign the sheet at 14:00 and again at 22:00",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A spare taken from the bin drawer must be noted on the sheet with its rack and slot.",
+   "quote": "A spare leaves the drawer only when you note it on the sheet with the rack and slot it went into",
+   "concepts": [
+    "Bin drawer"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Amber board",
+   "statement": "The wall display that lists open rack alarms, cooling readings and the date of the last UPS test.",
+   "quote": "The amber board shows any rack alarm still open",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Staff must not unplug equipment to find out what it does.",
+   "quote": "Do not unplug anything to see what it does",
+   "concepts": []
+  }
+ ],
+ "recruitment-agency-selection-memo.md": [
+  {
+   "kind": "rule",
+   "statement": "The People team expects to hire about 20 people in 2027.",
+   "quote": "We expect to hire about 20 people in 2027",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Northline Search charges 18 per cent of first-year salary with a 90-day replacement guarantee.",
+   "quote": "It charges 18 per cent of first-year salary and offers a 90-day replacement guarantee",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Agencies must accept non-exclusive terms and a fee due only after the candidate passes probation.",
+   "quote": "Each agency must accept non-exclusive terms, a fee that is due only after the candidate has passed probation",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "No recruitment agency may approach current employees about moving to a client.",
+   "quote": "No agency may approach our current employees about moving to a client",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The People team prefers non-exclusive terms with Northline Search and Quellmark.",
+   "quote": "The People team prefers Northline Search for engineering roles and Quellmark for customer roles in Lisbon, on non-exclusive terms",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The framework with the recruitment agencies starts on 1 February 2027 if approved.",
+   "quote": "the framework will start on 1 February 2027 if approved",
+   "concepts": []
+  }
+ ],
+ "reference-customer-request-checklist.md": [
+  {
+   "kind": "rule",
+   "statement": "Marketing does not approach a customer for a reference without the account owner's agreement.",
+   "quote": "Marketing does not approach a customer cold",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A customer with an unresolved P1 or P2 incident is not asked to be a reference that quarter.",
+   "quote": "A customer with an unresolved P1 or P2 incident is not asked this quarter",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The contract signatory signs the reference consent form, not the operations contact.",
+   "quote": "The contract signatory signs, not the operations contact",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A published customer quote is removed the same day if the customer withdraws.",
+   "quote": "remove the quote the same day",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Reference consent form",
+   "statement": "The one-page form in which a customer agrees to a reference call, a logo or a case study, and the scope of each.",
+   "quote": "The customer signs the one-page reference consent form",
+   "concepts": []
+  }
+ ],
+ "reseller-dpa-review-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Reseller partners must sign the revised addendum by 30 June 2026.",
+   "quote": "each must sign it by 30 June 2026",
+   "concepts": [
+    "Reseller data processing addendum"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The breach notice period in the reseller addendum is reduced from 72 hours to 48 hours.",
+   "quote": "Counsel recommends 48 hours, so that a partner's notice reaches us in time for our own reporting",
+   "concepts": [
+    "Reseller data processing addendum"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Backups held by resellers are overwritten within 90 days of termination under the revised addendum.",
+   "quote": "Counsel proposes that backups are overwritten within 90 days of termination",
+   "concepts": [
+    "Reseller data processing addendum"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Partners based in Ireland sign the addendum under Irish law, and all other partners sign under Dutch law.",
+   "quote": "Partners based in Ireland sign under Irish law. All other partners sign under Dutch law",
+   "concepts": [
+    "Governing law"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Annex B",
+   "statement": "Annex B is the sub-processor list in the reseller addendum.",
+   "quote": "Annex B omits the storage region used since the northern migration finished",
+   "concepts": [
+    "Sub-processor list"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A partner that has not signed the revised addendum by the deadline is told in writing that its terms are out of date.",
+   "quote": "Partners who have not signed by that date are told in writing that their sub-processor terms are out of date",
+   "concepts": [
+    "Reseller data processing addendum"
+   ]
+  }
+ ],
+ "revops-analyst-job-description.md": [
+  {
+   "kind": "definition",
+   "name": "The RevOps queue",
+   "statement": "The RevOps queue is where requests for a new cut of data are raised.",
+   "quote": "Requests for a new cut of data go through the RevOps queue",
+   "concepts": [
+    "RevOps queue"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each data export must be checked for personal data before it leaves the team.",
+   "quote": "Check each export for personal data before it leaves the team",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The salary band for the Revenue Operations Analyst is 42,000 to 52,000 euros a year.",
+   "quote": "The salary band is 42,000 to 52,000 euros a year",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Urgent requests from the Chief Financial Officer's office come through the lead.",
+   "quote": "urgent requests from the Chief Financial Officer's office come through the lead, not directly",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Applications for the analyst role closed on 28 February 2026.",
+   "quote": "Closing date for applications: 28 February 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The practical for shortlisted candidates lasts two hours.",
+   "quote": "a two-hour practical using a sanitised copy of the subscription tables",
+   "concepts": []
+  }
+ ],
+ "room-booking-screen-incident-report.md": [
+  {
+   "kind": "rule",
+   "statement": "The room booking screen update went out at 06:00 on 19 October 2026.",
+   "quote": "The update went out at 06:00 on Monday 19 October",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "After the update, the sync job read only the first page of bookings and reported success.",
+   "quote": "the job stopped after the first page without raising an error",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Nine meeting rooms across two floors were affected by the fault.",
+   "quote": "Nine meeting rooms were affected across two floors",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The vendor will alert when the sync job reads fewer records than the calendar holds.",
+   "quote": "The vendor will add an alert when the sync job reads fewer records than the calendar holds",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Facilities checks the wall panels against the calendar on the first working day after each update.",
+   "quote": "Facilities will check the wall panels against the calendar on the first working day after each update",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "The wall panels",
+   "statement": "The wall panels are the screens beside each meeting room door.",
+   "quote": "the wall panels and in the staff web view showed the bookings of the previous week",
+   "concepts": []
+  }
+ ],
+ "rotterdam-office-move-plan.md": [
+  {
+   "kind": "rule",
+   "statement": "Desks on floor 4 are assigned by team, not by person.",
+   "quote": "Desks on floor 4 are assigned by team, not by person",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The moving budget is 38,000 euros, with about 6,500 euros for cabling.",
+   "quote": "The moving budget is 38,000 euros",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The move weekend is on 17 and 18 April 2027.",
+   "quote": "The move weekend is 17 and 18 April 2027",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The option on floor 3 lapses after 15 January 2027.",
+   "quote": "The option on floor 3 is kept open until 15 January 2027 and then lapses",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Quotes above 2,000 euros are reviewed by the facilities committee before acceptance.",
+   "quote": "Quotes above 2,000 euros are reviewed by the facilities committee before they are accepted",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each moving box needs a team name and a desk number on two sides.",
+   "quote": "Each box needs a team name and a desk number on two sides",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The server room cooling unit must be ordered by 24 February 2027.",
+   "quote": "the order is due by 24 February 2027",
+   "concepts": []
+  }
+ ],
+ "sales-onboarding-learning-plan-q2-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The Account Executive learning plan was approved on 27 March 2026.",
+   "quote": "Approved 27 March 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Week four of the Sales learning plan includes a short price list test on the last Friday.",
+   "quote": "with a short test on the last Friday",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Head of Sales reviews each new Account Executive in a 30-minute conversation after week eight.",
+   "quote": "The Head of Sales reviews each new Account Executive after week eight in a 30-minute conversation",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The price list test moves to week six for the Madrid cohort.",
+   "quote": "so it will move to week six",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Recorded sales calls are shared only with the people on the call and the Head of Sales.",
+   "quote": "Recorded calls are shared only with the people on the call and the Head of Sales",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Feedback on the Sales learning plan is due to the Head of Sales by 30 June 2026.",
+   "quote": "Feedback to the Head of Sales by 30 June 2026, in writing, please",
+   "concepts": []
+  }
+ ],
+ "shift-rota-swap-memo-2025-11.md": [
+  {
+   "kind": "rule",
+   "statement": "Shift swaps are recorded on the swap form by both people before the first shift of the swap.",
+   "quote": "a swap is recorded on the swap form in the rota folder by both people, before the first shift of the swap",
+   "concepts": [
+    "Swap form"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A trainee cannot swap into a lone shift.",
+   "quote": "A trainee cannot swap into a lone shift",
+   "concepts": [
+    "Lone shift"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A lead can swap only with another lead.",
+   "quote": "A lead can swap only with another lead",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A swap cannot take anyone past twelve hours on site in one day.",
+   "quote": "cannot take a person past twelve hours on site in one day",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "No one may work two night shifts in a row without a day off between them.",
+   "quote": "cannot put anyone on two night shifts in a row without a day off between them",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Swap form",
+   "statement": "The form in the rota folder that both people sign for each shift swap.",
+   "quote": "the swap form in the rota folder",
+   "concepts": [
+    "Swap form"
+   ]
+  }
+ ],
+ "signing-authority-training-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "A supplier contract up to 10,000 euros in total value may be signed alone by the Head of Operations or the Finance Controller.",
+   "quote": "Up to 10,000 euros of total value over the whole term: the Head of Operations or the Finance Controller may sign alone",
+   "concepts": [
+    "Signing authority"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A supplier contract from 10,001 to 50,000 euros is signed by the Head of Operations and the Chief Financial Officer together.",
+   "quote": "From 10,001 to 50,000 euros: the Head of Operations and the Chief Financial Officer both sign",
+   "concepts": [
+    "Signing authority"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Total value for signing purposes includes renewals the contract allows without a new signature.",
+   "quote": "Total value means the full contract value over its term, including renewals that the contract allows us to make without a new signature",
+   "concepts": [
+    "Signing authority"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Supplier contracts above 50,000 euros are signed by the Chief Financial Officer after written approval from the operations steering group.",
+   "quote": "Above 50,000 euros: the Chief Financial Officer signs, after written approval from the operations steering group",
+   "concepts": [
+    "Signing authority"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Supplier contracts are not signed before quotes have been compared and the choice recorded.",
+   "quote": "Signing before the quotes have been compared and the choice recorded",
+   "concepts": [
+    "Signing authority"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Legal review queue",
+   "statement": "The Legal review queue is where supplier terms are sent before signature.",
+   "quote": "Signing on a supplier's standard terms without passing them to Legal review",
+   "concepts": [
+    "Legal review queue"
+   ]
+  }
+ ],
+ "site-safety-walk-minutes-april-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The fire door closers must be fitted by 30 April 2025.",
+   "quote": "Priya Raman to fit the closers by 30 April 2025",
+   "concepts": [
+    "Fire door closers"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Nothing may be used as a wedge on the rack room side of the fire doors.",
+   "quote": "nothing may be used as a wedge on the rack room side",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The lone-working briefing is a signed sheet.",
+   "quote": "the lone-working briefing should be a signed sheet",
+   "concepts": [
+    "Lone-working briefing"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The door panel log is pulled weekly, sent by facilities on Mondays.",
+   "quote": "The Support Lead asked that it be pulled weekly, and facilities agreed to send the export on Mondays",
+   "concepts": [
+    "Door panel log"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Assembly point",
+   "statement": "The meeting place in the car park behind the bicycle shed.",
+   "quote": "the assembly point in the car park behind the bicycle shed",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The trolley is stored in the alcove by the door panel, inside a painted outline.",
+   "quote": "It moves to the alcove by the door panel, inside a painted outline on the floor",
+   "concepts": []
+  }
+ ],
+ "supplier-mailharbour-email-tool.md": [
+  {
+   "kind": "rule",
+   "statement": "Mailharbour is not used for individual sales emails or for support replies.",
+   "quote": "It is not used for individual sales emails, which go from the sender's own mailbox, and it is not used for support replies",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Contacts removed in the CRM disappear from Mailharbour the next morning.",
+   "quote": "Contacts removed in the CRM disappear from Mailharbour the next morning, not immediately",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Preview count in Mailharbour",
+   "statement": "The contact count shown on the send screen, which is calculated when the screen is opened.",
+   "quote": "The preview count on the send screen is calculated when the screen is opened",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A send prepared on an earlier day has its preview count checked again before it is confirmed.",
+   "quote": "reopen it before confirming a send that was prepared on an earlier day",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The plain-text fallback of every template is kept switched on.",
+   "quote": "Always keep it switched on",
+   "concepts": []
+  }
+ ],
+ "supplier-onboarding-checklist.md": [
+  {
+   "kind": "rule",
+   "statement": "Bank details are confirmed by phoning the contact already in our records, not a number from the new email.",
+   "quote": "phone the contact on the number already in our records, never on a number in the new email",
+   "concepts": [
+    "Supplier bank details"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A supplier with staff on our premises must show employer's liability cover on its certificate, naming the site.",
+   "quote": "employer's liability cover must also appear on the certificate and must name the site",
+   "concepts": [
+    "Insurance certificate"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Public liability cover for office suppliers must be at least five million euros.",
+   "quote": "Public liability must be at least five million euros",
+   "concepts": [
+    "Insurance certificate"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "FAC",
+   "statement": "FAC is the purchasing category code for facilities suppliers.",
+   "quote": "Use FAC for facilities, CAT for catering and PRN for printing",
+   "concepts": [
+    "Purchasing category code"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Payment terms for Leiden and Hamburg suppliers default to thirty days from receipt of a correct invoice.",
+   "quote": "Our default for Leiden and Hamburg suppliers is thirty days from receipt of a correct invoice",
+   "concepts": [
+    "Supplier payment terms"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A supplier with no orders for twelve months is kept on file as dormant.",
+   "quote": "marked dormant, not deleted, so that its bank details stay on file for audit purposes",
+   "concepts": [
+    "Supplier record"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The first order to a new supplier is logged against that supplier's own purchase order series.",
+   "quote": "Log the first order against the supplier's own purchase order series, not the general one",
+   "concepts": [
+    "Purchase order"
+   ]
+  }
+ ],
+ "support-engineer-interview-panel-guide.md": [
+  {
+   "kind": "rule",
+   "statement": "Each interview has three people, one from Support, one from Engineering and one from outside the team.",
+   "quote": "Each interview has three people: one from Support, one from Engineering and one panel member from outside the team",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Panel members send their scoring sheet to the Talent Partner by 17:00 on the interview day.",
+   "quote": "Each panel member sends their sheet to the Talent Partner by 17:00 on the day of the interview",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The take-home exercise may not run longer than 90 minutes.",
+   "quote": "to be diagnosed in no more than 90 minutes",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Candidates are told the outcome within five working days, even when the answer is no.",
+   "quote": "Candidates are told the outcome within five working days, even when the answer is no",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Two references are asked for only after a verbal offer.",
+   "quote": "We ask for references only after a verbal offer, and only with the candidate's agreement",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The next panel session is on 2 April 2026.",
+   "quote": "before the next session on 2 April",
+   "concepts": []
+  }
+ ],
+ "visitor-reception-checklist.md": [
+  {
+   "kind": "rule",
+   "statement": "Visitors who have not been announced are not let past the door until a host comes down.",
+   "quote": "Visitors who have not been announced are not let past the door until a host comes down",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Visitors sign the visitor book with their name, company, time in and the name of their host.",
+   "quote": "Ask the visitor to sign the visitor book with their name, company, time in and the name of their host",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "The guest network",
+   "statement": "The guest network is the Wi-Fi network for visitors, and it has no access to the company drive.",
+   "quote": "The guest network has no access to the company drive",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A visitor's presentation is sent to the host beforehand so the host can open it on a company laptop.",
+   "quote": "A visitor who needs to show a presentation should send the file to the host beforehand",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A missing visitor badge is reported to the Facilities Coordinator the same day.",
+   "quote": "tell the Facilities Coordinator the same day, with the visitor's name and the time",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Rotterdam reception desk is staffed from 08:30 to 17:30.",
+   "quote": "The reception desk is staffed from 08:30 to 17:30",
+   "concepts": []
+  }
+ ],
+ "weekly-uptime-review-notes-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The weekly review meets on Tuesdays at 09:30 in the small room next to the kitchen.",
+   "quote": "The review meets on Tuesdays at 09:30 in the small room next to the kitchen",
+   "concepts": [
+    "Weekly review"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Uptime board",
+   "statement": "The screen by the kitchen door that shows the rack room status, from which the weekly review starts.",
+   "quote": "The uptime board is shown on the screen by the kitchen door",
+   "concepts": [
+    "Weekly review"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The weekly review looks at the number of cooling log gaps longer than ten minutes.",
+   "quote": "the number of cooling log gaps longer than ten minutes",
+   "concepts": [
+    "Cooling log"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The cooling log is read aloud at handover.",
+   "quote": "reading the cooling log aloud at handover",
+   "concepts": [
+    "Cooling log"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Priya Raman checks the door sensor firmware.",
+   "quote": "Priya Raman to check the door sensor firmware",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Alarm count",
+   "statement": "The number of rack room alarms shown on the amber board in a week.",
+   "quote": "Alarm count: three, all on the UPS B display",
+   "concepts": [
+    "Amber board"
+   ]
+  }
+ ],
+ "winter-power-test-plan-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The winter power test is scheduled for 14 November 2026.",
+   "quote": "Plan for a planned transfer test of the Rotterdam site power, scheduled for 14 November 2026",
+   "concepts": [
+    "Winter power test"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The winter power test stops at once if a cooling reading stays above its alarm point for more than five minutes.",
+   "quote": "if a cooling reading goes above its alarm point and does not start falling within five minutes",
+   "concepts": [
+    "Winter power test"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The engineer on the desk makes the stop call during the winter power test.",
+   "quote": "The engineer on the desk makes the call",
+   "concepts": [
+    "Winter power test"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The emergency circuit covers the rack room, the cage, the door panel and the cooling plant.",
+   "quote": "The test covers the rack room, the cage, the door panel and the cooling plant that is on the emergency circuit",
+   "concepts": [
+    "Emergency circuit"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Emergency circuit",
+   "statement": "The part of the site electrical supply that the generator takes over during a transfer.",
+   "quote": "the cooling plant that is on the emergency circuit",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Customer success is told the winter power test window in advance.",
+   "quote": "The customer success team is told the test is planned, and given the window",
+   "concepts": [
+    "Winter power test"
+   ]
+  }
+ ]
+}

@@ -39,7 +39,7 @@ def build_and_run(client, runtime, **body):
 
 def test_contract_headers_and_private_logs(client, runtime, capsys):
     spec = client.get("/openapi.json").json()
-    assert spec["info"]["version"] == VERSION and len(spec["paths"]) == 19  # paths, not operations
+    assert spec["info"]["version"] == VERSION and len(spec["paths"]) == 21  # paths, not operations
     assert "text/event-stream" in spec["paths"]["/v1/ask"]["post"]["responses"]["200"]["content"]
     assert not capsys.readouterr().out, "silent by default"
 
@@ -125,7 +125,7 @@ def test_source_documents_build_and_query_lifecycle(client, runtime, admitted, s
 
     done = client.get("/v1/builds/" + job["id"]).json()
     assert (done["status"], done["mode"], done["error"]) == ("ready", "llm", None)
-    assert done["usage"]["requests"] == 10 and done["progress"] is None
+    assert done["usage"]["requests"] == 11 and done["progress"] is None
     assert any("Dangerous" in warning for warning in done["warnings"])
     assert done["started_at"] and done["finished_at"] >= done["started_at"]
     assert client.get("/v1/builds").json()["items"][0]["id"] == job["id"]
@@ -155,6 +155,17 @@ def test_source_documents_build_and_query_lifecycle(client, runtime, admitted, s
     hits = client.post("/v1/search", json={"query": "client", "limit": 3}).json()
     assert hits["items"][0]["id"] == "customer" and hits["items"][0]["score"] == 1.0
     assert client.post("/v1/search", json={"query": "  "}).status_code == 422
+
+    whole = client.get("/v1/overview").json()
+    assert whole["complete"] and whole["build_id"] == done["id"]
+    assert "Net revenue" in whole["text"] and "TABLES" in whole["text"]
+    assert not client.get("/v1/overview", params={"budget": 1000}).json()["complete"]
+    assert client.get("/v1/overview", params={"budget": 1}).status_code == 422
+
+    found = client.post("/v1/context", json={"question": "Net revenue by month"}).json()
+    assert found["named"] == ["metric:net_revenue"] and found["build_id"] == done["id"]
+    assert "SQL: SELECT" in found["text"] and not found["truncated"]
+    assert client.post("/v1/context", json={"question": " "}).status_code == 422
 
     answer = client.post("/v1/ask", json={"question": "What is net revenue?"}).json()
     assert answer["answer"] == f"Net revenue is {NET_REVENUE}.00 EUR."

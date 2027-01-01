@@ -41,6 +41,9 @@ with Anchor() as anchor:
     for metric in anchor.metrics().items:
         print(metric.name, "verified SQL" if metric.verified else "formula only")
 
+    # For an agent of yours that writes its own SQL: definitions, rules and tables, as text.
+    print(anchor.context("How many orders are there?").text)
+
     print(anchor.ask("How many orders are there?").answer)
     for event in anchor.stream("How many orders are there?"):
         print(event.stage if event.type == "progress" else event.answer)
@@ -76,6 +79,8 @@ optionally `base_url` and `effort`. Omit `api_key` to keep the stored one. See [
 | `builds()` · `status(id)` · `cancel(id)` · `readiness()` | |
 | `ontology()` · `terms()` · `get(term_id)` · `relationships()` · `metrics()` · `rules()` | The published ontology. |
 | `search(query, limit=50)` | Ranked terms. |
+| `overview(budget=None)` | The ontology as text: whole (`.complete`) when it fits, otherwise a map. What an agent reads first. |
+| `context(question, budget=None)` | What an agent needs to know for a question: `.text`, with the ids of the `.terms`, `.metrics`, `.rules` and `.tables` in it, the `.unknown` words and whether it was `.truncated`. No model is called. |
 | `ask(question)` · `stream(question)` | An answer, or progress events followed by the answer. |
 | `export(digest=None)` | The YAML bytes, verified against the server's SHA-256. |
 

@@ -27,7 +27,8 @@ dependencies = [
 [project.optional-dependencies]
 pdf = ["pypdf>=4"]
 postgres = ["psycopg[binary]>=3.2,<4"]
-all = ["anchor-engine[pdf,postgres]"]
+vectors = ["numpy>=1.26"]
+all = ["anchor-engine[pdf,postgres,vectors]"]
 
 [project.scripts]
 anchor-engine = "anchor_engine.cli:main"

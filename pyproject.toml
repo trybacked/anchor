@@ -48,6 +48,7 @@ src = [
     "packages/python/src",
     "packages/mcp/src",
     "apps/server/src",
+    "benchmarks/src",
     "tests",
 ]
 extend-exclude = ["packages/typescript"]
@@ -81,6 +82,11 @@ ignore = [
 "packages/python/src/anchor/cli.py" = ["T20"]
 "packages/engine/src/anchor_engine/cli.py" = ["T20"]
 "apps/server/src/anchor_server/__main__.py" = ["T20"]
+"benchmarks/src/anchor_bench/__main__.py" = ["T20"]
+"benchmarks/tests/**" = ["S", "PT018"]
+"benchmarks/tools/*.py" = ["T20", "S"]
+# The bench creates databases of its own, runs the programs of a wheel and shuffles with a seed.
+"benchmarks/src/anchor_bench/*.py" = ["S311", "S603", "S608"]
 # The SDK and the MCP server still support Python 3.11, which has no PEP 695 syntax.
 "packages/python/**" = ["UP046", "UP047"]
 "packages/mcp/**" = ["UP046", "UP047"]
@@ -90,7 +96,7 @@ ignore = [
 "examples/**" = ["T20", "S"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["anchor", "anchor_engine", "anchor_mcp", "anchor_server", "support"]
+known-first-party = ["anchor", "anchor_bench", "anchor_engine", "anchor_mcp", "anchor_server", "support"]
 
 [tool.mypy]
 python_version = "3.12"

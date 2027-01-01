@@ -5,20 +5,35 @@ from __future__ import annotations
 import json
 from collections.abc import Generator, Iterator
 from contextlib import closing
+from dataclasses import asdict
 from hashlib import sha256
 from itertools import chain
-from typing import Any
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, Query, Response
 from fastapi.responses import StreamingResponse
 
 from anchor_engine import Answer as EngineAnswer
-from anchor_engine import AskOptions, EngineError, ask
+from anchor_engine import AskOptions, EngineError, ask, look_up
+from anchor_engine.llm.base import Embedder
 from anchor_engine.ontology import Metric, Ontology, Relationship, Rule, to_json
+from anchor_engine.retrieval.lookup import MAX_BUDGET, MIN_BUDGET
+from anchor_engine.retrieval.overview import DEFAULT_OVERVIEW
 
 from ..errors import ApiError, from_engine, not_found
 from ..runtime import Published, Runtime
-from ..schemas import Answer, Export, Page, Question, Readiness, Search, TermView
+from ..schemas import (
+    Answer,
+    ContextRequest,
+    ContextView,
+    Export,
+    OverviewView,
+    Page,
+    Question,
+    Readiness,
+    Search,
+    TermView,
+)
 from ..store import Store
 from .deps import Limit, Services, Skip, Workspace, page
 
@@ -26,19 +41,6 @@ router = APIRouter()
 
 # Longest single SQL statement an answer may run, within the overall query deadline.
 _SQL_SECONDS = 60.0
-
-
-def _terms(published: Published) -> dict[str, dict[str, Any]]:
-    """Terms as served: each with the metrics it owns."""
-    ontology = published.ontology
-    owned: dict[str, list[dict[str, Any]]] = {}
-    for metric in ontology.metrics:
-        if metric.term:
-            owned.setdefault(metric.term, []).append(metric.model_dump(mode="json"))
-    return {
-        term.id: {**term.model_dump(mode="json"), "metrics": owned.get(term.id, [])}
-        for term in ontology.terms
-    }
 
 
 @router.get(
@@ -71,7 +73,7 @@ def ontology(store: Workspace, runtime: Services) -> dict[str, Any]:
     tags=["Ontology"],
 )
 def terms(store: Workspace, runtime: Services, skip: Skip = 0, limit: Limit = 50) -> dict[str, Any]:
-    return page(list(_terms(runtime.published(store)).values()), skip, limit)
+    return page(list(runtime.published(store).terms.values()), skip, limit)
 
 
 @router.get(
@@ -81,7 +83,7 @@ def terms(store: Workspace, runtime: Services, skip: Skip = 0, limit: Limit = 50
     tags=["Ontology"],
 )
 def get(id: str, store: Workspace, runtime: Services) -> dict[str, Any]:
-    term = _terms(runtime.published(store)).get(id)
+    term = runtime.published(store).terms.get(id)
     if term is None:
         raise not_found("Term")
     return term
@@ -120,14 +122,64 @@ def rules(store: Workspace, runtime: Services, skip: Skip = 0, limit: Limit = 50
 def search(body: Search, store: Workspace, runtime: Services) -> dict[str, Any]:
     """Ranked terms. Lexical always; fused with vectors when the build stored them."""
     published = runtime.published(store)
-    served = _terms(published)
-    with runtime.measured("search", published.job["id"]), runtime.query_slot():
-        embedder = (
-            runtime.resolver.models_for(store).embedder if published.index.embeddings else None
+    with runtime.measured("search", published.job["id"]):
+        hits = published.index.terms(
+            body.query, limit=body.limit, embedder=_embedder(runtime, store, published)
         )
-        hits = published.index.terms(body.query, limit=body.limit, embedder=embedder)
-    items = [{**served[term.id], "score": round(score, 6)} for term, score in hits]
+    items = [{**published.terms[term.id], "score": round(score, 6)} for term, score in hits]
     return page(items, 0, body.limit)
+
+
+@router.post(
+    "/context",
+    response_model=ContextView,
+    summary="Get the context for a question",
+    tags=["Ontology"],
+)
+def context(body: ContextRequest, store: Workspace, runtime: Services) -> dict[str, Any]:
+    """Everything an agent needs to know for one question, as a short text.
+
+    Definitions, measures with their SQL, rules in force, tables, joins and document
+    passages, each with its source. No chat model is called: the agent that asked
+    does the reasoning. ``budget`` bounds the text however large the ontology is.
+    """
+    published = runtime.published(store)
+    with runtime.measured("context", published.job["id"]):
+        found = look_up(
+            body.question,
+            ontology=published.ontology,
+            index=published.index,
+            embedder=_embedder(runtime, store, published),
+            budget=body.budget,
+        )
+    return {**asdict(found), "build_id": published.job["id"]}
+
+
+@router.get(
+    "/overview",
+    response_model=OverviewView,
+    summary="Get the ontology at a glance",
+    tags=["Ontology"],
+)
+def glance(
+    store: Workspace,
+    runtime: Services,
+    budget: Annotated[int, Query(ge=MIN_BUDGET, le=MAX_BUDGET)] = DEFAULT_OVERVIEW,
+) -> dict[str, Any]:
+    """The whole ontology as text when it fits in ``budget`` characters, otherwise a map.
+
+    An agent reads it once when it starts. ``complete`` tells whether it needs to look
+    anything up afterwards.
+    """
+    published = runtime.published(store)
+    return {**asdict(published.overview(budget)), "build_id": published.job["id"]}
+
+
+def _embedder(runtime: Runtime, store: Store, published: Published) -> Embedder | None:
+    """The model that wrote the stored vectors, when there are any."""
+    if published.index.embeddings is None:
+        return None
+    return runtime.resolver.models_for(store).embedder
 
 
 def _events(

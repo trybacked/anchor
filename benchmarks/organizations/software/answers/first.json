@@ -1,0 +1,134 @@
+{
+ "q01": {
+  "kind": "sql",
+  "sql": [
+   "SELECT team_cd, count(*) AS headcount FROM staff GROUP BY team_cd ORDER BY team_cd"
+  ]
+ },
+ "q02": {
+  "kind": "sql",
+  "sql": [
+   "SELECT extract(month FROM opened_at)::int AS month, count(*) AS tickets FROM support_tickets WHERE opened_at >= '2026-01-01' AND opened_at < '2027-01-01' GROUP BY 1 ORDER BY 1"
+  ]
+ },
+ "q03": {
+  "kind": "sql",
+  "sql": [
+   "SELECT status_cd, count(*) AS invoices, sum(amount_eur) AS total_eur FROM invoices WHERE issued_on BETWEEN '2025-01-01' AND '2025-12-31' GROUP BY status_cd ORDER BY status_cd"
+  ]
+ },
+ "q04": {
+  "kind": "sql",
+  "sql": [
+   "SELECT p.family, sum(s.seats * s.unit_price_cents) / 100.0 AS mrr_eur\nFROM subscriptions s JOIN plans p USING (plan_id) JOIN accounts a USING (account_id)\nWHERE a.type_cd = 'CUS' AND s.status_cd NOT IN ('TRL','PAU') AND s.start_date <= DATE '2026-12-31'\n  AND (s.end_date IS NULL OR s.end_date >= DATE '2026-12-31')\nGROUP BY p.family ORDER BY p.family"
+  ],
+  "naive_sql": "SELECT p.family, sum(s.mrr_eur) FROM subscriptions s JOIN plans p USING (plan_id) WHERE s.status_cd = 'ACT' GROUP BY p.family ORDER BY p.family",
+  "source": "**MRR** on a date is seats multiplied by the agreed unit price, summed over paid subscriptions of customers that are in service on that date."
+ },
+ "q05": {
+  "kind": "sql",
+  "sql": [
+   "WITH paid AS (SELECT s.* FROM subscriptions s JOIN accounts a USING (account_id)\n              WHERE a.type_cd = 'CUS' AND s.status_cd <> 'TRL'),\nbase AS (SELECT DISTINCT account_id FROM paid WHERE start_date <= '2026-06-30' AND (end_date IS NULL OR end_date >= '2026-06-30')),\nkept AS (SELECT DISTINCT account_id FROM paid WHERE start_date <= '2026-09-30' AND (end_date IS NULL OR end_date >= '2026-09-30'))\nSELECT round(100.0 * count(*) FILTER (WHERE k.account_id IS NULL) / count(*), 2) AS logo_churn_pct\nFROM base b LEFT JOIN kept k USING (account_id)"
+  ],
+  "naive_sql": "SELECT round(100.0 * count(DISTINCT account_id) FILTER (WHERE cancel_requested_on BETWEEN '2026-07-01' AND '2026-09-30')\n  / count(DISTINCT account_id), 2) FROM subscriptions WHERE start_date <= '2026-09-30'",
+  "source": "**Logo churn** for a period is a percentage. The base is the customers with a paid subscription in service on the last day before the period starts."
+ },
+ "q06": {
+  "kind": "sql",
+  "sql": [
+   "WITH moves AS (\n  SELECT extract(month FROM i.issued_on)::int AS month, i.amount_eur AS eur\n  FROM invoices i JOIN subscriptions s USING (subscription_id) JOIN accounts a ON a.account_id = s.account_id\n  WHERE a.type_cd = 'CUS' AND i.status_cd NOT IN ('DR','VD') AND i.issued_on BETWEEN '2026-10-01' AND '2026-12-31'\n  UNION ALL\n  SELECT extract(month FROM c.granted_on)::int, -c.amount_cents / 100.0\n  FROM credits c JOIN accounts a USING (account_id)\n  WHERE a.type_cd = 'CUS' AND c.reason_cd <> 'PRM' AND c.granted_on BETWEEN '2026-10-01' AND '2026-12-31')\nSELECT month, round(sum(eur), 2) AS net_billings_eur FROM moves GROUP BY month ORDER BY month"
+  ],
+  "naive_sql": "SELECT extract(month FROM issued_on)::int, sum(amount_eur) FROM invoices WHERE issued_on >= '2026-10-01' GROUP BY 1 ORDER BY 1",
+  "source": "**Net billings** for a month is the total of all invoices issued in that month, of every kind, leaving out drafts and voided invoices, minus the credits granted in that month."
+ },
+ "q07": {
+  "kind": "sql",
+  "sql": [
+   "SELECT t.priority_cd, round(100.0 * count(*) FILTER (WHERE t.first_response_at - t.opened_at <=\n         CASE t.priority_cd WHEN 'P1' THEN interval '1 hour' ELSE interval '4 hours' END) / count(*), 2) AS attainment_pct\nFROM support_tickets t JOIN accounts a USING (account_id)\nWHERE a.type_cd = 'CUS' AND t.status_cd <> 'DUP' AND t.source_cd <> 'MON' AND t.priority_cd IN ('P1','P2')\n  AND t.opened_at >= '2026-01-01' AND t.opened_at < '2027-01-01'\nGROUP BY t.priority_cd ORDER BY t.priority_cd"
+  ],
+  "naive_sql": "SELECT priority_cd, round(100.0 * avg((first_response_at - opened_at <=\n  CASE priority_cd WHEN 'P1' THEN interval '1 hour' ELSE interval '4 hours' END)::int), 2)\nFROM support_tickets WHERE priority_cd IN ('P1','P2') AND opened_at >= '2026-01-01' AND first_response_at IS NOT NULL\nGROUP BY 1 ORDER BY 1",
+  "source": "We report **response attainment** per priority: the percentage of qualifying tickets opened in the period whose first response came within the target for their priority."
+ },
+ "q08": {
+  "kind": "sql",
+  "sql": [
+   "SELECT sum(c.amount_cents) / 100.0 AS make_goods_eur FROM credits c JOIN accounts a USING (account_id) WHERE a.type_cd = 'CUS' AND c.reason_cd IN ('SLA','INC') AND c.granted_on BETWEEN '2026-01-01' AND '2026-12-31'"
+  ],
+  "source": "In conversation, SLA and INC credits together are called **make-goods**: they are what we hand back because the service fell short."
+ },
+ "q09": {
+  "kind": "sql",
+  "sql": [
+   "SELECT count(DISTINCT s.account_id) AS customers\nFROM subscriptions s JOIN plans p USING (plan_id) JOIN accounts a USING (account_id)\nWHERE a.type_cd = 'CUS' AND p.plan_code LIKE '%-K' AND s.status_cd <> 'TRL' AND s.start_date <= DATE '2026-12-31'\n  AND (s.end_date IS NULL OR s.end_date >= DATE '2026-12-31')"
+  ],
+  "source": "The pre-2025 price list, known in house as **Kettle**, covers the plan codes ending in -K."
+ },
+ "q10": {
+  "kind": "sql",
+  "sql": [
+   "SELECT a.account_name, sum(i.amount_eur) AS total_eur\nFROM invoices i JOIN subscriptions s USING (subscription_id) JOIN accounts a ON a.account_id = s.account_id\nWHERE a.type_cd = 'CUS' AND i.kind_cd = 'SUB' AND i.status_cd NOT IN ('DR','VD')\n  AND i.issued_on BETWEEN '2026-01-01' AND '2026-12-31'\nGROUP BY a.account_id, a.account_name ORDER BY total_eur DESC LIMIT 5"
+  ],
+  "naive_sql": "SELECT a.account_name, sum(i.amount_eur) AS total_eur FROM invoices i JOIN accounts a USING (account_id)\nWHERE i.kind_cd = 'SUB' AND i.status_cd NOT IN ('DR','VD') AND i.issued_on BETWEEN '2026-01-01' AND '2026-12-31'\nGROUP BY a.account_id, a.account_name ORDER BY total_eur DESC LIMIT 5",
+  "source": "Revenue always belongs to the customer who holds the subscription the invoice was raised for, so attribute invoices and their amounts through the subscription."
+ },
+ "q11": {
+  "kind": "sql",
+  "sql": [
+   "WITH bought AS (\n  SELECT s.account_id, sum(s.seats) AS bought FROM subscriptions s JOIN accounts a USING (account_id)\n  WHERE a.type_cd = 'CUS' AND s.status_cd <> 'TRL' AND s.start_date <= DATE '2026-12-31' AND (s.end_date IS NULL OR s.end_date >= DATE '2026-12-31')\n  GROUP BY s.account_id),\nused AS (\n  SELECT w.account_id, count(DISTINCT u.user_id) AS used\n  FROM workspaces w JOIN workspace_members m USING (workspace_id) JOIN users u USING (user_id)\n  WHERE w.env_cd = 'PRD' AND w.deleted_on IS NULL AND m.removed_on IS NULL AND m.role_cd IN ('ADM','MEM')\n    AND u.deactivated_on IS NULL AND u.user_type <> 'S'\n  GROUP BY w.account_id)\nSELECT a.account_name, b.bought AS seats_bought, u.used AS seats_in_use\nFROM bought b JOIN used u USING (account_id) JOIN accounts a USING (account_id)\nWHERE u.used > b.bought ORDER BY a.account_name"
+  ],
+  "naive_sql": "SELECT a.account_name, s.seats, count(u.user_id) FROM accounts a\nJOIN subscriptions s ON s.account_id = a.account_id AND s.status_cd = 'ACT'\nJOIN users u ON u.account_id = a.account_id AND u.deactivated_on IS NULL\nGROUP BY a.account_name, s.seats HAVING count(u.user_id) > s.seats ORDER BY 1",
+  "source": "**Seats in use** for a customer is the number of distinct people who currently hold an admin (ADM) or member (MEM) role in any of that customer's live production workspaces."
+ },
+ "q12": {
+  "kind": "text",
+  "texts": [
+   "Chief Financial Officer",
+   "CFO",
+   "The Chief Financial Officer"
+  ],
+  "rejected": [
+   "Head of Sales",
+   "Account Executive",
+   "Finance Controller"
+  ],
+  "source": "Anything above 20% needs the Chief Financial Officer, in writing, before the quote leaves the building."
+ },
+ "q13": {
+  "kind": "text",
+  "texts": [
+   "35",
+   "35 days"
+  ],
+  "rejected": [
+   "30",
+   "45",
+   "14"
+  ],
+  "source": "We can restore it, with all its content, for 35 days after the end of the subscription."
+ },
+ "q14": {
+  "kind": "sql",
+  "sql": [
+   "SELECT count(*) AS invoices, sum(i.amount_eur) AS total_eur\nFROM invoices i JOIN subscriptions s USING (subscription_id) JOIN accounts a ON a.account_id = s.account_id\nWHERE a.type_cd = 'CUS' AND i.status_cd = 'OP' AND DATE '2026-12-31' - i.due_on > 14"
+  ],
+  "naive_sql": "SELECT count(*), sum(i.amount_eur) FROM invoices i JOIN subscriptions s USING (subscription_id)\nJOIN accounts a ON a.account_id = s.account_id\nWHERE a.type_cd = 'CUS' AND i.status_cd = 'OP' AND DATE '2026-12-31' - i.due_on > 30",
+  "source": "From 1 July 2026 an open invoice enters dunning once it is **more than 14 days past its due date** (previously 30)."
+ },
+ "q15": {
+  "kind": "text",
+  "texts": [
+   "250",
+   "250 euros",
+   "EUR 250",
+   "€250"
+  ],
+  "rejected": [
+   "500",
+   "500 euros"
+  ],
+  "source": "From 1 September 2026 a Customer Success Manager may grant a goodwill credit of **up to 250 euros** without further approval."
+ },
+ "q16": {
+  "kind": "undefined"
+ }
+}

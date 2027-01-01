@@ -17,7 +17,9 @@ from ..errors import OntologyError
 from .model import FORMAT, Ontology
 
 MAX_BYTES = 32 * 1024 * 1024
-_SECTIONS = ("sources", "catalog", "terms", "relationships", "metrics", "rules")
+_SECTIONS = ("sources", "domains", "catalog", "terms", "relationships", "metrics", "rules")
+# Left out when empty: most organizations have one vocabulary.
+_OPTIONAL = frozenset({"domains"})
 
 
 class _Dumper(yaml.SafeDumper):
@@ -44,7 +46,8 @@ def to_yaml(ontology: Ontology) -> bytes:
         key: data[key] for key in ("format", "name", "generated_at", "generator") if key in data
     }
     for section in _SECTIONS:
-        ordered[section] = data.get(section, {} if section == "catalog" else [])
+        if section in data or section not in _OPTIONAL:
+            ordered[section] = data.get(section, {} if section == "catalog" else [])
     text = yaml.dump(
         ordered,
         Dumper=_Dumper,

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "h01",
+  "text": "For our two-person handling review: how many heavies were booked in each month from May to August 2026? Count every booking, including ones cancelled later. Give the month number and the count.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h02",
+  "text": "What was our OTD for each customer segment in Q3 2026? Segment code and the percentage with one decimal.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h03",
+  "text": "How many runs did greybacks complete for each depot between 1 July and 31 December 2026? Depot code and number of runs.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h04",
+  "text": "For each delivery round, how many different uglies actually went out on it during July to December 2026? Route code and number of parcels; rounds with none can be left off.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h05",
+  "text": "What was claim frequency for each service level on deliveries made in the first half of 2026? Service code and the value with two decimals.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h06",
+  "text": "Which three account managers, going by who is responsible for each customer today, had the most net freight revenue in Q3 2026? Name and amount in EUR with two decimals.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h07",
+  "text": "How many active customers did we have in each segment on 30 September 2026? Segment code and count.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h08",
+  "text": "For parcels booked in each month from July to November 2026, how many had their induction on a later calendar day than the day they were booked? Month number and count.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h09",
+  "text": "When we filled the supervisor job at the Odense depot, who is meant to tell the unsuccessful applicants how they did?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h10",
+  "text": "After the Q3 2026 finance review, by how much was the Q4 outlook for the Kiel site to go up?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h11",
+  "text": "In our bid to supply Vejle's schools, how many firms made it to the shortlist, ourselves included?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h12",
+  "text": "If we put solar panels on the Malmö hub, what is the latest date building can begin and still qualify for the regional subsidy? The study gives a cut-off.",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h13",
+  "text": "At Hamburg, which loading bay has the leveller that sags if the first lorry of the day isn't wedged?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h14",
+  "text": "In Malmö, if a lorry trailer is still partly full when it is left at the bay overnight, what colour of card goes on its back door?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h15",
+  "text": "What discount did our wrap supplier Ostkap float for big quarterly volumes?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h16",
+  "text": "A web shop asks how many days its customer has to use a return label once the parcel has been booked, under the draft wording for shops. What do we say?",
+  "category": "everyday",
+  "answer_with": "text"
+ }
+]

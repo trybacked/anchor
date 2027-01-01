@@ -45,7 +45,9 @@ class BuildOptions:
     # Propose joins the schema does not declare, kept only when the data agrees.
     infer_foreign_keys: bool = True
     metrics: bool = True
-    max_metrics: int = 24
+    # Metrics the model may add on its own for each group of related tables. The ones
+    # that documents define are always written.
+    max_metrics: int = 8
 
 
 def _no_progress(stage: str, step: str, completed: int, total: int) -> None:

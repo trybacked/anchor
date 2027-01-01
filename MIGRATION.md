@@ -32,7 +32,7 @@ The last revision with the previous engine is `abec054` on `main`.
 4. **Rebuild**: `anchor build --wait`. Until then `export` still returns the old document, and
    every other ontology route answers `409 rebuild_required`.
 5. **Update clients** to `trybacked-anchor` `1.0.0rc2`, `@trybacked/anchor` `1.0.0-rc.2` and
-   `anchor-mcp` `0.2.0`.
+   `anchor-mcp` `0.4.0`.
 
 ### What changed
 
@@ -54,7 +54,7 @@ The last revision with the previous engine is `abec054` on `main`.
   `represents`, `columns_attributes` and `generation_status`.
 - **Relationships** have `from_term`, `to_term` and `cardinality` instead of `kind: joins` with
   column pairs.
-- **Answers** add `columns`. `rows` are arrays in column order.
+- **Answers** add `columns`, the order of the columns. `rows` are objects, one key per column.
 - **Builds** add `mode`, `document_ids`, `progress`, `usage` and `warnings`. `source_id` is
   optional: a build can use documents alone.
 - **`anchor-diff`** compares `anchor.ontology/v1` documents and no longer reads NVIDIA exports.
@@ -63,13 +63,17 @@ The last revision with the previous engine is `abec054` on `main`.
 - **Model errors** have their own codes (`model_authentication`, `model_rate_limited`,
   `model_invalid_output`…) instead of a generic engine failure.
 - **Default limits**: `ANCHOR_MAX_QUERIES` is 4 (was 2).
-- **MCP**: a sixth tool, `list_metrics`.
+- **MCP**: three tools instead of the previous ones: `get_overview`, `get_context` and
+  `ask_question`, which now returns the terms, the SQL and the rows with the answer. Clients
+  discover them by themselves; only prompts that name the old tools need a change.
 
 **New**
 
 - Documents: `POST /v1/documents`, `anchor upload`, PDF, Word, PowerPoint, Excel, HTML, Markdown.
 - Model settings per workspace: `/v1/settings/models`, `anchor models`.
 - Metrics and rules: `/v1/ontology/metrics`, `/v1/ontology/rules`.
+- Knowledge for agents that write their own SQL: `/v1/context`, `/v1/overview`.
+- Parts of an organization with a vocabulary of their own: `domains` in the ontology.
 - `GET /v1/builds` and `anchor builds`.
 - Deterministic builds without any model: `mode: deterministic`.
 - The engine as a standalone library and CLI: `anchor-engine`.

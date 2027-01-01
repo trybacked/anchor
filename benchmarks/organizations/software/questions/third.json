@@ -1,0 +1,98 @@
+[
+ {
+  "id": "h01",
+  "text": "Which invoices are in dunning today? Summarise them by the customer's country code: number of invoices and total amount in euros.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h02",
+  "text": "For Q3 and Q4 of 2026, how many goodwill credits to customers were bigger than a Customer Success Manager was allowed to grant alone on the day they were granted? One row per quarter: quarter number and count.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h03",
+  "text": "What was our response attainment for tickets opened in Q4 2026, for each priority? Give the priority code and the percentage to one decimal.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h04",
+  "text": "Take the customers who were on Kettle going into 2026. What was their logo churn over 2026? Give the number in the base, the number churned and the percentage to one decimal.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h05",
+  "text": "Which customers are over-seated today? For each, give the account name, the seats they pay for and the seats in use.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h06",
+  "text": "For each quarter of 2026, how large were the make-goods we granted to customers as a percentage of that quarter's net billings? Give the quarter number and the percentage to two decimals.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h07",
+  "text": "What is our MRR today for each plan family? Give the family and the amount in euros.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h08",
+  "text": "Of the paid customer subscriptions signed in 2026, how many in each plan family carry a discount bigger than an Account Executive could have given on their own authority? Give the family and the count.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h09",
+  "text": "When the room reservation displays in Rotterdam and Dublin were out of date in October 2026, how many rooms were hit?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h10",
+  "text": "How far ahead of an audit do we need to start gathering the proof for it?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h11",
+  "text": "How long is the sit-down the sales boss has with a newly hired AE after their first eight weeks?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h12",
+  "text": "A client has agreed to vouch for us. Who on their side has to put their name to the consent form?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h13",
+  "text": "What was the last day for deciding on the 2026 renewal of our cyber and liability cover?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h14",
+  "text": "Above what weight does moving a piece of equipment on site become a two-person job?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h15",
+  "text": "A bid needs proof that we're insured. How long should I leave the broker to produce it?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h16",
+  "text": "For a supplier agreement, how many days ahead of the notice date does the first of the automatic nudges go out?",
+  "category": "everyday",
+  "answer_with": "text"
+ }
+]

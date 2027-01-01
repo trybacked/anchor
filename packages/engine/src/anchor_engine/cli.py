@@ -21,7 +21,10 @@ from .errors import ConfigurationError, EngineError
 from .llm import Models, ModelSettings, available_models, infer_provider
 from .ontology import check, from_yaml
 from .pipeline import BuildOptions, build
-from .retrieval import Embeddings, SearchIndex
+from .retrieval import Embeddings, SearchIndex, look_up, overview
+from .retrieval.lookup import DEFAULT_BUDGET
+from .retrieval.overview import DEFAULT_OVERVIEW
+from .retrieval.passages import from_bytes, to_bytes
 from .sources import DataSource, ProfileOptions, connect
 
 
@@ -66,6 +69,23 @@ def _parser() -> argparse.ArgumentParser:
     models(ask_command)
     ask_command.add_argument("--show-sql", action="store_true")
     ask_command.add_argument("--show-rows", action="store_true")
+
+    overview_command = commands.add_parser(
+        "overview", help="Show an ontology at a glance, as an agent reads it"
+    )
+    overview_command.add_argument("ontology")
+    overview_command.add_argument(
+        "--budget", type=int, default=DEFAULT_OVERVIEW, help="Longest text, in characters"
+    )
+
+    context_command = commands.add_parser(
+        "context", help="Show what an agent needs to know for a question"
+    )
+    context_command.add_argument("ontology")
+    context_command.add_argument("question")
+    context_command.add_argument(
+        "--budget", type=int, default=DEFAULT_BUDGET, help="Longest text, in characters"
+    )
 
     search_command = commands.add_parser("search", help="Search terms and metrics")
     search_command.add_argument("ontology")
@@ -119,11 +139,15 @@ def _note(message: str) -> None:
     print(message, file=sys.stderr, flush=True)
 
 
-def _load(path: str) -> tuple[Any, Embeddings | None]:
+def _load(path: str) -> SearchIndex:
+    """The ontology with the vectors and passages that were written next to it."""
     file = Path(path)
-    ontology = from_yaml(file.read_bytes())
-    vectors = file.with_suffix(".vectors")
-    return ontology, Embeddings.from_bytes(vectors.read_bytes()) if vectors.is_file() else None
+    vectors, passages = file.with_suffix(".vectors"), file.with_suffix(".passages")
+    return SearchIndex(
+        from_yaml(file.read_bytes()),
+        Embeddings.from_bytes(vectors.read_bytes()) if vectors.is_file() else None,
+        from_bytes(passages.read_bytes()) if passages.is_file() else (),
+    )
 
 
 def _build(args: argparse.Namespace) -> int:
@@ -161,6 +185,8 @@ def _build(args: argparse.Namespace) -> int:
     out.write_bytes(result.document)
     if result.embeddings is not None:
         out.with_suffix(".vectors").write_bytes(result.embeddings.to_bytes())
+    if result.passages:
+        out.with_suffix(".passages").write_bytes(to_bytes(result.passages))
     for warning in result.warnings:
         _note(f"warning: {warning}")
     ontology = result.ontology
@@ -181,15 +207,15 @@ def _build(args: argparse.Namespace) -> int:
 
 
 def _ask(args: argparse.Namespace) -> int:
-    ontology, embeddings = _load(args.ontology)
+    index = _load(args.ontology)
     models = _settings(args).build()
     try:
         for event in ask(
             args.question,
-            ontology=ontology,
+            ontology=index.ontology,
             chat=models.chat,
             database=_source(args),
-            index=SearchIndex(ontology, embeddings),
+            index=index,
             embedder=models.embedder,
             options=AskOptions(),
         ):
@@ -207,13 +233,34 @@ def _ask(args: argparse.Namespace) -> int:
     return 0
 
 
-def _search(args: argparse.Namespace) -> int:
-    ontology, embeddings = _load(args.ontology)
-    models = ModelSettings.from_env(os.environ).build() if embeddings else Models()
+def _overview(args: argparse.Namespace) -> int:
+    print(overview(_load(args.ontology).ontology, budget=args.budget).text)
+    return 0
+
+
+def _context(args: argparse.Namespace) -> int:
+    index = _load(args.ontology)
+    models = ModelSettings.from_env(os.environ).build() if index.embeddings else Models()
     try:
-        hits = SearchIndex(ontology, embeddings).search(
-            args.query, limit=args.limit, embedder=models.embedder
+        found = look_up(
+            args.question,
+            ontology=index.ontology,
+            index=index,
+            embedder=models.embedder,
+            budget=args.budget,
         )
+    finally:
+        models.close()
+    print(found.text)
+    return 0
+
+
+def _search(args: argparse.Namespace) -> int:
+    index = _load(args.ontology)
+    ontology = index.ontology
+    models = ModelSettings.from_env(os.environ).build() if index.embeddings else Models()
+    try:
+        hits = index.search(args.query, limit=args.limit, embedder=models.embedder)
     finally:
         models.close()
     names = {f"term:{t.id}": t.name for t in ontology.terms}
@@ -228,7 +275,8 @@ def _search(args: argparse.Namespace) -> int:
 
 
 def _inspect(args: argparse.Namespace) -> int:
-    ontology, embeddings = _load(args.ontology)
+    index = _load(args.ontology)
+    ontology = index.ontology
     check(ontology)
     _emit(
         {
@@ -243,7 +291,8 @@ def _inspect(args: argparse.Namespace) -> int:
             "relationships": len(ontology.relationships),
             "metrics": [f"{m.id}: {m.name}" for m in ontology.metrics],
             "rules": len(ontology.rules),
-            "embeddings": embeddings.model if embeddings else None,
+            "passages": len(index.passages),
+            "embeddings": index.embeddings.model if index.embeddings else None,
             "valid": True,
         }
     )
@@ -292,6 +341,8 @@ def _models(args: argparse.Namespace) -> int:
 _COMMANDS = {
     "build": _build,
     "ask": _ask,
+    "overview": _overview,
+    "context": _context,
     "search": _search,
     "inspect": _inspect,
     "parse": _parse,

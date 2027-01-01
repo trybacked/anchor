@@ -54,6 +54,21 @@ checks that SQL against your database before publishing. Every agent then consul
 | **Works without a model** | No key? The deterministic mode still catalogs the schema, confirms joins on data and lifts glossaries out of documents. |
 | **Yours** | Self-hosted, Apache-2.0. Keys are encrypted at rest and never returned. Data values can be kept out of prompts entirely. |
 
+## Does it help?
+
+We tested it instead of assuming it: 2,656 graded answers from agents on eight companies in eight
+sectors, with rules written down before each round.
+
+- Agents that do not know the business answer 42% of its questions. With Anchor 96%, and 97% in a
+  group of eight companies with 338 documents.
+- **Anchor is not more accurate than a complete, well-structured prompt. It equals it**, without
+  anybody writing, choosing or updating that prompt for every agent.
+- It pays off with many documents, several agents or teams, and departments that use the same word
+  for different things. For one small company with a few pages of documentation, put them in the
+  prompt. Agents that can open and search every file are as accurate without it.
+
+[When it helps, when it does not, and how to repeat the test](benchmarks/README.md).
+
 ## Quickstart
 
 Start one workspace with a synthetic store to try it on. You need Docker and
@@ -122,7 +137,8 @@ console.log(answer);
 ```
 
 Both SDKs speak the same [REST API](docs/api.md). Agents in Cursor or Claude Desktop reach the
-ontology through six read-only [MCP tools](docs/mcp.md).
+ontology through three read-only [MCP tools](docs/mcp.md): the whole of it, what matters for one
+question, or an answer with its terms, SQL and rows.
 
 ## What gets built
 
@@ -155,6 +171,7 @@ packages/typescript   @trybacked/anchor Node.js SDK, offline snapshots and `anch
 packages/mcp          anchor-mcp      Read-only MCP server for agents.
 deploy/               Compose bootstrap. The stack itself is compose.yaml and Dockerfile.
 examples/             A synthetic store, its revenue policy and runnable scripts.
+benchmarks/           When agents answer better with Anchor: data, evidence and the tools to repeat it.
 docs/                 Guides, reference and the OpenAPI contract.
 tests/                One tree: engine, server, sdk and end-to-end.
 ```

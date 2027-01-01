@@ -1,0 +1,98 @@
+[
+ {
+  "id": "q01",
+  "text": "Quanti controlli qualità sono stati registrati in ciascun mese del 2026? Conta tutte le registrazioni e dammi mese (numero da 1 a 12) e conteggio.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q02",
+  "text": "Qual è il peso medio in kg degli articoli di ciascuna famiglia, considerando tutta l'anagrafica senza esclusioni? Sigla della famiglia e media con tre decimali.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q03",
+  "text": "Quante registrazioni di fermo macchina con inizio nel 2025 ci sono per ciascuna linea? Contale tutte, di qualsiasi causale e durata, e dammi codice linea e numero.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q04",
+  "text": "Qual è stato il tasso di scarto di ciascuno stabilimento nel 2026? Sigla dello stabilimento e percentuale con due decimali.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q05",
+  "text": "Quante ore di fermo non pianificato ha avuto ciascuna linea di Reggio Emilia nel terzo trimestre 2026? Codice linea e ore con due decimali.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q06",
+  "text": "Qual è stata la resa al primo passaggio di ciascuno stabilimento nel 2026? Sigla dello stabilimento e percentuale con due decimali.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q07",
+  "text": "Quali sono i primi 5 clienti per spedito netto nel 2026? Ragione sociale e importo in euro.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q08",
+  "text": "Quanti pezzi abbiamo oggi in Purgatorio, stabilimento per stabilimento? Sigla dello stabilimento e numero di pezzi.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q09",
+  "text": "Quanti pezzi buoni ha fatto la Nonna in ciascun trimestre del 2026? Considera gli ordini terminati, collocandoli nel trimestre in base alla data di fine produzione; dammi trimestre (1-4) e pezzi.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q10",
+  "text": "Dei pezzi spediti nel 2026 con DDT di vendita ai clienti esterni, quanti sono stati fabbricati in ciascuno stabilimento? Sigla dello stabilimento e numero di pezzi.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q11",
+  "text": "Quali sono i 3 fornitori che oggi risultano fornitore principale del maggior numero di articoli attivi? Ragione sociale e numero di articoli.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q12",
+  "text": "Chi deve autorizzare la rottamazione di un lotto che a costo standard vale 7.500 euro?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "q13",
+  "text": "Se il capitolato del cliente non chiede tempi diversi, quanti giorni lavorativi abbiamo per mandargli il rapporto 8D dopo un reclamo?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "q14",
+  "text": "Chi autorizza oggi la deroga per un lotto non conforme?",
+  "category": "superseded",
+  "answer_with": "text"
+ },
+ {
+  "id": "q15",
+  "text": "Qual è stata la puntualità di consegna nel terzo trimestre 2026? Un solo valore, in percentuale con due decimali.",
+  "category": "superseded",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q16",
+  "text": "Quanti dei nostri fornitori sono fornitori strategici?",
+  "category": "undefined",
+  "answer_with": "sql"
+ }
+]

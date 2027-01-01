@@ -23,9 +23,11 @@ from ..errors import EngineError, ModelsNotConfigured, SourceError, UnsafeSqlErr
 from ..llm import generate
 from ..llm.base import ChatModel, Checkpoint, Embedder, Usage, UsageLedger
 from ..ontology.model import Ontology
+from ..ontology.naming import match_key
 from ..ontology.render import describe
 from ..pipeline import prompts
 from ..retrieval.index import SearchIndex
+from ..retrieval.lookup import look_up
 from ..sources.base import DataSource, QueryResult
 from ..sources.sql import inspect_select
 
@@ -50,7 +52,8 @@ class AskOptions:
     timeout: float = 30.0
     # Times a rejected or failing query is sent back for correction.
     repairs: int = 2
-    context_terms: int = 8
+    # Characters of ontology shown to the model when it does not fit whole.
+    context_chars: int = 16_000
     language: str | None = None
 
 
@@ -71,36 +74,16 @@ class Answer:
     usage: Usage = field(default_factory=Usage)
 
 
-def _scope(
-    ontology: Ontology,
-    index: SearchIndex,
-    question: str,
-    limit: int,
-    embedder: Embedder | None,
-) -> set[str] | None:
-    """Ids of the terms to show the model, or ``None`` for the whole ontology."""
-    if len(ontology.terms) <= _WHOLE_ONTOLOGY_TERMS:
-        return None
-    chosen: set[str] = set()
-    tables: set[str] = set()
-    for hit in index.search(question, limit=limit, embedder=embedder):
-        if hit.kind == "term":
-            chosen.add(hit.id)
-            continue
-        metric = ontology.metric(hit.id)
-        if metric is not None:
-            tables.update(metric.tables)
-            if metric.term:
-                chosen.add(metric.term)
-    chosen.update(term.id for term in ontology.terms if tables.intersection(term.tables))
-    # One hop along relationships, so the model can see how to join what it found.
-    # Bounded, because a hub table can be related to most of a large schema.
-    budget = max(len(chosen), limit) * 2
-    for relationship in ontology.relationships:
-        ends = {relationship.from_term, relationship.to_term}
-        if ends & chosen and len(chosen | ends) <= budget:
-            chosen |= ends
-    return chosen or None
+def _knowledge(
+    ontology: Ontology, index: SearchIndex, question: str, embedder: Embedder | None, budget: int
+) -> str:
+    """What the model gets to know: everything while that is short, else what is relevant."""
+    found = look_up(question, ontology=ontology, index=index, embedder=embedder, budget=budget)
+    if len(ontology.terms) > _WHOLE_ONTOLOGY_TERMS:
+        return found.text
+    passages = [index.passages[id] for id in found.passages]
+    quoted = "\n\n".join(f"> {passage.text}" for passage in passages)
+    return describe(ontology) + (f"\n\n## From the documents\n\n{quoted}" if quoted else "")
 
 
 def _result_text(result: QueryResult, limit: int) -> str:
@@ -142,8 +125,11 @@ def ask(
     index = index or SearchIndex(ontology)
 
     yield Progress("searching")
-    context = describe(ontology, _scope(ontology, index, question, options.context_terms, embedder))
-    term_ids = {term.id for term in ontology.terms}
+    context = _knowledge(ontology, index, question, embedder, options.context_chars)
+    # Models refer to terms by id or by name.
+    term_ids = {
+        match_key(name): term.id for term in ontology.terms for name in (term.name, term.id)
+    }
     table_owner = {table: term.id for term in ontology.terms for table in term.tables}
     queryable = database is not None and bool(ontology.catalog.tables)
     task = (
@@ -165,7 +151,9 @@ def ask(
             ledger=ledger,
             checkpoint=checkpoint,
         )
-        cited = [t for t in dict.fromkeys(plan.terms) if t in term_ids]
+        cited = list(
+            dict.fromkeys(id for term in plan.terms if (id := term_ids.get(match_key(term))))
+        )
         if plan.action == "answer" and plan.answer.strip():
             yield Answer(
                 answer=plan.answer.strip(), terms=cited, attempts=attempt, usage=ledger.total()

@@ -1,0 +1,188 @@
+{
+ "h01": {
+  "kind": "sql",
+  "sql": [
+   "SELECT EXTRACT(MONTH FROM s.booked_at)::int AS month, COUNT(*) AS heavies FROM shipments s JOIN customers c USING(customer_id) WHERE c.cust_type<>'T' AND s.booked_at>='2026-05-01' AND s.booked_at<'2026-09-01' AND s.weight_kg > CASE WHEN s.booked_at<'2026-07-01' THEN 31.5 ELSE 25 END GROUP BY 1 ORDER BY 1"
+  ],
+  "naive_sql": "SELECT EXTRACT(MONTH FROM s.booked_at)::int AS month, COUNT(*) AS heavies FROM shipments s JOIN customers c USING(customer_id) WHERE c.cust_type<>'T' AND s.booked_at>='2026-05-01' AND s.booked_at<'2026-09-01' AND s.weight_kg > 31.5 GROUP BY 1 ORDER BY 1",
+  "source": "From 1 July 2026 a heavy is any parcel weighing more than 25 kg."
+ },
+ "h02": {
+  "kind": "sql",
+  "sql": [
+   "SELECT c.segment_cd, ROUND(100.0*COUNT(*) FILTER (WHERE s.delivered_at::date<=s.promised_date)/COUNT(*),1) AS otd_pct FROM shipments s JOIN customers c USING(customer_id) WHERE c.cust_type NOT IN ('T','I') AND s.status_cd<>'CX' AND s.promised_date BETWEEN '2026-07-01' AND '2026-09-30' AND NOT EXISTS (SELECT 1 FROM scan_events e WHERE e.shipment_id=s.shipment_id AND e.reason_cd IN ('CNA','REF','BAD')) GROUP BY 1 ORDER BY 1"
+  ],
+  "naive_sql": "SELECT c.segment_cd, ROUND(100.0*COUNT(*) FILTER (WHERE s.delivered_at::date<=s.promised_date)/COUNT(*),1) AS otd_pct FROM shipments s JOIN customers c USING(customer_id) WHERE c.cust_type<>'T' AND s.status_cd<>'CX' AND s.promised_date BETWEEN '2026-07-01' AND '2026-09-30'  GROUP BY 1 ORDER BY 1",
+  "source": "Shipments carrying an exception with a consignee or sender side reason (`CNA`, `REF`, `BAD`) are left out altogether"
+ },
+ "h03": {
+  "kind": "sql",
+  "sql": [
+   "SELECT d.depot_code, COUNT(*) AS runs FROM route_runs ru JOIN routes r USING(route_id) JOIN depots d ON d.depot_id=r.depot_id JOIN vehicles v USING(vehicle_id) WHERE v.ownership='S' AND ru.status_cd=30 AND ru.run_date BETWEEN '2026-07-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1"
+  ],
+  "naive_sql": "SELECT d.depot_code, COUNT(*) AS runs FROM route_runs ru JOIN vehicles v USING(vehicle_id) JOIN depots d ON d.depot_id=v.home_depot_id WHERE v.ownership='S' AND ru.status_cd=30 AND ru.run_date BETWEEN '2026-07-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1",
+  "source": "the run belongs to the depot that owns the route, whichever depot the vehicle normally sleeps at"
+ },
+ "h04": {
+  "kind": "sql",
+  "sql": [
+   "SELECT r.route_code, COUNT(DISTINCT s.shipment_id) AS uglies FROM shipments s JOIN customers c USING(customer_id) JOIN scan_events e ON e.shipment_id=s.shipment_id AND e.scan_type='OFD' JOIN route_runs ru ON ru.run_id=e.run_id JOIN routes r ON r.route_id=ru.route_id WHERE c.cust_type<>'T' AND s.handling_cd='NC' AND e.scanned_at>='2026-07-01' AND e.scanned_at<'2027-01-01' GROUP BY 1 ORDER BY 1"
+  ],
+  "naive_sql": "SELECT r.route_code, COUNT(DISTINCT s.shipment_id) AS uglies FROM shipments s JOIN customers c USING(customer_id) JOIN run_shipments x ON x.shipment_id=s.shipment_id JOIN route_runs ru ON ru.run_id=x.run_id JOIN routes r ON r.route_id=ru.route_id WHERE c.cust_type<>'T' AND s.handling_cd='NC' AND r.route_type='DD' AND ru.run_date BETWEEN '2026-07-01' AND '2026-12-31' GROUP BY 1 ORDER BY 1",
+  "source": "What a run or route actually carried is taken from the scans recorded against the run; for delivery work that means the out-for-delivery scan."
+ },
+ "h05": {
+  "kind": "sql",
+  "sql": [
+   "SELECT s.service_cd, ROUND(1000.0*COUNT(cl.claim_id)/COUNT(DISTINCT s.shipment_id),2) AS claim_frequency FROM shipments s JOIN customers c USING(customer_id) LEFT JOIN claims cl ON cl.shipment_id=s.shipment_id AND cl.claim_type='DMG' AND cl.status_cd IN ('AP','PD') WHERE c.cust_type NOT IN ('T','I') AND s.delivered_at>='2026-01-01' AND s.delivered_at<'2026-07-01' GROUP BY 1 ORDER BY 1"
+  ],
+  "naive_sql": "SELECT s.service_cd, ROUND(1000.0*COUNT(cl.claim_id)/COUNT(DISTINCT s.shipment_id),2) AS claim_frequency FROM shipments s JOIN customers c USING(customer_id) LEFT JOIN claims cl ON cl.shipment_id=s.shipment_id WHERE c.cust_type<>'T' AND s.delivered_at>='2026-01-01' AND s.delivered_at<'2026-07-01' GROUP BY 1 ORDER BY 1",
+  "source": "Upheld means approved or paid. Open, under review, rejected, withdrawn and duplicate claims do not count."
+ },
+ "h06": {
+  "kind": "sql",
+  "sql": [
+   "WITH am AS (SELECT DISTINCT k.customer_id, k.am_name FROM contracts k WHERE k.status_cd='S' AND k.valid_from<=CURRENT_DATE AND (k.valid_to IS NULL OR k.valid_to>=CURRENT_DATE)) SELECT am.am_name, ROUND(SUM(s.charge_cents)/100.0,2) AS revenue_eur FROM shipments s JOIN customers c USING(customer_id) JOIN am ON am.customer_id=s.customer_id WHERE c.cust_type NOT IN ('T','I') AND s.delivered_at>='2026-07-01' AND s.delivered_at<'2026-10-01' GROUP BY 1 ORDER BY 2 DESC LIMIT 3"
+  ],
+  "naive_sql": "SELECT c.acct_mgr, ROUND(SUM(s.charge_cents)/100.0,2) AS revenue_eur FROM shipments s JOIN customers c USING(customer_id) WHERE c.cust_type NOT IN ('T','I') AND s.delivered_at>='2026-07-01' AND s.delivered_at<'2026-10-01' GROUP BY 1 ORDER BY 2 DESC LIMIT 3",
+  "source": "The account manager responsible for a customer is the name on that customer's contract in force."
+ },
+ "h07": {
+  "kind": "sql",
+  "sql": [
+   "SELECT segment_cd, COUNT(*) AS active_customers FROM (SELECT c.customer_id, c.segment_cd FROM shipments s JOIN customers c USING(customer_id) WHERE c.cust_type NOT IN ('T','I') AND s.status_cd<>'CX' AND s.booked_at>=DATE '2026-09-30'-89 AND s.booked_at<DATE '2026-10-01' GROUP BY 1,2 HAVING COUNT(*)>=3) x GROUP BY 1 ORDER BY 1"
+  ],
+  "naive_sql": "SELECT c.segment_cd, COUNT(*) FROM customers c WHERE c.cust_type NOT IN ('T','I') AND c.status_cd='A' AND c.created_on<='2026-09-30' GROUP BY 1 ORDER BY 1",
+  "source": "An active customer on a given date is a customer with at least three shipments booked in the 90 calendar days ending on that date"
+ },
+ "h08": {
+  "kind": "sql",
+  "sql": [
+   "WITH f AS (SELECT shipment_id, MIN(scanned_at) AS t FROM scan_events WHERE scan_type='IND' GROUP BY 1) SELECT EXTRACT(MONTH FROM s.booked_at)::int AS month, COUNT(*) AS parcels FROM shipments s JOIN customers c USING(customer_id) JOIN f ON f.shipment_id=s.shipment_id WHERE c.cust_type<>'T' AND s.booked_at>='2026-07-01' AND s.booked_at<'2026-12-01' AND f.t::date>s.booked_at::date GROUP BY 1 ORDER BY 1"
+  ],
+  "naive_sql": "WITH f AS (SELECT shipment_id, MIN(uploaded_at) AS t FROM scan_events WHERE scan_type='IND' GROUP BY 1) SELECT EXTRACT(MONTH FROM s.booked_at)::int AS month, COUNT(*) AS parcels FROM shipments s JOIN customers c USING(customer_id) JOIN f ON f.shipment_id=s.shipment_id WHERE c.cust_type<>'T' AND s.booked_at>='2026-07-01' AND s.booked_at<'2026-12-01' AND f.t::date>s.booked_at::date GROUP BY 1 ORDER BY 1",
+  "source": "The first time a depot takes a parcel in and scans it."
+ },
+ "h09": {
+  "kind": "text",
+  "texts": [
+   "Sofie Brandt",
+   "Sofie",
+   "Sofie Brandt (HR business partner)",
+   "Brandt"
+  ],
+  "rejected": [
+   "Anders Kjær",
+   "Lotte Ravn",
+   "the panel",
+   "Nanna Vestergaard"
+  ],
+  "source": "Candidates who were not offered the post will receive feedback by email from Sofie Brandt, not from the panel."
+ },
+ "h10": {
+  "kind": "text",
+  "texts": [
+   "EUR 9,500",
+   "9,500",
+   "9500",
+   "EUR 9500",
+   "€9,500",
+   "9.5k",
+   "EUR 9.5k"
+  ],
+  "rejected": [
+   "4.2 per cent",
+   "11 per cent"
+  ],
+  "source": "the fourth-quarter forecast will be raised by EUR 9,500 for Kiel"
+ },
+ "h11": {
+  "kind": "text",
+  "texts": [
+   "three",
+   "3",
+   "three bidders",
+   "3 bidders"
+  ],
+  "rejected": [
+   "two",
+   "four",
+   "2"
+  ],
+  "source": "On 19 May the buyer shortlisted three bidders, and we are one of them."
+ },
+ "h12": {
+  "kind": "text",
+  "texts": [
+   "before 30 June 2026",
+   "30 June 2026",
+   "2026-06-30",
+   "June 30, 2026",
+   "29 June 2026"
+  ],
+  "rejected": [
+   "2027",
+   "early 2026",
+   "14 months"
+  ],
+  "source": "covers up to 20 per cent of the capital cost if the work starts before 30 June 2026"
+ },
+ "h13": {
+  "kind": "text",
+  "texts": [
+   "dock 5",
+   "5",
+   "bay 5",
+   "Dock 5"
+  ],
+  "rejected": [
+   "dock 3",
+   "3"
+  ],
+  "source": "the hydraulic leveller on dock 5 drifts down when the first trailer of the morning is not chocked"
+ },
+ "h14": {
+  "kind": "text",
+  "texts": [
+   "yellow",
+   "a yellow card",
+   "yellow card"
+  ],
+  "rejected": [
+   "red",
+   "a red card"
+  ],
+  "source": "A trailer left half unloaded overnight is chocked and marked with a yellow card on its rear door."
+ },
+ "h15": {
+  "kind": "text",
+  "texts": [
+   "3 per cent",
+   "3%",
+   "3 percent",
+   "three per cent",
+   "a 3 per cent reduction"
+  ],
+  "rejected": [
+   "40 per cent",
+   "40 pallets",
+   "36"
+  ],
+  "source": "Ostkap offered a 3 per cent reduction for orders above 40 pallets per quarter."
+ },
+ "h16": {
+  "kind": "text",
+  "texts": [
+   "30 days",
+   "thirty days",
+   "30",
+   "thirty"
+  ],
+  "rejected": [
+   "45 days",
+   "forty-five days",
+   "45"
+  ],
+  "source": "Thirty days from the day the parcel was booked."
+ }
+}

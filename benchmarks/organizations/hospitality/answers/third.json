@@ -1,0 +1,190 @@
+{
+ "h01": {
+  "kind": "sql",
+  "sql": [
+   "SELECT p.code, count(*) AS late_cancellations FROM bookings b JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND b.status='CX' AND b.arrival_date>=DATE '2026-01-01' AND b.arrival_date<DATE '2027-01-01' AND b.arrival_date-b.cancelled_at::date <= CASE WHEN b.arrival_date>=DATE '2026-03-01' THEN 3 ELSE 1 END GROUP BY p.code ORDER BY p.code"
+  ],
+  "naive_sql": "SELECT p.code, count(*) AS late_cancellations FROM bookings b JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND b.status='CX' AND b.arrival_date>=DATE '2026-01-01' AND b.arrival_date<DATE '2027-01-01' AND b.arrival_date-b.cancelled_at::date <= 1 GROUP BY p.code ORDER BY p.code",
+  "source": "With effect from 1 March 2026, a late cancellation is a booking cancelled 3 days or less before the arrival date, counted in calendar days."
+ },
+ "h02": {
+  "kind": "sql",
+  "sql": [
+   "SELECT p.cluster_code, count(*) AS blocks FROM maintenance_blocks m JOIN rooms r USING(room_id) JOIN properties p USING(property_id) WHERE p.code<>'TRN' AND m.from_date BETWEEN DATE '2025-01-01' AND DATE '2026-12-31' AND extract(year FROM m.from_date)=2026 AND m.block_type='OOO' AND m.to_date-m.from_date>3 GROUP BY p.cluster_code ORDER BY p.cluster_code"
+  ],
+  "naive_sql": "SELECT p.cluster_code, count(*) AS blocks FROM maintenance_blocks m JOIN rooms r USING(room_id) JOIN properties p USING(property_id) WHERE p.code<>'TRN' AND m.from_date BETWEEN DATE '2025-01-01' AND DATE '2026-12-31' AND extract(year FROM m.from_date)=2026 AND m.to_date-m.from_date>3 GROUP BY p.cluster_code ORDER BY p.cluster_code",
+  "source": "Out of order for more than 3 nights: the Group Technical Manager approves"
+ },
+ "h03": {
+  "kind": "sql",
+  "sql": [
+   "WITH st AS (SELECT s.stay_id, extract(year FROM s.dep_bdate)::int AS yr, extract(quarter FROM s.dep_bdate)::int AS qtr,\n CASE WHEN rp.plan_class<>'NRV' THEN s.dep_bdate-s.arr_bdate ELSE 0 END AS paid,\n COALESCE((SELECT sum(c.net_cents) FROM charges c WHERE c.stay_id=s.stay_id AND NOT c.voided AND c.charge_code IN ('ACC','ACCADJ')),0) AS cents\n FROM stays s JOIN bookings b USING(booking_id) JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN stay_guests sg ON sg.stay_id=s.stay_id AND sg.role='L' JOIN guests lg ON lg.guest_id=sg.guest_id\n WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND s.stay_status='OUT' AND s.dep_bdate BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND lg.lantern_tier IN ('K','F'))\n SELECT qtr, round(sum(cents)/100.0/sum(paid),2) AS achieved_rate_eur FROM st GROUP BY qtr ORDER BY qtr"
+  ],
+  "naive_sql": "WITH st AS (SELECT s.stay_id, extract(year FROM s.dep_bdate)::int AS yr, extract(quarter FROM s.dep_bdate)::int AS qtr,\n CASE WHEN rp.plan_class<>'NRV' THEN s.dep_bdate-s.arr_bdate ELSE 0 END AS paid,\n COALESCE((SELECT sum(c.net_cents) FROM charges c WHERE c.stay_id=s.stay_id AND NOT c.voided AND c.charge_code IN ('ACC','ACCADJ')),0) AS cents\n FROM stays s JOIN bookings b USING(booking_id) JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN stay_guests sg ON sg.stay_id=s.stay_id AND sg.role='L' JOIN guests lg ON lg.guest_id=sg.guest_id\n WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND s.stay_status='OUT' AND s.dep_bdate BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND lg.lantern_tier IN ('S','K','F'))\n SELECT qtr, round(sum(cents)/100.0/sum(paid),2) AS achieved_rate_eur FROM st GROUP BY qtr ORDER BY qtr",
+  "source": "**Inner circle**: Lantern members at Keeper or Flame tier. Spark members are not inner circle."
+ },
+ "h04": {
+  "kind": "sql",
+  "sql": [
+   "SELECT p.cluster_code, round(100.0*count(*) FILTER (WHERE b.status='CX')/count(*),1) AS cancellation_rate_pct FROM bookings b JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN channels ch ON ch.channel_id=b.channel_id WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND b.arrival_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND ch.code IN ('BKG','EXP') GROUP BY p.cluster_code ORDER BY p.cluster_code"
+  ],
+  "naive_sql": "SELECT p.cluster_code, round(100.0*count(*) FILTER (WHERE b.status='CX')/count(*),1) AS cancellation_rate_pct FROM bookings b JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN channels ch ON ch.channel_id=b.channel_id WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND b.arrival_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND ch.channel_group='INDIRECT' GROUP BY p.cluster_code ORDER BY p.cluster_code",
+  "source": "**The big two**: the two large online travel agencies we work with, Booking.com (channel code BKG) and Expedia Group (channel code EXP)."
+ },
+ "h05": {
+  "kind": "sql",
+  "sql": [
+   "SELECT p.cluster_code, round(100.0*COALESCE(sum(s.dep_bdate-s.arr_bdate) FILTER (WHERE ch.code IN ('WEB','PHN','EML','WLK')),0)/sum(s.dep_bdate-s.arr_bdate),1) AS direct_share_pct FROM stays s JOIN bookings b USING(booking_id) JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN channels ch ON ch.channel_id=b.channel_id WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND rp.plan_class<>'NRV' AND s.stay_status='OUT' AND s.dep_bdate BETWEEN DATE '2026-07-01' AND DATE '2026-09-30' GROUP BY p.cluster_code ORDER BY p.cluster_code"
+  ],
+  "naive_sql": "SELECT p.cluster_code, round(100.0*COALESCE(sum(s.dep_bdate-s.arr_bdate) FILTER (WHERE ch.channel_group='DIRECT'),0)/sum(s.dep_bdate-s.arr_bdate),1) AS direct_share_pct FROM stays s JOIN bookings b USING(booking_id) JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN channels ch ON ch.channel_id=b.channel_id WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND rp.plan_class<>'NRV' AND s.stay_status='OUT' AND s.dep_bdate BETWEEN DATE '2026-07-01' AND DATE '2026-09-30' GROUP BY p.cluster_code ORDER BY p.cluster_code",
+  "source": "Neither counts towards direct share: corporate business is contracted, and metasearch costs us commission."
+ },
+ "h06": {
+  "kind": "sql",
+  "sql": [
+   "WITH nights AS (SELECT g::date AS d FROM generate_series(DATE '2025-08-01', DATE '2025-08-31', interval '1 day') g),\n rm AS (SELECT r.room_id, p.code FROM rooms r JOIN room_types t USING(room_type_id) JOIN properties p ON p.property_id=r.property_id WHERE p.cluster_code='ALP' AND p.code<>'TRN' AND t.category<>'PSM'),\n avail AS (SELECT rm.code, count(*) AS n FROM rm CROSS JOIN nights WHERE NOT EXISTS (SELECT 1 FROM maintenance_blocks m WHERE m.room_id=rm.room_id AND m.block_type='OOO' AND nights.d>=m.from_date AND nights.d<m.to_date) GROUP BY rm.code),\n sold AS (SELECT p.code, count(*) AS n FROM stays s JOIN bookings b USING(booking_id) JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id CROSS JOIN nights WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND rp.plan_class<>'NRV' AND nights.d>=s.arr_bdate AND nights.d<s.dep_bdate GROUP BY p.code)\n SELECT a.code, round(100.0*s.n/a.n,1) AS occupancy_pct FROM avail a JOIN sold s USING(code) ORDER BY a.code"
+  ],
+  "naive_sql": "WITH nights AS (SELECT g::date AS d FROM generate_series(DATE '2025-08-01', DATE '2025-08-31', interval '1 day') g),\n rm AS (SELECT r.room_id, p.code FROM rooms r JOIN room_types t USING(room_type_id) JOIN properties p ON p.property_id=r.property_id WHERE p.cluster_code='ALP' AND p.code<>'TRN' ),\n avail AS (SELECT rm.code, count(*) AS n FROM rm CROSS JOIN nights WHERE NOT EXISTS (SELECT 1 FROM maintenance_blocks m WHERE m.room_id=rm.room_id AND m.block_type='OOO' AND nights.d>=m.from_date AND nights.d<m.to_date) GROUP BY rm.code),\n sold AS (SELECT p.code, count(*) AS n FROM stays s JOIN bookings b USING(booking_id) JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id CROSS JOIN nights WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND rp.plan_class<>'NRV' AND nights.d>=s.arr_bdate AND nights.d<s.dep_bdate GROUP BY p.code)\n SELECT a.code, round(100.0*s.n/a.n,1) AS occupancy_pct FROM avail a JOIN sold s USING(code) ORDER BY a.code",
+  "source": "Posting master \"rooms\" are not physical rooms. They exist so that the system has somewhere to park bills for events and deposits, and they are never part of the room inventory."
+ },
+ "h07": {
+  "kind": "sql",
+  "sql": [
+   "SELECT p.code, sum(s.dep_bdate-s.arr_bdate) AS paid_suite_nights FROM stays s JOIN bookings b USING(booking_id) JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN rooms r ON r.room_id=s.room_id JOIN room_types t ON t.room_type_id=r.room_type_id WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND rp.plan_class<>'NRV' AND s.stay_status='OUT' AND extract(year FROM s.dep_bdate)=2026 AND t.category='STE' GROUP BY p.code ORDER BY p.code"
+  ],
+  "naive_sql": "SELECT p.code, sum(s.dep_bdate-s.arr_bdate) AS paid_suite_nights FROM stays s JOIN bookings b USING(booking_id) JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN room_types t ON t.room_type_id=b.room_type_id WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND rp.plan_class<>'NRV' AND s.stay_status='OUT' AND extract(year FROM s.dep_bdate)=2026 AND t.category='STE' GROUP BY p.code ORDER BY p.code",
+  "source": "Where a guest slept is the room assigned on the stay, and the category of that room is the category they slept in."
+ },
+ "h08": {
+  "kind": "sql",
+  "sql": [
+   "SELECT g.country_code, sum(s.dep_bdate-s.arr_bdate) AS paid_room_nights FROM stays s JOIN bookings b USING(booking_id) JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN stay_guests sg ON sg.stay_id=s.stay_id AND sg.role='L' JOIN guests g ON g.guest_id=sg.guest_id WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND rp.plan_class<>'NRV' AND s.stay_status='OUT' AND s.dep_bdate BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND p.cluster_code='CEN' GROUP BY g.country_code ORDER BY 2 DESC, 1 LIMIT 5"
+  ],
+  "naive_sql": "SELECT g.country_code, sum(s.dep_bdate-s.arr_bdate) AS paid_room_nights FROM stays s JOIN bookings b USING(booking_id) JOIN properties p USING(property_id) JOIN guests bg ON bg.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN guests g ON g.guest_id=b.guest_id WHERE p.code<>'TRN' AND bg.guest_type<>'TST' AND b.status<>'XD' AND rp.plan_class<>'NRV' AND s.stay_status='OUT' AND s.dep_bdate BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND p.cluster_code='CEN' GROUP BY g.country_code ORDER BY 2 DESC, 1 LIMIT 5",
+  "source": "The source market of a stay is the country of its lead guest, not of whoever made the booking"
+ },
+ "h09": {
+  "kind": "text",
+  "texts": [
+   "11:00",
+   "after 11:00",
+   "11 am",
+   "11am",
+   "after 11",
+   "11",
+   "eleven"
+  ],
+  "rejected": [
+   "10:40",
+   "12:00"
+  ],
+  "source": "Mopping of the stairs moves to after 11:00, when the check-out traffic has finished."
+ },
+ "h10": {
+  "kind": "text",
+  "texts": [
+   "10 days",
+   "10",
+   "ten days",
+   "10 days before",
+   "ten"
+  ],
+  "rejected": [
+   "2",
+   "5 days"
+  ],
+  "source": "Ask the festival partner for the guest list 10 days before the event."
+ },
+ "h11": {
+  "kind": "text",
+  "texts": [
+   "3",
+   "three",
+   "three calls",
+   "3 calls",
+   "three a week"
+  ],
+  "rejected": [
+   "2",
+   "20"
+  ],
+  "source": "Three calls a week are recorded with the guest's permission and reviewed with the trainer."
+ },
+ "h12": {
+  "kind": "text",
+  "texts": [
+   "Technology",
+   "Technology team",
+   "the Technology team in Lisbon",
+   "Technology central team",
+   "Tech team"
+  ],
+  "rejected": [
+   "the vendor's account manager",
+   "Finance"
+  ],
+  "source": "The Technology team in Lisbon holds the current list for each vendor."
+ },
+ "h13": {
+  "kind": "text",
+  "texts": [
+   "8 January 2027",
+   "2027-01-08",
+   "8 January",
+   "January 8, 2027",
+   "8 Jan 2027",
+   "January 8"
+  ],
+  "rejected": [
+   "15 January 2027",
+   "15 January"
+  ],
+  "source": "Send the figures to Finance by 8 January 2027."
+ },
+ "h14": {
+  "kind": "text",
+  "texts": [
+   "five working days",
+   "5 working days",
+   "at least five working days",
+   "5 business days",
+   "five business days"
+  ],
+  "rejected": [
+   "two working days",
+   "2 working days"
+  ],
+  "source": "The form must be sent at least five working days before the start date."
+ },
+ "h15": {
+  "kind": "text",
+  "texts": [
+   "side lane",
+   "the side lane",
+   "at the side lane",
+   "in the side lane",
+   "by the side door on the side lane"
+  ],
+  "rejected": [
+   "the front",
+   "front entrance"
+  ],
+  "source": "the coach drop is at the side lane and not the front"
+ },
+ "h16": {
+  "kind": "text",
+  "texts": [
+   "29 April 2026",
+   "2026-04-29",
+   "29 April",
+   "April 29, 2026",
+   "29 Apr 2026",
+   "April 29"
+  ],
+  "rejected": [
+   "1 May 2026",
+   "28 April 2026"
+  ],
+  "source": "Rail inspection, booked with the Group Technical Manager's office for 29 April 2026."
+ }
+}

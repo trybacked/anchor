@@ -8,6 +8,7 @@
 - `build` accepts `documentIds`, `mode`, `instructions` and `language`, and no longer requires
   a source. Builds report `mode`, `progress`, `usage` and `warnings`.
 - `metrics`, `rules` and `builds`.
+- `overview` and `context`: what an agent should read before it writes its own SQL, as text.
 - Types for the `anchor.ontology/v1` format: terms with attributes and evidence, relationships
   with cardinality, metrics with verified SQL.
 - `diff`, `saveSnapshot` and `anchor-diff` read the new format, classify changes

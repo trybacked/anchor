@@ -141,7 +141,7 @@ def test_transitions_publication_history_and_cascade(store):
     )
     assert first["status"] == "ready" and first["digest"] == sha256(raw).hexdigest()
     assert first["report"] == {"mode": "llm"} and store.jobs.current()["id"] == first["id"]
-    assert store.jobs.vectors(first["id"]) == b"vectors"
+    assert store.jobs.search_data(first["id"]) == (b"vectors", None)
     assert store.jobs.cancel(first["id"])["status"] == "ready"
     with pytest.raises(ApiError):
         store.jobs.publish(first["id"], b"replacement")
@@ -158,7 +158,10 @@ def test_transitions_publication_history_and_cascade(store):
 
     latest = store.jobs.publish(validating(store, None), b"terms: []\n")
     assert latest["source_id"] is None and store.jobs.current()["id"] == latest["id"]
-    assert store.jobs.export(first["digest"]) == raw and store.jobs.vectors(latest["id"]) is None
+    assert store.jobs.export(first["digest"]) == raw and store.jobs.search_data(latest["id"]) == (
+        None,
+        None,
+    )
     assert next(job["id"] for job in store.jobs.list()) == latest["id"]
 
     store.sources.remove(source)
@@ -187,7 +190,7 @@ def test_a_failed_pointer_update_rolls_back_the_whole_publication(store, runtime
             assert "reject_update" not in str(error.value)
             assert store.jobs.get(pending)["status"] == "validating"
             assert store.jobs.current()["id"] == previous["id"] and store.jobs.export() == b"first"
-            assert store.jobs.vectors(pending) is None
+            assert store.jobs.search_data(pending) == (None, None)
         finally:
             db.execute("ALTER TABLE anchor_workspace DROP CONSTRAINT reject_update")
     assert store.jobs.publish(pending, b"second")["id"] == store.jobs.current()["id"]
@@ -199,7 +202,11 @@ def test_a_failed_pointer_update_rolls_back_the_whole_publication(store, runtime
 
 
 def test_migrations_are_versioned_and_adopt_older_databases(postgres_server):
-    assert [version for version, _ in available()] == ["0001_baseline", "0002_native_engine"]
+    assert [version for version, _ in available()] == [
+        "0001_baseline",
+        "0002_native_engine",
+        "0003_passages",
+    ]
     with psycopg.connect(postgres_server.get_uri(), autocommit=True) as db:
         db.execute("DROP DATABASE IF EXISTS legacy")
         db.execute("CREATE DATABASE legacy")
@@ -211,7 +218,7 @@ def test_migrations_are_versioned_and_adopt_older_databases(postgres_server):
         )
     store = Store(dsn, Fernet.generate_key())
     try:
-        assert store.migrate() == ["0001_baseline", "0002_native_engine"]
+        assert store.migrate() == ["0001_baseline", "0002_native_engine", "0003_passages"]
         assert store.migrate() == [], "nothing left to apply"
         assert [source["host"] for source in store.sources.list()] == ["demo"]
         assert store.jobs.current() is None

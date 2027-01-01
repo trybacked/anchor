@@ -14,6 +14,7 @@ from collections import OrderedDict
 from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager, suppress
 from dataclasses import dataclass
+from functools import cached_property
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -23,10 +24,14 @@ from anchor_engine import (
     Embeddings,
     EngineError,
     Ontology,
+    Overview,
+    Passage,
     PostgresSource,
     SearchIndex,
     from_yaml,
+    overview,
 )
+from anchor_engine.retrieval import passages as stored_passages
 
 from . import source_admission
 from .errors import ApiError
@@ -35,6 +40,7 @@ from .settings import Settings
 from .store import Store
 
 _CACHED_ONTOLOGIES = 16
+_KEPT_OVERVIEWS = 8
 
 
 @dataclass(frozen=True)
@@ -44,6 +50,31 @@ class Published:
     job: dict[str, Any]
     ontology: Ontology
     index: SearchIndex
+
+    @cached_property
+    def terms(self) -> dict[str, dict[str, Any]]:
+        """Terms as served, each with the metrics it owns. Prepared once, then shared."""
+        owned: dict[str, list[dict[str, Any]]] = {}
+        for metric in self.ontology.metrics:
+            if metric.term:
+                owned.setdefault(metric.term, []).append(metric.model_dump(mode="json"))
+        return {
+            term.id: {**term.model_dump(mode="json"), "metrics": owned.get(term.id, [])}
+            for term in self.ontology.terms
+        }
+
+    def overview(self, budget: int) -> Overview:
+        """Every agent asks for the same one when it starts: it is written once."""
+        kept = self._overviews.get(budget)
+        if kept is None:
+            kept = overview(self.ontology, budget=budget)
+            if len(self._overviews) < _KEPT_OVERVIEWS:
+                self._overviews[budget] = kept
+        return kept
+
+    @cached_property
+    def _overviews(self) -> dict[int, Overview]:
+        return {}
 
 
 class Runtime:
@@ -80,13 +111,18 @@ class Runtime:
                 self._published.move_to_end(job["id"])
                 return cached
         ontology = from_yaml(store.jobs.export(job["digest"]))
-        embeddings = None
-        raw = store.jobs.vectors(job["id"])
-        if raw is not None:
-            # Corrupt vectors must not take the ontology down: search degrades to lexical.
+        embeddings: Embeddings | None = None
+        passages: list[Passage] = []
+        vectors, texts = store.jobs.search_data(job["id"])
+        # Corrupt search data must not take the ontology down: search works with less.
+        if vectors is not None:
             with suppress(EngineError):
-                embeddings = Embeddings.from_bytes(raw)
-        loaded = Published(job=job, ontology=ontology, index=SearchIndex(ontology, embeddings))
+                embeddings = Embeddings.from_bytes(vectors)
+        if texts is not None:
+            with suppress(EngineError):
+                passages = stored_passages.from_bytes(texts)
+        index = SearchIndex(ontology, embeddings, passages)
+        loaded = Published(job=job, ontology=ontology, index=index)
         with self._lock:
             self._published[job["id"]] = loaded
             while len(self._published) > _CACHED_ONTOLOGIES:

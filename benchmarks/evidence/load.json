@@ -1,0 +1,47 @@
+[
+ {
+  "agents": 1,
+  "requests": 148,
+  "failed": 0,
+  "per_second": 18.456154571795047,
+  "median_ms": 54.52164000007542,
+  "slow_ms": 57.24982500009901,
+  "slowest_ms": 60.01284599983592
+ },
+ {
+  "agents": 4,
+  "requests": 484,
+  "failed": 0,
+  "per_second": 60.07420915174214,
+  "median_ms": 69.57381100005477,
+  "slow_ms": 88.23820299994622,
+  "slowest_ms": 104.85041900005854
+ },
+ {
+  "agents": 16,
+  "requests": 721,
+  "failed": 0,
+  "per_second": 88.43265498506813,
+  "median_ms": 175.2296639999713,
+  "slow_ms": 271.0682930000985,
+  "slowest_ms": 446.82417599983637
+ },
+ {
+  "agents": 64,
+  "requests": 720,
+  "failed": 0,
+  "per_second": 84.66539435533495,
+  "median_ms": 734.485217999918,
+  "slow_ms": 984.5070869998835,
+  "slowest_ms": 1402.9710419999901
+ },
+ {
+  "agents": 128,
+  "requests": 735,
+  "failed": 0,
+  "per_second": 82.05194412302343,
+  "median_ms": 1507.855366000058,
+  "slow_ms": 1788.8789759999781,
+  "slowest_ms": 2128.361995999967
+ }
+]

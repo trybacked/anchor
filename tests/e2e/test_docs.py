@@ -88,6 +88,7 @@ def test_readme_contract():
     text = (ROOT / "README.md").read_text(encoding="utf8")
     assert re.findall(r"^## (.+)$", text, re.MULTILINE) == [
         "What it does",
+        "Does it help?",
         "Quickstart",
         "Use it from code",
         "What gets built",
@@ -106,6 +107,13 @@ def test_readme_contract():
     assert {"connect", "upload", "models", "build", "ask"} <= set(commands)
     for command in commands:
         assert command in help_text
+
+
+def test_the_readme_quotes_the_published_results():
+    text = (ROOT / "README.md").read_text(encoding="utf8")
+    results = (ROOT / "benchmarks" / "RESULTS.md").read_text(encoding="utf8")
+    for quoted, published in {"42%": "41.9%", "96%": "95.6%", "97%": "96.9%"}.items():
+        assert quoted in text and f"**{published}**" in results
 
 
 def test_cli_reference_lists_every_command():

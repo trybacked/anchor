@@ -24,6 +24,8 @@ from anchor import Anchor
 with Anchor() as client:
     if client.readiness().ready:
         print(client.ask("How many orders are there?").answer)
+        # For an agent that writes its own SQL: what the question depends on, as text.
+        print(client.context("How many orders are there?").text)
 ```
 
 ## Build one
@@ -41,7 +43,7 @@ anchor metrics
 ```
 
 The same operations exist on the client: `connect`, `upload`, `configure_models`, `build`,
-`terms`, `metrics`, `rules`, `search`, `ask`, `stream`, `export`. See the
+`terms`, `metrics`, `rules`, `search`, `overview`, `context`, `ask`, `stream`, `export`. See the
 [SDK guide](../../docs/python.md) and the [CLI reference](../../docs/cli.md).
 
 ## Configuration

@@ -7,7 +7,7 @@ changes which tables, columns and keys exist.
 
 from __future__ import annotations
 
-from collections import Counter
+from collections import Counter, defaultdict
 
 from ..ontology.model import (
     Attribute,
@@ -24,7 +24,8 @@ from ..sources.base import DataSource
 from .context import BuildContext
 
 _GENERIC_KEYS = frozenset({"id", "uuid", "key", "code", "name", "number", "no", "pk"})
-_MAX_INCLUSION_CHECKS = 300
+# Each check is a query on a sample. Large schemas get more of them, never without end.
+_MIN_CHECKS, _CHECKS_PER_TABLE = 300, 4
 
 
 def family(type_name: str) -> str:
@@ -126,15 +127,44 @@ def baseline_terms(catalog: Catalog) -> dict[str, Term]:
     return terms
 
 
-def _name_suggests(column: str, parent: Table, key: str) -> bool:
-    """``customer_id`` suggests ``customers.id``; so does ``billing_customer_id``."""
-    column_key, parent_key, key_key = match_key(column), match_key(parent.name), match_key(key)
-    if not column_key or not parent_key:
-        return False
-    if column.lower() == key.lower():
-        return key_key not in _GENERIC_KEYS
-    targets = {f"{parent_key} {key_key}", f"{parent_key} id"}
-    return any(column_key == target or column_key.endswith(" " + target) for target in targets)
+class _Parents:
+    """Tables that other columns may point to, found by the names such columns have.
+
+    ``customer_id`` suggests ``customers.id``; so does ``billing_customer_id``.
+    """
+
+    def __init__(self, catalog: Catalog):
+        self._by_key: defaultdict[str, list[tuple[Table, Column]]] = defaultdict(list)
+        self._by_ending: defaultdict[str, list[tuple[Table, Column]]] = defaultdict(list)
+        for table in catalog.tables:
+            key = table.column(table.primary_key[0]) if len(table.primary_key) == 1 else None
+            name = match_key(table.name)
+            if key is None or not name or table.kind != "table":
+                continue
+            if (spoken := match_key(key.name)) not in _GENERIC_KEYS:
+                self._by_key[key.name.lower()].append((table, key))
+            for ending in {f"{name} {spoken}", f"{name} id"}:
+                self._by_ending[ending].append((table, key))
+
+    def of(self, table: Table, column: Column) -> list[tuple[Table, Column]]:
+        """The keys a column may point to: those of its own schema, or else of others."""
+        spoken = match_key(column.name).split()
+        endings = (" ".join(spoken[start:]) for start in range(len(spoken)))
+        suggested = [
+            *self._by_key.get(column.name.lower(), ()),
+            *(fit for ending in endings for fit in self._by_ending.get(ending, ())),
+        ]
+        fits = {
+            parent.id: (parent, key)
+            for parent, key in suggested
+            if parent.id != table.id and family(column.type) == family(key.type)
+        }
+        near = [fit for fit in fits.values() if fit[0].schema_name == table.schema_name]
+        # The "invoice_id" of one department's invoices is not the one of another's, although
+        # both count from 1.
+        if not near and table.primary_key == [column.name]:
+            return []
+        return near or list(fits.values())
 
 
 def infer_foreign_keys(ctx: BuildContext, source: DataSource, catalog: Catalog) -> list[ForeignKey]:
@@ -145,24 +175,18 @@ def infer_foreign_keys(ctx: BuildContext, source: DataSource, catalog: Catalog) 
     of the column exists in that key.
     """
     declared = {(fk.table, column) for fk in catalog.foreign_keys for column in fk.columns}
-    parents = [t for t in catalog.tables if len(t.primary_key) == 1 and t.kind == "table"]
-    candidates: list[tuple[Table, Column, Table, str]] = []
-    for table in catalog.tables:
-        for column in table.columns:
-            if (table.id, column.name) in declared:
-                continue
-            for parent in parents:
-                key = parent.primary_key[0]
-                key_column = parent.column(key)
-                if parent.id == table.id or key_column is None:
-                    continue
-                if family(column.type) != family(key_column.type):
-                    continue
-                if _name_suggests(column.name, parent, key):
-                    candidates.append((table, column, parent, key))
+    parents = _Parents(catalog)
+    candidates = [
+        (table, column, parent, key.name)
+        for table in catalog.tables
+        for column in table.columns
+        if (table.id, column.name) not in declared
+        for parent, key in parents.of(table, column)
+    ]
 
     accepted: dict[tuple[str, str], list[ForeignKey]] = {}
-    for table, column, parent, key in candidates[:_MAX_INCLUSION_CHECKS]:
+    most = max(_MIN_CHECKS, _CHECKS_PER_TABLE * len(catalog.tables))
+    for table, column, parent, key in candidates[:most]:
         ctx.checkpoint()
         result = source.inclusion(
             (table.schema_name, table.name, column.name),

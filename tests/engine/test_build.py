@@ -3,6 +3,7 @@
 import datetime
 import sqlite3
 import threading
+from types import SimpleNamespace
 
 import pytest
 
@@ -17,8 +18,10 @@ from anchor_engine.errors import (
     SourceError,
 )
 from anchor_engine.ontology import check
+from anchor_engine.ontology.model import Catalog, Column, Table
 from anchor_engine.pipeline import NothingToBuild
 from anchor_engine.pipeline.knowledge import Locator, normalize
+from anchor_engine.pipeline.schema import infer_foreign_keys
 from anchor_engine.testing import HashingEmbedder, ScriptedChat
 from support.store import NET_REVENUE, POLICY, make_pdf, net_revenue_sql, store_responder
 
@@ -107,7 +110,7 @@ def test_model_build_grounds_documents_and_verifies_metrics(store: SqliteSource)
     ontology = result.ontology
     check(ontology)
     assert from_yaml(result.document) == ontology
-    assert result.mode == "llm" and result.usage.requests == 10
+    assert result.mode == "llm" and result.usage.requests == 11
     assert (ontology.generator.chat.provider, ontology.generator.chat.model) == (
         "scripted",
         "scripted-1",
@@ -169,7 +172,9 @@ def test_model_build_grounds_documents_and_verifies_metrics(store: SqliteSource)
     assert rule.terms == ["order"] and rule.evidence[0].source == "doc.revenue_policy"
 
     assert result.embeddings.keys[:2] == ("term:customer", "term:order_item")
-    assert len(result.embeddings.keys) == len(ontology.terms) + len(ontology.metrics)
+    searchable = [ontology.terms, ontology.metrics, ontology.rules, result.passages]
+    assert len(result.embeddings.keys) == sum(map(len, searchable))
+    assert revenue.synonyms == ["NR"]
 
     # Operator context and the injection warning reach every request.
     assert all("Amounts are in EUR." in call.system for call in chat.calls)
@@ -209,6 +214,147 @@ def test_documents_alone_build_a_glossary(store: SqliteSource):
     # A documented relationship with no join behind it is preserved as a rule.
     assert any("Order is placed by Customer." in rule.statement for rule in ontology.rules)
     assert not chat.requests("MetricProposals") and not chat.requests("TableSemantics")
+
+
+GROUP = {
+    "Kestrand glossary.md": ("Kestrand", 90, "Active customer: bought something in the last"),
+    "Wrenfield glossary.md": ("Wrenfield", 365, "Active customer: had a stay in the last"),
+}
+
+
+def group_responder(request):
+    """Two companies that define the same words, each in its own document."""
+    part = next((GROUP[name] for name in GROUP if f"Document: {name}" in request.prompt), None)
+    match request.schema_name:
+        case "Domains":
+            return {
+                "domains": [
+                    {
+                        "name": f"{name} Group plc",
+                        "aliases": [name],
+                        "schemas": ["not_a_schema"],
+                        "documents": [str(number), "99"],
+                    }
+                    for number, (name, _, _) in enumerate(GROUP.values(), start=1)
+                ]
+            }
+        case "DocumentFindings" if part:
+            name, days, text = part
+            quote = f"{text} {days} days."
+            return {
+                "concepts": [
+                    {
+                        "name": "Active customer",
+                        "kind": "entity",
+                        "definition": quote,
+                        "synonyms": [],
+                        "quote": quote,
+                    }
+                ],
+                "relationships": [],
+                "metrics": [
+                    {
+                        "name": "Churn",
+                        "synonyms": [],
+                        "definition": f"Customers lost by {name}.",
+                        "formula": "lost divided by all",
+                        "unit": "%",
+                        "quote": quote,
+                    }
+                ],
+                "rules": [
+                    {
+                        "statement": f"{name} test accounts never count.",
+                        "applies": "always",
+                        "concepts": ["Active customer"],
+                        "quote": quote,
+                    }
+                ],
+            }
+        case "GlossaryGroups":
+            return {"groups": []}
+    raise AssertionError(f"unexpected request {request.schema_name}")
+
+
+def test_companies_of_one_group_keep_their_own_definitions():
+    documents = [
+        Document(name=name, data=f"{text} {days} days.".encode())
+        for name, (_, days, text) in GROUP.items()
+    ]
+    chat = ScriptedChat(group_responder)
+    result = build(documents=documents, chat=chat)
+    ontology = result.ontology
+    assert [(d.id, d.aliases, d.schemas) for d in ontology.domains] == [
+        ("kestrand_group_plc", ["Kestrand"], []),
+        ("wrenfield_group_plc", ["Wrenfield"], []),
+    ]
+    # The same name twice, with no request to settle which one is right: both are.
+    assert {(t.name, t.domain) for t in ontology.terms} == {
+        ("Active customer", "kestrand_group_plc"),
+        ("Active customer", "wrenfield_group_plc"),
+    }
+    assert not chat.requests("Meanings")
+    assert {m.domain for m in ontology.metrics if m.name == "Churn"} == {
+        "kestrand_group_plc",
+        "wrenfield_group_plc",
+    }
+    # A rule is linked to the term of its own company.
+    where = {t.id: t.domain for t in ontology.terms}
+    assert len(ontology.rules) == 2 and all(rule.always for rule in ontology.rules)
+    assert all(where[id] == rule.domain for rule in ontology.rules for id in rule.terms)
+    assert from_yaml(result.document) == ontology
+
+
+def test_hundreds_of_documents_are_shared_out_among_known_parts():
+    """The parts are settled in one request, so that no batch of documents invents its own."""
+
+    def respond(request):
+        if request.schema_name != "Domains":
+            return {"concepts": [], "relationships": [], "metrics": [], "rules": []}
+        if "Names of the documents" in request.prompt:
+            assert "1. north-0.md" in request.prompt and "body" not in request.prompt
+            return {
+                "domains": [
+                    {"name": f"{name} Ltd", "aliases": [name], "schemas": [], "documents": ["1"]}
+                    for name in ("North", "South")
+                ]
+            }
+        assert "- North Ltd (North)" in request.prompt
+        lines = [line.split(". ", 1) for line in request.prompt.splitlines() if ".md: " in line]
+        return {
+            "domains": [
+                {
+                    "name": name,
+                    "aliases": [],
+                    "schemas": [],
+                    "documents": [n for n, text in lines if text.startswith(name.lower())],
+                }
+                for name in ("North", "South", "Invented")
+            ]
+        }
+
+    documents = [
+        Document(name=f"{name}-{n}.md", data=b"# Title\n\nSome body text.")
+        for n in range(60)
+        for name in ("north", "south")
+    ]
+    chat = ScriptedChat(respond)
+    ontology = build(documents=documents, chat=chat).ontology
+    assert [(d.name, len(d.documents)) for d in ontology.domains] == [
+        ("North Ltd", 60),
+        ("South Ltd", 60),
+    ]
+    assert len(chat.requests("Domains")) == 3, "one for the parts, two for 120 documents"
+
+
+def test_one_company_has_no_domains(store: SqliteSource):
+    result = build(
+        database=store,
+        documents=[POLICY_DOCUMENT],
+        chat=ScriptedChat(store_responder("main")),
+    )
+    assert result.ontology.domains == [] and b"domains" not in result.document
+    assert all(term.domain is None for term in result.ontology.terms)
 
 
 def test_scanned_pdfs_go_to_models_that_read_documents(store: SqliteSource):
@@ -290,6 +436,38 @@ def test_modes_and_empty_inputs(store: SqliteSource, tmp_path):
         documents=[POLICY_DOCUMENT, POLICY_DOCUMENT], options=BuildOptions(mode="deterministic")
     )
     assert [s.id for s in twins.ontology.sources] == ["doc.revenue_policy", "doc.revenue_policy_2"]
+
+
+def test_departments_with_the_same_table_names_are_not_joined_to_each_other():
+    """Every invoice table counts from 1, so the data alone would confirm any join."""
+
+    def table(schema: str, name: str, *columns: str) -> Table:
+        return Table(
+            id=f"{schema}.{name}",
+            source="db",
+            schema=schema,
+            name=name,
+            columns=[Column(name=column, type="integer") for column in columns],
+            primary_key=[columns[0]],
+        )
+
+    catalog = Catalog(
+        tables=[
+            table("sales", "invoices", "invoice_id", "plan_id", "customer_id"),
+            table("sales", "plans", "plan_id"),
+            table("rooms", "invoices", "invoice_id", "customer_id"),
+            table("rooms", "rate_plans", "rate_plan_id"),
+            table("crm", "customers", "customer_id"),
+        ]
+    )
+    source = SimpleNamespace(inclusion=lambda child, parent: (50, 50))
+    found = infer_foreign_keys(SimpleNamespace(checkpoint=lambda: None), source, catalog)
+    assert {(fk.id, fk.references) for fk in found} == {
+        ("sales.invoices.plan_id", "sales.plans"),
+        # What only another department keeps can still be pointed to.
+        ("sales.invoices.customer_id", "crm.customers"),
+        ("rooms.invoices.customer_id", "crm.customers"),
+    }
 
 
 def test_undeclared_joins_are_inferred_only_when_data_confirms(tmp_path):

@@ -3,7 +3,8 @@
 Stages, in the order a caller sees them reported:
 
 ``ingesting``   read the catalog, profile columns, confirm inferred joins, parse documents
-``compiling``   read documents, describe tables, name relationships, write metrics
+``compiling``   tell parts with their own vocabulary apart, read documents, describe tables,
+                name relationships, write metrics
 ``validating``  compile every metric against the source, check every reference, encode
 """
 
@@ -21,6 +22,7 @@ from ..llm.base import ChatModel, Checkpoint, Embedder, Usage
 from ..ontology import check, digest, to_yaml
 from ..ontology.model import FORMAT, Catalog, Generator, ModelRef, Ontology, SourceInfo
 from ..retrieval.embeddings import Embeddings, texts
+from ..retrieval.passages import Passage, cut
 from ..sources.base import DataSource
 from .context import (
     BuildContext,
@@ -30,8 +32,10 @@ from .context import (
     _no_progress,
     _now,
 )
+from .domains import find_domains
 from .knowledge import extract, read_documents
 from .metrics import build_metrics
+from .reconcile import in_force
 from .schema import infer_foreign_keys, relationships
 from .semantics import build_rules, build_terms, concept_terms, describe_relationships
 
@@ -51,13 +55,15 @@ class BuildResult:
     digest: str
     mode: Literal["deterministic", "llm"]
     embeddings: Embeddings | None
+    # The documents' own text, for search next to the ontology.
+    passages: tuple[Passage, ...]
     usage: Usage
     warnings: tuple[str, ...]
 
 
-def _embed(ctx: BuildContext, ontology: Ontology) -> Embeddings | None:
+def _embed(ctx: BuildContext, ontology: Ontology, passages: Sequence[Passage]) -> Embeddings | None:
     embedder = ctx.embedder
-    entries = texts(ontology)
+    entries = texts(ontology, passages)
     if embedder is None or not entries:
         return None
     ctx.progress("validating", "embeddings", 0, len(entries))
@@ -121,15 +127,18 @@ def build(
 
     # Every stage announces itself, even when it has nothing to do in this mode.
     ctx.progress("compiling", "knowledge", 0, 1)
-    knowledge = extract(ctx, parsed)
+    domains = find_domains(ctx, catalog, parsed)
+    knowledge = extract(ctx, parsed, domains)
     ctx.checkpoint()
-    table_terms = build_terms(ctx, catalog, knowledge)
+    table_terms = build_terms(ctx, catalog, knowledge, domains)
     terms = list(table_terms.values())
     terms += concept_terms(knowledge, {term.id for term in terms})
     links, relation_rules = describe_relationships(
         ctx, relationships(catalog, table_terms), terms, catalog, knowledge
     )
     rules = build_rules(knowledge, terms, relation_rules)
+    names = {document.id: document.name for document in parsed}
+    rules, terms = in_force(ctx, rules, terms, knowledge.metrics, names)
 
     sources: list[SourceInfo] = []
     if database is not None:
@@ -161,6 +170,7 @@ def build(
             else None,
         ),
         sources=sources,
+        domains=domains,
         catalog=catalog,
         terms=terms,
         relationships=links,
@@ -170,7 +180,8 @@ def build(
 
     ctx.checkpoint()
     ctx.progress("validating", "ontology", 0, 1)
-    embeddings = _embed(ctx, ontology)
+    passages = cut(parsed)
+    embeddings = _embed(ctx, ontology, passages)
     if embeddings is not None:
         ontology = ontology.model_copy(
             update={
@@ -190,6 +201,7 @@ def build(
         digest=digest(document),
         mode="llm" if uses_model else "deterministic",
         embeddings=embeddings,
+        passages=tuple(passages),
         usage=ctx.ledger.total(),
         warnings=tuple(ctx.warnings),
     )

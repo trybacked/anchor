@@ -8,15 +8,18 @@ command line. No server, no storage, four dependencies.
 uv pip install "./packages/engine[all]"
 ```
 
-`all` adds the `pdf` and `postgres` extras. For OpenAI export `OPENAI_API_KEY` and pass
+`all` adds the `pdf`, `postgres` and `vectors` extras. For OpenAI export `OPENAI_API_KEY` and pass
 `--provider openai`.
 
 ```sh
 export ANTHROPIC_API_KEY=...
 anchor-engine models --provider anthropic
 anchor-engine build --database store.db --documents policies/ --model <model id> --out ontology.yaml
+anchor-engine context ontology.yaml "What is net revenue?"
 anchor-engine ask ontology.yaml "What is net revenue?" --database store.db --model <model id>
 ```
+
+`context` prints what an agent needs to know for a question: definitions, SQL, rules, tables.
 
 ```python
 import anchor_engine as anchor

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "f01",
+  "text": "Adding up the planned kilometres of all routes belonging to each depot, what is the total per depot? Give depot name and total km.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f02",
+  "text": "How many vehicles have their home depot in each country? Country code and number of vehicles.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f03",
+  "text": "What was our OTD for each service (express, standard, economy) in Q3 2026? Percentage with one decimal.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f04",
+  "text": "What was net freight revenue in Q3 2026 for each customer segment? In euros.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f05",
+  "text": "What was claim frequency in the first half of 2026 for each service (express, standard, economy)? Two decimals.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f06",
+  "text": "How many active customers did we have in each segment as of 30 June 2026?",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f07",
+  "text": "What was OTD in November 2026 by destination country? Country code and percentage with one decimal.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f08",
+  "text": "How many industrial customers is each account manager responsible for today? Account manager and number of customers.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f09",
+  "text": "How many different parcels did each delivery round actually carry on its runs in Q4 2026? Route code and number of parcels.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f10",
+  "text": "What share of completed runs in Q3 2026 was done by greybacks, for each depot's routes? Depot name and percentage with one decimal.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f11",
+  "text": "How many uglies did we deliver in the second half of 2026, by destination country? Country code and count.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f12",
+  "text": "We want to make a goodwill payment of EUR 300 to a customer although we are not liable. Who has to approve it?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "f13",
+  "text": "A consignee finds damage that could not be seen at delivery. Within how many calendar days of delivery does it have to be reported?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "f14",
+  "text": "How many heavies were booked in each month from April to September 2026, counting bookings that were later cancelled? Month number and count.",
+  "category": "superseded",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f15",
+  "text": "Once a claim file is complete, within how many calendar days does the claims team now have to give the customer a written decision?",
+  "category": "superseded",
+  "answer_with": "text"
+ },
+ {
+  "id": "f16",
+  "text": "How many of our customers are key accounts today?",
+  "category": "undefined",
+  "answer_with": "sql"
+ }
+]

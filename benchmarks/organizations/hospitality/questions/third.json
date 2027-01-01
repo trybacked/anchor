@@ -1,0 +1,98 @@
+[
+ {
+  "id": "h01",
+  "text": "How many late cancellations did each hotel have for arrivals in 2026? Give the hotel code and the count.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h02",
+  "text": "Of the room blocks that started in 2026, how many needed the Group Technical Manager's approval? Show it by cluster code.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h03",
+  "text": "What was the achieved rate on stays whose lead guest is in the inner circle, for each quarter of 2025? Give the quarter number and the rate in euros to 2 decimals.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h04",
+  "text": "For arrivals in 2025, what was the cancellation rate on bookings from the big two in each cluster? Give the cluster code and the percentage to 1 decimal, both agencies taken together.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h05",
+  "text": "What was our direct share in the third quarter of 2026 for each cluster? Cluster code and percentage to 1 decimal.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h06",
+  "text": "What was house occupancy in August 2025 at each of the Alpine hotels? Hotel code and percentage to 1 decimal.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h07",
+  "text": "For stays departing in 2026, how many paid room nights did guests actually spend in suites at each hotel? Hotel code and nights.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h08",
+  "text": "What were the top five source markets of the Central cluster in 2025? Give the two-letter country code and the paid room nights.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h09",
+  "text": "After that guest fell on the stairs at our Salzburg hotel, from what time of day may the cleaners now wash them?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h10",
+  "text": "For a music evening on the terrace in Utrecht, how many days ahead should we request the names of those attending from the ticket seller?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h11",
+  "text": "I've just joined reservations in Cascais. How many of my phone sales conversations will be taped each week?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h12",
+  "text": "Which central team do I go to for the up-to-date list of the other firms that one of our suppliers passes guest data on to?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h13",
+  "text": "By what date must the Alfama city tax figures for October to December 2026 be with our finance people?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h14",
+  "text": "How much notice, at the latest, do I have to give so that a newcomer's accounts are requested in time and they are not left without a desk login on day one?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h15",
+  "text": "At the Porto hotel, where do coaches let their passengers off?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h16",
+  "text": "On what day is the safety check of the railing booked before the Innsbruck rooftop can open again?",
+  "category": "everyday",
+  "answer_with": "text"
+ }
+]

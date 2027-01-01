@@ -1,0 +1,133 @@
+{
+ "f01": {
+  "kind": "sql",
+  "sql": [
+   "SELECT d.depot_name, SUM(r.planned_km) FROM routes r JOIN depots d USING (depot_id) GROUP BY d.depot_name"
+  ]
+ },
+ "f02": {
+  "kind": "sql",
+  "sql": [
+   "SELECT d.country_code, COUNT(*) FROM vehicles v JOIN depots d ON d.depot_id = v.home_depot_id GROUP BY d.country_code"
+  ]
+ },
+ "f03": {
+  "kind": "sql",
+  "sql": [
+   "SELECT s.service_cd, ROUND(100.0*COUNT(*) FILTER (WHERE s.delivered_at::date <= s.promised_date)/COUNT(*),1)\nFROM shipments s JOIN customers c USING (customer_id)\nWHERE c.cust_type='C' AND s.status_cd<>'CX' AND s.promised_date>=DATE '2026-07-01' AND s.promised_date<DATE '2026-10-01'\nAND NOT EXISTS (SELECT 1 FROM scan_events e WHERE e.shipment_id=s.shipment_id AND e.scan_type='EXC' AND e.reason_cd IN ('CNA','REF','BAD'))\nGROUP BY s.service_cd",
+   "SELECT c1 FROM (SELECT s.service_cd, ROUND(100.0*COUNT(*) FILTER (WHERE s.delivered_at::date <= s.promised_date)/COUNT(*),1)\nFROM shipments s JOIN customers c USING (customer_id)\nWHERE c.cust_type='C' AND s.status_cd<>'CX' AND s.promised_date>=DATE '2026-07-01' AND s.promised_date<DATE '2026-10-01'\nAND NOT EXISTS (SELECT 1 FROM scan_events e WHERE e.shipment_id=s.shipment_id AND e.scan_type='EXC' AND e.reason_cd IN ('CNA','REF','BAD'))\nGROUP BY s.service_cd) AS r(c0, c1)"
+  ],
+  "naive_sql": "SELECT service_cd, ROUND(100.0*COUNT(*) FILTER (WHERE delivered_at::date <= promised_date)/COUNT(*),1) FROM shipments\nWHERE status_cd='DL' AND delivered_at>=DATE '2026-07-01' AND delivered_at<DATE '2026-10-01' GROUP BY service_cd",
+  "source": "Shipments carrying an exception with a consignee or sender side reason (`CNA`, `REF`, `BAD`) are left out altogether, whether or not they arrived in time."
+ },
+ "f04": {
+  "kind": "sql",
+  "sql": [
+   "SELECT c.segment_cd, ROUND(SUM(s.charge_cents)/100.0,2) FROM shipments s JOIN customers c USING (customer_id)\nWHERE c.cust_type='C' AND s.status_cd='DL' AND s.delivered_at>=DATE '2026-07-01' AND s.delivered_at<DATE '2026-10-01' GROUP BY c.segment_cd"
+  ],
+  "naive_sql": "SELECT c.segment_cd, SUM(i.total_eur) FROM invoices i JOIN customers c USING (customer_id)\nWHERE i.issued_on>=DATE '2026-07-01' AND i.issued_on<DATE '2026-10-01' GROUP BY c.segment_cd",
+  "source": "Net freight revenue is the base freight charge of delivered shipments, dated by delivery. Fuel and other surcharges are not part of it, and neither is VAT."
+ },
+ "f05": {
+  "kind": "sql",
+  "sql": [
+   "WITH d AS (SELECT s.shipment_id, s.service_cd FROM shipments s JOIN customers c USING (customer_id)\n WHERE c.cust_type='C' AND s.status_cd='DL' AND s.delivered_at>=DATE '2026-01-01' AND s.delivered_at<DATE '2026-07-01')\nSELECT d.service_cd, ROUND(1000.0*COUNT(k.claim_id)/COUNT(DISTINCT d.shipment_id),2)\nFROM d LEFT JOIN claims k ON k.shipment_id=d.shipment_id AND k.claim_type='DMG' AND k.status_cd IN ('AP','PD')\nGROUP BY d.service_cd",
+   "SELECT c1 FROM (WITH d AS (SELECT s.shipment_id, s.service_cd FROM shipments s JOIN customers c USING (customer_id)\n WHERE c.cust_type='C' AND s.status_cd='DL' AND s.delivered_at>=DATE '2026-01-01' AND s.delivered_at<DATE '2026-07-01')\nSELECT d.service_cd, ROUND(1000.0*COUNT(k.claim_id)/COUNT(DISTINCT d.shipment_id),2)\nFROM d LEFT JOIN claims k ON k.shipment_id=d.shipment_id AND k.claim_type='DMG' AND k.status_cd IN ('AP','PD')\nGROUP BY d.service_cd) AS r(c0, c1)"
+  ],
+  "naive_sql": "SELECT s.service_cd, ROUND(1000.0*(SELECT COUNT(*) FROM claims k JOIN shipments x USING (shipment_id) WHERE x.service_cd=s.service_cd AND k.opened_on>=DATE '2026-01-01' AND k.opened_on<DATE '2026-07-01')/COUNT(*),2)\nFROM shipments s WHERE s.delivered_at>=DATE '2026-01-01' AND s.delivered_at<DATE '2026-07-01' GROUP BY s.service_cd",
+  "source": "Claim frequency is the number of upheld damage claims per 1,000 delivered shipments."
+ },
+ "f06": {
+  "kind": "sql",
+  "sql": [
+   "SELECT segment_cd, COUNT(*) FROM (SELECT c.customer_id, c.segment_cd FROM customers c JOIN shipments s USING (customer_id)\nWHERE c.cust_type='C' AND s.status_cd<>'CX' AND s.booked_at::date BETWEEN DATE '2026-06-30' - 89 AND DATE '2026-06-30'\nGROUP BY c.customer_id, c.segment_cd HAVING COUNT(*)>=3) a GROUP BY segment_cd"
+  ],
+  "naive_sql": "SELECT segment_cd, COUNT(*) FROM customers WHERE status_cd='A' AND created_on<=DATE '2026-06-30' GROUP BY segment_cd",
+  "source": "An active customer on a given date is a customer with at least three shipments booked in the 90 calendar days ending on that date (the date itself included), cancelled bookings not counted."
+ },
+ "f07": {
+  "kind": "sql",
+  "sql": [
+   "SELECT d.country_code, ROUND(100.0*SUM(CASE WHEN s.delivered_at::date<=s.promised_date THEN 1 ELSE 0 END)/COUNT(*),1)\nFROM shipments s JOIN customers c USING (customer_id) JOIN depots d ON d.depot_id=s.dest_depot_id\nWHERE c.cust_type='C' AND s.status_cd<>'CX' AND s.promised_date BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'\nAND s.shipment_id NOT IN (SELECT shipment_id FROM scan_events WHERE scan_type='EXC' AND reason_cd IN ('CNA','REF','BAD'))\nGROUP BY d.country_code"
+  ],
+  "naive_sql": "SELECT d.country_code, ROUND(100.0*COUNT(*) FILTER (WHERE s.delivered_at::date<=s.promised_date)/COUNT(*),1)\nFROM shipments s JOIN depots d ON d.depot_id=s.dest_depot_id WHERE s.status_cd='DL' AND s.delivered_at>=DATE '2026-11-01' AND s.delivered_at<DATE '2026-12-01' GROUP BY d.country_code",
+  "source": "A shipment belongs to the period in which its promised date falls, not the period it was booked or delivered."
+ },
+ "f08": {
+  "kind": "sql",
+  "sql": [
+   "SELECT ct.am_name, COUNT(DISTINCT c.customer_id) FROM contracts ct JOIN customers c USING (customer_id)\nWHERE c.cust_type='C' AND c.segment_cd='IND' AND ct.status_cd='S' AND ct.valid_from<=CURRENT_DATE AND (ct.valid_to IS NULL OR ct.valid_to>=CURRENT_DATE)\nGROUP BY ct.am_name"
+  ],
+  "naive_sql": "SELECT acct_mgr, COUNT(*) FROM customers WHERE segment_cd='IND' GROUP BY acct_mgr",
+  "source": "The account manager responsible for a customer is the name on that customer's contract in force."
+ },
+ "f09": {
+  "kind": "sql",
+  "sql": [
+   "SELECT t.route_code, COUNT(DISTINCT e.shipment_id) FROM scan_events e JOIN route_runs r ON r.run_id=e.run_id\nJOIN routes t ON t.route_id=r.route_id JOIN shipments s ON s.shipment_id=e.shipment_id JOIN customers c ON c.customer_id=s.customer_id\nWHERE e.scan_type='OFD' AND t.route_type='DD' AND c.cust_type<>'T' AND r.run_date>=DATE '2026-10-01' AND r.run_date<DATE '2027-01-01' GROUP BY t.route_code"
+  ],
+  "naive_sql": "SELECT t.route_code, COUNT(DISTINCT rs.shipment_id) FROM run_shipments rs JOIN route_runs r USING (run_id) JOIN routes t USING (route_id)\nWHERE t.route_type='DD' AND r.run_date>=DATE '2026-10-01' AND r.run_date<DATE '2027-01-01' GROUP BY t.route_code",
+  "source": "What a run or route actually carried is taken from the scans recorded against the run; for delivery work that means the out-for-delivery scan."
+ },
+ "f10": {
+  "kind": "sql",
+  "sql": [
+   "SELECT d.depot_name, ROUND(100.0*COUNT(*) FILTER (WHERE v.ownership='S')/COUNT(*),1) FROM route_runs r JOIN routes t USING (route_id) JOIN depots d USING (depot_id)\nJOIN vehicles v ON v.vehicle_id=r.vehicle_id WHERE r.status_cd=30 AND r.run_date>=DATE '2026-07-01' AND r.run_date<DATE '2026-10-01' GROUP BY d.depot_name"
+  ],
+  "source": "Vehicles belonging to subcontracted hauliers (ownership code `S`)."
+ },
+ "f11": {
+  "kind": "sql",
+  "sql": [
+   "SELECT d.country_code, COUNT(*) FROM shipments s JOIN customers c USING (customer_id) JOIN depots d ON d.depot_id=s.dest_depot_id\nWHERE c.cust_type<>'T' AND s.handling_cd='NC' AND s.status_cd='DL' AND s.delivered_at>=DATE '2026-07-01' AND s.delivered_at<DATE '2027-01-01' GROUP BY d.country_code"
+  ],
+  "source": "**Uglies.** Non-conveyable freight (handling code `NC`): odd shapes that cannot go on the sorter and are moved by hand or pallet truck."
+ },
+ "f12": {
+  "kind": "text",
+  "texts": [
+   "Head of Customer Service",
+   "Nanna Vestergaard"
+  ],
+  "rejected": [
+   "Claims handler",
+   "Claims Team Lead"
+  ],
+  "source": "Goodwill payments made for commercial reasons, where we are not liable, always need the Head of Customer Service regardless of size."
+ },
+ "f13": {
+  "kind": "text",
+  "texts": [
+   "7",
+   "seven"
+  ],
+  "rejected": [
+   "2",
+   "14"
+  ],
+  "source": "Damage that could not be seen at delivery must be reported within 7 calendar days of delivery."
+ },
+ "f14": {
+  "kind": "sql",
+  "sql": [
+   "SELECT EXTRACT(MONTH FROM s.booked_at)::int, COUNT(*) FROM shipments s JOIN customers c USING (customer_id)\nWHERE c.cust_type<>'T' AND s.booked_at>=DATE '2026-04-01' AND s.booked_at<DATE '2026-10-01'\nAND s.weight_kg > CASE WHEN s.booked_at>=DATE '2026-07-01' THEN 25 ELSE 31.5 END GROUP BY 1"
+  ],
+  "naive_sql": "SELECT EXTRACT(MONTH FROM booked_at)::int, COUNT(*) FROM shipments WHERE booked_at>=DATE '2026-04-01' AND booked_at<DATE '2026-10-01' AND weight_kg>31.5 GROUP BY 1",
+  "source": "From 1 July 2026 a heavy is any parcel weighing more than 25 kg."
+ },
+ "f15": {
+  "kind": "text",
+  "texts": [
+   "21",
+   "twenty-one"
+  ],
+  "rejected": [
+   "30",
+   "thirty"
+  ],
+  "source": "From 1 September 2026 the claims team gives a written decision within 21 calendar days of receiving a complete file."
+ },
+ "f16": {
+  "kind": "undefined"
+ }
+}

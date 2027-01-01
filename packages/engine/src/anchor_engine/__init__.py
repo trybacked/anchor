@@ -34,7 +34,15 @@ from .errors import (
 from .llm import Models, ModelSettings, available_models
 from .ontology import Ontology, from_yaml, to_yaml
 from .pipeline import BuildOptions, BuildResult, build
-from .retrieval import Embeddings, SearchIndex
+from .retrieval import (
+    Context,
+    Embeddings,
+    Overview,
+    Passage,
+    SearchIndex,
+    look_up,
+    overview,
+)
 from .sources import DataSource, PostgresSource, ProfileOptions, SqliteSource, connect
 
 __all__ = [
@@ -44,6 +52,7 @@ __all__ = [
     "BuildResult",
     "CancelledError",
     "ConfigurationError",
+    "Context",
     "DataSource",
     "DeadlineExceeded",
     "Document",
@@ -57,6 +66,8 @@ __all__ = [
     "ModelsNotConfigured",
     "Ontology",
     "OntologyError",
+    "Overview",
+    "Passage",
     "PostgresSource",
     "ProfileOptions",
     "Progress",
@@ -71,5 +82,7 @@ __all__ = [
     "build",
     "connect",
     "from_yaml",
+    "look_up",
+    "overview",
     "to_yaml",
 ]

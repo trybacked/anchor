@@ -58,6 +58,8 @@ _HELP = {
     "relationships": "List relationships between terms",
     "metrics": "List metrics and their verified SQL",
     "rules": "List business rules",
+    "overview": "Show the ontology at a glance, as an agent reads it",
+    "context": "Show what an agent needs to know for a question",
     "search": "Find the terms that match a phrase",
     "ask": "Answer a question from the published ontology",
     "stream": "Answer a question, printing progress as it happens",
@@ -128,6 +130,10 @@ def _parser() -> Parser:
         ask.add_argument("--show-sql", action="store_true", help="Include the generated SQL")
         ask.add_argument("--show-rows", action="store_true", help="Include result rows")
 
+    add("overview").add_argument("--budget", type=int, help="Longest text, in characters")
+    context = add("context")
+    context.add_argument("question")
+    context.add_argument("--budget", type=int, help="Longest text, in characters")
     search = add("search")
     search.add_argument("query")
     search.add_argument("--limit", type=int, default=50)
@@ -310,6 +316,12 @@ def _execute(client: Anchor, args: argparse.Namespace) -> int:
         return 0
     elif command == "ask":
         value = client.ask(args.question)
+    elif command == "overview":
+        print(client.overview(args.budget).text)
+        return 0
+    elif command == "context":
+        print(client.context(args.question, args.budget).text)
+        return 0
     elif command == "search":
         value = client.search(args.query, args.limit)
     elif command in _PAGED:

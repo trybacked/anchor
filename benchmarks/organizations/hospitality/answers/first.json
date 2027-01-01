@@ -1,0 +1,133 @@
+{
+ "q01": {
+  "kind": "sql",
+  "sql": [
+   "SELECT block_type, count(*) FROM maintenance_blocks WHERE from_date >= '2026-01-01' AND from_date < '2027-01-01' GROUP BY block_type"
+  ]
+ },
+ "q02": {
+  "kind": "sql",
+  "sql": [
+   "WITH sold AS (\n SELECT b.property_id, sum(GREATEST(0, LEAST(s.dep_bdate, DATE '2026-10-01') - GREATEST(s.arr_bdate, DATE '2026-07-01'))) n\n FROM stays s JOIN bookings b ON b.booking_id=s.booking_id JOIN properties p ON p.property_id=b.property_id\nJOIN guests bk ON bk.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id WHERE p.code <> 'TRN' AND bk.guest_type <> 'TST' AND rp.plan_class <> 'NRV' GROUP BY 1),\ninv AS (SELECT r.property_id, count(*)*92 cap FROM rooms r JOIN room_types t USING (room_type_id) WHERE t.category <> 'PSM' GROUP BY 1),\nooo AS (SELECT r.property_id, sum(GREATEST(0, LEAST(m.to_date, DATE '2026-10-01') - GREATEST(m.from_date, DATE '2026-07-01'))) n\n FROM maintenance_blocks m JOIN rooms r USING (room_id) WHERE m.block_type='OOO' GROUP BY 1)\nSELECT p.code, round(100.0*COALESCE(sold.n,0)/(inv.cap-COALESCE(ooo.n,0)),1)\nFROM properties p JOIN inv USING (property_id) LEFT JOIN sold USING (property_id) LEFT JOIN ooo USING (property_id) WHERE p.code <> 'TRN'"
+  ],
+  "naive_sql": "SELECT p.code, round(100.0*COALESCE(sum(GREATEST(0, LEAST(s.dep_bdate, DATE '2026-10-01') - GREATEST(s.arr_bdate, DATE '2026-07-01'))),0)\n / ((SELECT count(*) FROM rooms r2 WHERE r2.property_id=p.property_id)*92),1)\nFROM properties p JOIN rooms r ON r.property_id=p.property_id JOIN stays s ON s.room_id=r.room_id WHERE p.code <> 'TRN' GROUP BY p.property_id, p.code",
+  "source": "House occupancy is paid room nights divided by available room nights, as a percentage."
+ },
+ "q03": {
+  "kind": "sql",
+  "sql": [
+   "WITH st AS (SELECT s.stay_id, b.property_id, s.dep_bdate - s.arr_bdate n FROM stays s JOIN bookings b ON b.booking_id=s.booking_id JOIN properties p ON p.property_id=b.property_id\nJOIN guests bk ON bk.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id\n WHERE p.code <> 'TRN' AND bk.guest_type <> 'TST' AND rp.plan_class <> 'NRV' AND s.stay_status='OUT' AND s.dep_bdate BETWEEN '2026-10-01' AND '2026-12-31'),\nrev AS (SELECT stay_id, sum(net_cents) c FROM charges WHERE NOT voided AND charge_code IN ('ACC','ACCADJ') GROUP BY 1)\nSELECT p.code, round(sum(COALESCE(rev.c,0))/100.0/sum(st.n),2) FROM st JOIN properties p USING (property_id) LEFT JOIN rev USING (stay_id) GROUP BY p.code"
+  ],
+  "naive_sql": "SELECT p.code, round(sum(c.net_cents+c.vat_cents)/100.0 / NULLIF(sum(s.dep_bdate-s.arr_bdate),0),2)\nFROM charges c JOIN stays s USING (stay_id) JOIN properties p USING (property_id)\nWHERE c.charge_code='ACC' AND c.service_date BETWEEN '2026-10-01' AND '2026-12-31' AND p.code<>'TRN' GROUP BY p.code",
+  "source": "Achieved rate is our version of the average daily rate. It is net accommodation revenue (ACC plus ACCADJ, excluding VAT, excluding voided lines) of the stays that departed in the period, divided by the paid room nights of those same stays."
+ },
+ "q04": {
+  "kind": "sql",
+  "sql": [
+   "SELECT c.code, round(100.0*count(*) FILTER (WHERE b.status='CX')/count(*),1)\nFROM bookings b JOIN channels c USING (channel_id) JOIN properties p USING (property_id) JOIN guests bk ON bk.guest_id=b.guest_id\nWHERE p.code<>'TRN' AND bk.guest_type<>'TST' AND b.status<>'XD' AND b.arrival_date BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY c.code"
+  ],
+  "naive_sql": "SELECT c.code, round(100.0*count(*) FILTER (WHERE b.status IN ('CX','NS'))/count(*),1)\nFROM bookings b JOIN channels c USING (channel_id) WHERE b.arrival_date BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY c.code",
+  "source": "Cancellation rate is the number of cancelled bookings divided by all bookings with an arrival date in the period, as a percentage. No-shows are not cancellations: they stay in the denominator and are not in the numerator."
+ },
+ "q05": {
+  "kind": "sql",
+  "sql": [
+   "SELECT EXTRACT(quarter FROM s.dep_bdate)::int, round(100.0*sum(CASE WHEN c.code IN ('WEB','PHN','EML','WLK') THEN s.dep_bdate-s.arr_bdate ELSE 0 END)/sum(s.dep_bdate-s.arr_bdate),1)\nFROM stays s JOIN bookings b ON b.booking_id=s.booking_id JOIN properties p ON p.property_id=b.property_id\nJOIN guests bk ON bk.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN channels c ON c.channel_id=b.channel_id\nWHERE p.code <> 'TRN' AND bk.guest_type <> 'TST' AND rp.plan_class<>'NRV' AND s.stay_status='OUT' AND s.dep_bdate BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1"
+  ],
+  "naive_sql": "SELECT EXTRACT(quarter FROM b.arrival_date)::int, round(100.0*count(*) FILTER (WHERE c.channel_group='DIRECT')/count(*),1)\nFROM bookings b JOIN channels c USING (channel_id) WHERE b.arrival_date BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1",
+  "source": "Direct share is the percentage of paid room nights, on stays departing in the period, whose booking came through the website, the telephone, an email enquiry or a walk-in (channel codes WEB, PHN, EML, WLK)."
+ },
+ "q06": {
+  "kind": "sql",
+  "sql": [
+   "SELECT c.code, count(*) FROM bookings b JOIN channels c USING (channel_id) WHERE c.code IN ('BKG','EXP') AND b.status NOT IN ('CX','XD')\nAND b.booked_at >= '2026-01-01' AND b.booked_at < '2027-01-01' GROUP BY c.code"
+  ],
+  "source": "**The big two**: the two large online travel agencies we work with, Booking.com (channel code BKG) and Expedia Group (channel code EXP)."
+ },
+ "q07": {
+  "kind": "sql",
+  "sql": [
+   "SELECT count(*) FROM stays s JOIN bookings b ON b.booking_id=s.booking_id JOIN properties p ON p.property_id=b.property_id\nJOIN guests bk ON bk.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN stay_guests sg ON sg.stay_id=s.stay_id AND sg.role='L' JOIN guests g ON g.guest_id=sg.guest_id\nWHERE p.code <> 'TRN' AND bk.guest_type <> 'TST' AND g.lantern_tier IN ('K','F') AND s.stay_status='OUT' AND s.dep_bdate BETWEEN '2026-01-01' AND '2026-12-31'"
+  ],
+  "source": "**Inner circle**: Lantern members at Keeper or Flame tier. Spark members are not inner circle."
+ },
+ "q08": {
+  "kind": "sql",
+  "sql": [
+   "SELECT t.category, sum(s.dep_bdate-s.arr_bdate) FROM stays s JOIN bookings b ON b.booking_id=s.booking_id JOIN properties p ON p.property_id=b.property_id\nJOIN guests bk ON bk.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN rooms r ON r.room_id=s.room_id JOIN room_types t ON t.room_type_id=r.room_type_id\nWHERE p.code <> 'TRN' AND bk.guest_type <> 'TST' AND s.stay_status='OUT' AND s.dep_bdate BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY t.category"
+  ],
+  "naive_sql": "SELECT t.category, sum(s.dep_bdate-s.arr_bdate) FROM stays s JOIN bookings b USING (booking_id) JOIN room_types t ON t.room_type_id=b.room_type_id\nWHERE s.stay_status='OUT' AND s.dep_bdate BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY t.category",
+  "source": "Where a guest slept is the room assigned on the stay, and the category of that room is the category they slept in."
+ },
+ "q09": {
+  "kind": "sql",
+  "sql": [
+   "SELECT g.country_code, sum(s.dep_bdate-s.arr_bdate) n FROM stays s JOIN bookings b ON b.booking_id=s.booking_id JOIN properties p ON p.property_id=b.property_id\nJOIN guests bk ON bk.guest_id=b.guest_id JOIN rate_plans rp ON rp.rate_plan_id=b.rate_plan_id JOIN stay_guests sg ON sg.stay_id=s.stay_id AND sg.role='L' JOIN guests g ON g.guest_id=sg.guest_id\nWHERE p.code <> 'TRN' AND bk.guest_type <> 'TST' AND rp.plan_class<>'NRV' AND s.stay_status='OUT' AND s.dep_bdate BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 2 DESC LIMIT 5"
+  ],
+  "naive_sql": "SELECT g.country_code, sum(s.dep_bdate-s.arr_bdate) n FROM stays s JOIN bookings b USING (booking_id) JOIN guests g ON g.guest_id=b.guest_id\nWHERE s.stay_status='OUT' AND s.dep_bdate BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY 2 DESC LIMIT 5",
+  "source": "The source market of a stay is the country of its lead guest, not of whoever made the booking"
+ },
+ "q10": {
+  "kind": "text",
+  "texts": [
+   "Group Technical Manager",
+   "the Group Technical Manager"
+  ],
+  "rejected": [
+   "Hotel General Manager",
+   "Duty Manager",
+   "Director of Operations"
+  ],
+  "source": "Out of order for more than 3 nights: the Group Technical Manager approves"
+ },
+ "q11": {
+  "kind": "text",
+  "texts": [
+   "7",
+   "7 days",
+   "seven days"
+  ],
+  "rejected": [
+   "2",
+   "14",
+   "30"
+  ],
+  "source": "the hotel must send Finance the registration card, the signed folio and any correspondence within 7 days of being asked."
+ },
+ "q12": {
+  "kind": "sql",
+  "sql": [
+   "SELECT p.code, count(*) FROM bookings b JOIN properties p USING (property_id) JOIN guests bk ON bk.guest_id=b.guest_id\nWHERE p.code<>'TRN' AND bk.guest_type<>'TST' AND b.status='CX' AND b.arrival_date BETWEEN '2026-04-01' AND '2026-12-31'\nAND b.arrival_date - b.cancelled_at::date <= 3 GROUP BY p.code"
+  ],
+  "naive_sql": "SELECT p.code, count(*) FROM bookings b JOIN properties p USING (property_id)\nWHERE b.status='CX' AND b.arrival_date BETWEEN '2026-04-01' AND '2026-12-31' AND b.arrival_date - b.cancelled_at::date <= 1 GROUP BY p.code",
+  "source": "With effect from 1 March 2026, a late cancellation is a booking cancelled 3 days or less before the arrival date, counted in calendar days."
+ },
+ "q13": {
+  "kind": "text",
+  "texts": [
+   "100",
+   "EUR 100",
+   "100 euros"
+  ],
+  "rejected": [
+   "150",
+   "EUR 150"
+  ],
+  "source": "With effect from 1 July 2026, a Duty Manager may approve a goodwill refund of up to EUR 100 per stay."
+ },
+ "q14": {
+  "kind": "sql",
+  "sql": [
+   "SELECT code, commission_pct FROM channels ORDER BY commission_pct DESC LIMIT 1"
+  ]
+ },
+ "q15": {
+  "kind": "sql",
+  "sql": [
+   "SELECT charge_code, count(*) FROM charges WHERE voided GROUP BY charge_code"
+  ]
+ },
+ "q16": {
+  "kind": "undefined"
+ }
+}

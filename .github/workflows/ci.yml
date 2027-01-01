@@ -69,6 +69,26 @@ jobs:
       - name: Tests
         run: uv run pytest -q -rs
 
+  bench:
+    name: Evidence (benchmarks)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: benchmarks
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run --frozen mypy
+      - run: uv run --frozen pytest -q -rs
+      # What the documents claim is what the recorded answers give, with the engine of today.
+      - run: uv run --frozen anchor-bench score
+      - run: uv run --frozen anchor-bench rebuild
+
   container:
     name: Container image and Compose
     runs-on: ubuntu-latest

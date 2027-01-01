@@ -1,0 +1,38 @@
+[
+ {
+  "companies": 8,
+  "entries": 4481,
+  "questions": 244,
+  "complete": 230,
+  "pieces": 940,
+  "found": 919,
+  "characters": 5793.131147540984,
+  "longest": 7788,
+  "median_ms": 5.976175499995406,
+  "slow_ms": 7.4160859999210516
+ },
+ {
+  "companies": 40,
+  "entries": 22385,
+  "questions": 244,
+  "complete": 231,
+  "pieces": 940,
+  "found": 920,
+  "characters": 5797.774590163935,
+  "longest": 7734,
+  "median_ms": 7.82262449990867,
+  "slow_ms": 10.310038999932658
+ },
+ {
+  "companies": 200,
+  "entries": 111905,
+  "questions": 244,
+  "complete": 231,
+  "pieces": 940,
+  "found": 920,
+  "characters": 5793.848360655737,
+  "longest": 7734,
+  "median_ms": 18.773833000068407,
+  "slow_ms": 28.499153999973714
+ }
+]

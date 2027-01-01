@@ -29,6 +29,7 @@ def issues(ontology: Ontology) -> list[str]:
     foreign_keys = {fk.id for fk in catalog.foreign_keys}
 
     found += _duplicates("source", (s.id for s in ontology.sources))
+    found += _duplicates("domain", (d.id for d in ontology.domains))
     found += _duplicates("table", (t.id for t in catalog.tables))
     found += _duplicates("foreign key", (fk.id for fk in catalog.foreign_keys))
     found += _duplicates("term", (t.id for t in ontology.terms))
@@ -43,6 +44,20 @@ def issues(ontology: Ontology) -> list[str]:
                 found.append(f"{owner} cites unknown source {item.source}")
             if not item.quote.strip():
                 found.append(f"{owner} has evidence without a quote")
+
+    domains = {domain.id for domain in ontology.domains}
+    for domain in ontology.domains:
+        for document in domain.documents:
+            if document not in sources:
+                found.append(f"domain {domain.id} lists unknown document {document}")
+    for kind, owned in (
+        ("term", ontology.terms),
+        ("metric", ontology.metrics),
+        ("rule", ontology.rules),
+    ):
+        for item in owned:
+            if item.domain is not None and item.domain not in domains:
+                found.append(f"{kind} {item.id} belongs to unknown domain {item.domain}")
 
     for table in catalog.tables:
         if table.source not in sources:
@@ -103,7 +118,10 @@ def issues(ontology: Ontology) -> list[str]:
                 found.append(f"metric {metric.id} reads unknown table {table_id}")
         evidence(f"metric {metric.id}", metric.evidence)
 
+    rules = {rule.id for rule in ontology.rules}
     for rule in ontology.rules:
+        if rule.superseded_by is not None and rule.superseded_by not in rules - {rule.id}:
+            found.append(f"rule {rule.id} is replaced by unknown rule {rule.superseded_by}")
         if not rule.statement.strip():
             found.append(f"rule {rule.id} has no statement")
         for term_id in rule.terms:

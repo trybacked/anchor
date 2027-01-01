@@ -34,6 +34,7 @@ class RelationOut(BaseModel):
 
 class MetricOut(BaseModel):
     name: str
+    synonyms: list[str] = Field(description="Acronym, full name or other names it goes by.")
     definition: str
     formula: str = Field(description="The calculation in the document's own words.")
     unit: str = Field(description="Unit or currency, or an empty string.")
@@ -41,7 +42,13 @@ class MetricOut(BaseModel):
 
 
 class RuleOut(BaseModel):
-    statement: str = Field(description="One self-contained business rule.")
+    statement: str = Field(
+        description="One self-contained sentence: who, what, the limit, and from when if stated."
+    )
+    applies: Literal["always", "on_topic"] = Field(
+        description="always: every figure about this data must respect it, even when a question "
+        "does not mention it. on_topic: it matters only when a question is about it."
+    )
     concepts: list[str] = Field(description="Names of the concepts the rule constrains.")
     quote: str
 
@@ -51,6 +58,38 @@ class DocumentFindings(BaseModel):
     relationships: list[RelationOut]
     metrics: list[MetricOut]
     rules: list[RuleOut]
+
+
+class DomainOut(BaseModel):
+    name: str = Field(description="The full name of the part.")
+    aliases: list[str] = Field(description="Shorter names people use for it.")
+    schemas: list[str] = Field(description="Database schemas with its data, copied exactly.")
+    documents: list[str] = Field(description="Numbers of its documents.")
+
+
+class Domains(BaseModel):
+    domains: list[DomainOut]
+
+
+class MeaningOut(BaseModel):
+    group: int = Field(description="The number of the group.")
+    name: str
+    statements: list[str] = Field(description="Ids of the statements about this meaning.")
+    definition: str = Field(description="What holds today, complete on its own.")
+    formula: str = Field(description="The calculation that holds today, or an empty string.")
+
+
+class Meanings(BaseModel):
+    meanings: list[MeaningOut]
+
+
+class ReplacementOut(BaseModel):
+    older: str = Field(description="Id of the rule that no longer holds.")
+    newer: str = Field(description="Id of the rule that replaces it.")
+
+
+class Replacements(BaseModel):
+    replacements: list[ReplacementOut]
 
 
 class SynonymGroup(BaseModel):
@@ -161,8 +200,12 @@ Task: read one passage of a business document and extract what it defines.
 measures, attributes). Skip terms that are only mentioned.
 - relationships: how two concepts relate, when the passage says so.
 - metrics: named measures or KPIs with their calculation, when the passage gives one.
-- rules: constraints, exclusions and policies that decide how data must be read \
-(for example what counts, what is excluded, when a status applies).
+- rules: what someone must know to work correctly here. How data must be read (what counts, \
+what is excluded, which column or table to use, what a code means), and how the organization \
+works (limits, deadlines, who owns, leads, approves or maintains what). Name the people, \
+teams, amounts and dates. When the passage changes or replaces an earlier rule, say so and \
+from when. Mark as always the few rules that every figure must respect although no question \
+will mention them, such as test records that never count; name the column or code they turn on.
 
 Every item needs a quote: a contiguous passage of at most 240 characters copied character \
 for character from the text. Items whose quote is not found in the text are discarded, so \
@@ -174,10 +217,32 @@ Task: read the attached document and extract what it defines.
 - concepts: business terms the document defines or clearly explains.
 - relationships: how two concepts relate, when the document says so.
 - metrics: named measures or KPIs with their calculation.
-- rules: constraints, exclusions and policies that decide how data must be read.
+- rules: what someone must know to work correctly here: how data must be read, limits, \
+deadlines, and who owns, leads, approves or maintains what, with names, amounts and dates. \
+Mark as always the few that every figure must respect although no question will mention them.
 
 Every item needs a quote: a short passage copied exactly as written in the document. \
 Return empty lists when the document defines nothing."""
+
+DOMAINS = """\
+Task: find out whether one vocabulary holds for the whole organization.
+
+In a group of companies, or in one with autonomous divisions or countries, the same word \
+can mean different things depending on who says it. You see the database schemas with their \
+tables, and the documents. Return one entry for each part of the organization that keeps \
+definitions, rules or data of its own, with the schemas and documents that belong to it \
+alone. A schema is often named after a trade and the part after a brand: match them by what \
+the tables and documents are about. Leave out documents and schemas that speak for everyone.
+
+Departments, teams, topics and subject areas of one company share a vocabulary: they are \
+not parts. A single company has no parts, and an empty list is the usual answer."""
+
+DOMAIN_DOCUMENTS = """\
+Task: say which part of the organization each document speaks for.
+
+You see the parts and how each document begins. Return one entry for each part that has \
+documents here, with its name copied exactly, the numbers of those documents, and empty \
+lists for the rest. Leave out documents that speak for the whole organization."""
 
 CONSOLIDATE = """\
 Task: find names in a glossary that mean the same business concept, so duplicates can be \
@@ -187,6 +252,32 @@ Group names only when they are true synonyms or spelling variants of one concept
 but different concepts (for example an order and an order line, or gross and net revenue) \
 must stay separate. List only groups with two or more names, copy names exactly, and \
 choose as canonical the name the business most plainly uses."""
+
+SETTLE = """\
+Task: settle what a name means when several documents define it.
+
+Each group lists what different documents say about one name. Every statement has an id, \
+the document it comes from and its words. Return one entry for each distinct meaning:
+
+- statements: the ids of the statements about that meaning.
+- name: the name itself when the group has one meaning. When different parts of the \
+organization use one name for different things, return one entry for each and qualify the \
+name with where it applies, for example "Conversion (web shop)" and "Conversion (call center)".
+- definition: what holds today, complete on its own. When a newer document changes an \
+older one, apply the change and say from when it holds. Use only the statements.
+- formula: the calculation that holds today in the documents' own words, when they give one.
+
+Different wording of the same thing is one meaning."""
+
+IN_FORCE = """\
+Task: find rules and definitions that a newer document replaces.
+
+Each block lists statements about similar matters, with the document each comes from. \
+Return a pair for every statement that no longer holds as written because another one \
+replaces or changes it. Only when the text shows it: a date, "from", "no longer", "instead \
+of", "replaces", a later version of the same policy. Statements that merely differ, that \
+say the same thing, or that apply to different cases are not a replacement. Return an empty \
+list when nothing was replaced."""
 
 TABLE = """\
 Task: explain one database table in business language.
@@ -220,8 +311,11 @@ Write each metric as one {dialect} SELECT statement that returns a single row wi
 numeric column named value.
 
 - First implement the documented metrics, exactly as the documents define them: apply every \
-stated exclusion and rule. Set document_metric to the documented name.
-- Then add other metrics that are clearly meaningful for this business, up to {limit} in total.
+stated exclusion and rule, and no exclusion that the documents state only for something \
+else. Never add a conversion, a filter or an assumption that nobody wrote: when the data \
+seems to need one (mixed units or currencies), compute what is written and say so in the \
+description. Set document_metric to the documented name.
+- Then add at most {limit} others that are clearly meaningful for this business.
 - Use only the listed tables and columns, always schema-qualified.
 - Join only along the listed relationships. When a row can match several rows in more than \
 one child table, aggregate each child before joining so that no amount is counted twice.

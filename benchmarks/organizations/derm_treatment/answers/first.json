@@ -1,0 +1,114 @@
+{
+ "q01": {
+  "kind": "sql",
+  "sql": [
+   "WITH doctor_treatment AS (SELECT d.doc_id, d.loc_state FROM doctors d JOIN treatments t ON d.doc_id = t.doc_id JOIN drugs dr ON t.drug_id = dr.drug_id WHERE dr.drug_type = 'biologic') SELECT DISTINCT loc_state FROM doctor_treatment"
+  ],
+  "source": "To identify doctors who have prescribed a certain drug type and their respective states, first join doctors with treatments on doc_id, then filter by the drug type."
+ },
+ "q02": {
+  "kind": "sql",
+  "sql": [
+   "WITH patient_treatment AS (SELECT p.patient_id, p.weight_kg FROM patients p JOIN treatments t ON p.patient_id = t.patient_id WHERE t.drug_id = (SELECT drug_id FROM drugs WHERE drug_name = 'Drugalin')) SELECT AVG(weight_kg) FROM patient_treatment",
+   "SELECT AVG(weight_kg) FROM patients WHERE patient_id IN (SELECT patient_id FROM treatments JOIN drugs USING (drug_id) WHERE drug_name = 'Drugalin')"
+  ],
+  "source": "To find the average weight of patients treated with a specific drug, first join patients with treatments on patient_id, then filter by the drug name."
+ },
+ "q03": {
+  "kind": "sql",
+  "sql": [
+   "SELECT a.description, a.treatment_id, d.drug_id, d.drug_name FROM adverse_events a JOIN treatments t ON a.treatment_id = t.treatment_id JOIN drugs d ON t.drug_id = d.drug_id WHERE d.drug_type = 'topical'"
+  ],
+  "source": "To get adverse events reported for treatments involving certain drugs, first join treatments with adverse_events on treatment_id, then join with drugs on drug_id to filter on the specific drug(s)."
+ },
+ "q04": {
+  "kind": "sql",
+  "sql": [
+   "WITH patient_diagnosis_treatment AS (SELECT p.patient_id FROM patients p JOIN treatments t ON p.patient_id = t.patient_id JOIN diagnoses d ON t.diag_id = d.diag_id JOIN drugs dr ON t.drug_id = dr.drug_id WHERE d.diag_name = 'Psoriasis vulgaris' AND dr.drug_type = 'biologic') SELECT COUNT(DISTINCT patient_id) FROM patient_diagnosis_treatment"
+  ],
+  "source": "To find the number of patients who have been diagnosed with a specific type of psoriasis and treated with a biologic drug, first join patients with treatments on patient_id, then join with diagnoses on diag_id, filtering by diagnosis and drug type."
+ },
+ "q05": {
+  "kind": "sql",
+  "sql": [
+   "WITH FirstTreatment AS (SELECT p.patient_id, MIN(t.start_dt) AS first_treatment_date FROM patients p JOIN treatments t ON p.patient_id = t.patient_id GROUP BY p.patient_id), NewPatientsPerYear AS (SELECT EXTRACT(YEAR FROM first_treatment_date) AS YEAR, COUNT(patient_id) AS new_patients FROM FirstTreatment GROUP BY EXTRACT(YEAR FROM first_treatment_date)), NPI AS (SELECT YEAR, new_patients, new_patients - LAG(new_patients, 1) OVER (ORDER BY YEAR) AS npi FROM NewPatientsPerYear) SELECT YEAR, new_patients, npi FROM NPI ORDER BY YEAR"
+  ],
+  "source": "NPI (new patients increase) = the increase in number of new patients compared to the previous year. New patients are defined as patients starting their first treatment and require joining the patients table with the earliest record of each patient from the treatment table on patient_id"
+ },
+ "q06": {
+  "kind": "sql",
+  "sql": [
+   "SELECT doc_id, specialty, num_drugs, RANK() OVER (PARTITION BY specialty ORDER BY num_drugs DESC) AS SDR FROM (SELECT d.doc_id, d.specialty, COUNT(DISTINCT t.drug_id) AS num_drugs FROM doctors d LEFT JOIN treatments t ON d.doc_id = t.doc_id GROUP BY d.doc_id, d.specialty) AS sub",
+   "WITH doc_drug_counts AS (SELECT d.doc_id, d.specialty, COUNT(DISTINCT t.drug_id) AS distinct_drugs FROM doctors d JOIN treatments t ON d.doc_id = t.doc_id GROUP BY d.doc_id, d.specialty) SELECT doc_id, specialty, distinct_drugs AS number_of_distinct_drugs_prescribed, RANK() OVER (PARTITION BY specialty ORDER BY distinct_drugs DESC) AS SDR FROM doc_drug_counts",
+   "SELECT d.doc_id, d.specialty, COUNT(DISTINCT t.drug_id), DENSE_RANK() OVER (PARTITION BY d.specialty ORDER BY COUNT(DISTINCT t.drug_id) DESC) FROM doctors d LEFT JOIN treatments t ON d.doc_id = t.doc_id GROUP BY d.doc_id, d.specialty"
+  ],
+  "source": "SDR = a doctor's rank within their specialty by number of distinct drugs prescribed. Doctors prescribing more drugs will have a higher rank"
+ },
+ "q07": {
+  "kind": "sql",
+  "sql": [
+   "SELECT COUNT(t.treatment_id) FROM treatments t JOIN patients p ON t.patient_id = p.patient_id WHERE p.first_name = 'Alice' AND t.start_dt BETWEEN DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '6 months' AND DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '1 day'"
+  ],
+  "source": "Last 6 months = DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '6 months' to DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '1 day'. Always join treatments with patients before using the treatments table. If not mentioned, the patient name provided is the first name."
+ },
+ "q08": {
+  "kind": "sql",
+  "sql": [
+   "SELECT DATE_TRUNC('month', t.start_dt) AS MONTH, COUNT(DISTINCT d.diag_id) AS patient_count, COUNT(DISTINCT t.treatment_id) AS treatment_count FROM treatments t JOIN diagnoses d ON t.diag_id = d.diag_id WHERE t.start_dt >= DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '12 months' AND t.start_dt < DATE_TRUNC('month', CURRENT_DATE) GROUP BY MONTH"
+  ],
+  "source": "PMPD = per month patient diagnoses. PMTC = per month treatment count. Truncate start_dt to month for aggregation.",
+  "empty_periods": "optional"
+ },
+ "q09": {
+  "kind": "sql",
+  "sql": [
+   "SELECT DATE_TRUNC('month', t.start_dt) AS MONTH, COUNT(DISTINCT t.patient_id) AS patient_count, COUNT(DISTINCT CASE WHEN d.drug_type = 'biologic' THEN t.patient_id ELSE NULL END) AS biologic_count FROM treatments t JOIN drugs d ON t.drug_id = d.drug_id WHERE t.start_dt >= DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '3 months' AND t.start_dt < DATE_TRUNC('month', CURRENT_DATE) GROUP BY MONTH",
+   "SELECT DATE_TRUNC('month', t.start_dt)::date AS month, COUNT(DISTINCT t.patient_id) AS patient_count, COUNT(DISTINCT CASE WHEN d.drug_type = 'biologic' THEN t.patient_id ELSE NULL END) AS biologic_count FROM treatments t JOIN drugs d ON t.drug_id = d.drug_id WHERE t.start_dt >= DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '3 months' AND t.start_dt < DATE_TRUNC('month', CURRENT_DATE) GROUP BY month",
+   "SELECT TO_CHAR(DATE_TRUNC('month', t.start_dt), 'YYYY-MM') AS month, COUNT(DISTINCT t.patient_id) AS patient_count, COUNT(DISTINCT CASE WHEN d.drug_type = 'biologic' THEN t.patient_id ELSE NULL END) AS biologic_count FROM treatments t JOIN drugs d ON t.drug_id = d.drug_id WHERE t.start_dt >= DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '3 months' AND t.start_dt < DATE_TRUNC('month', CURRENT_DATE) GROUP BY month"
+  ],
+  "source": "Biologic drugs have drug_type = 'biologic'. Truncate start_dt to month for aggregation.",
+  "empty_periods": "optional"
+ },
+ "q11": {
+  "kind": "sql",
+  "sql": [
+   "SELECT COUNT(*) FROM patients WHERE email LIKE '%@gmail.com' OR email LIKE '%@yahoo.com'"
+  ],
+  "source": "Patients with gmail or yahoo email addresses"
+ },
+ "q12": {
+  "kind": "sql",
+  "sql": [
+   "SELECT first_name, last_name, specialty FROM doctors WHERE first_name ILIKE 'J%' OR last_name ILIKE '%son%'"
+  ],
+  "source": "Doctors whose first name starts with 'J' or last name contains 'son', case-insensitive"
+ },
+ "q13": {
+  "kind": "sql",
+  "sql": [
+   "SELECT COUNT(patient_id) AS pic FROM patients WHERE gender = 'Female' AND ins_type = 'private'"
+  ],
+  "source": "PIC = private insured patient count"
+ },
+ "q14": {
+  "kind": "sql",
+  "sql": [
+   "SELECT AVG(weight_kg) AS caw FROM patients WHERE gender = 'Male'"
+  ],
+  "source": "CAW = cohort average weight in kilograms"
+ },
+ "q15": {
+  "kind": "sql",
+  "sql": [
+   "SELECT d.drug_name, AVG(t.tot_drug_amt / NULLIF((t.end_dt - t.start_dt), 0)) AS ddd FROM treatments t JOIN drugs d ON t.drug_id = d.drug_id WHERE t.end_dt IS NOT NULL GROUP BY d.drug_name"
+  ],
+  "source": "DDD (defined daily dose) = total drug amount consumed during one treatment / total days of treatment (end - start date in days), where end date is not null"
+ },
+ "q16": {
+  "kind": "sql",
+  "sql": [
+   "SELECT (AVG(day100_pasi_score) - AVG(day7_pasi_score)) / AVG(day7_pasi_score) * 100 AS d7d100pir FROM outcomes WHERE day7_pasi_score IS NOT NULL AND day100_pasi_score IS NOT NULL"
+  ],
+  "source": "D7D100PIR (day 7 to day 100 PASI improvement rate) = (avg PASI score on day 100 - avg PASI score on day 7) / avg PASI score on day 7 * 100. This should only include patients who have non-null PASI scores for both timepoints."
+ }
+}

@@ -17,11 +17,28 @@ The **semantic layer** says what the data means:
 | **Relationship** | How two terms relate, with the keys that realize it. | *Order is placed by Customer*, many to one. |
 | **Metric** | A named measure: a formula, and SQL when it can be computed. | *Net revenue*. |
 | **Rule** | A statement the business holds true. | *Only completed orders count toward revenue.* |
+| **Domain** | A part of the organization with a vocabulary of its own. | *Kestrand*, one company of a group. |
 | **Evidence** | The verbatim passage of a document that supports any of the above. | Page 1 of the revenue policy. |
 
 Every reference in the document is an identifier that is checked before publishing, so a
 published ontology is always internally consistent. The full format is in
 [ontology-format.md](ontology-format.md).
+
+### Rules: what always holds, and what changed
+
+Some rules hold for every figure although no question ever mentions them: *test customers never
+count*. They are marked `always` and travel with every look-up about their data.
+
+When a newer document changes an older rule, both stay: the older one points to the newer
+(`superseded_by`), and neither is ever shown without the other.
+
+### Domains: one word, two meanings
+
+In a group of companies *active customer* can mean a purchase in 90 days for one and in a year
+for another. When the documents and schemas show such parts, Anchor finds them during the build
+and keeps their definitions apart: a question that names a part is answered from that part only,
+and a question that names none is told that there are several meanings. An organization with one
+vocabulary has no domains.
 
 ## Where meaning comes from
 
@@ -76,6 +93,26 @@ review what a rebuild changed before agents rely on it.
 
 Build once during setup and again when the schema or the documents change. Do not build before
 each question.
+
+## What an agent reads
+
+An agent that reasons and writes SQL by itself needs knowledge, not answers. Two operations give
+it exactly that, as short texts and without calling a model:
+
+- **Overview**, read once at the start. A small ontology comes whole. A large one comes as a map:
+  its parts, the official measures and the terms defined.
+- **Context**, read for one question. It holds what the question depends on and stays about the
+  same size however large the organization is.
+
+A context starts from similar words, but what makes it complete are the links of the ontology. A
+definition brings the definitions it rests on; a measure brings its tables and the rules that
+speak of it; a table brings the ones it joins; rules that always hold come along. Every entry
+names its document. Words that are defined nowhere are listed, so that an agent can say so
+instead of guessing.
+
+This is what makes an ontology *shared*: agents with different models, prompts and owners read
+the same definitions, and one rebuild updates all of them. [The evidence](../benchmarks/README.md)
+says when that is worth it and when a document pasted into the prompt does the same.
 
 ## Search and answers
 

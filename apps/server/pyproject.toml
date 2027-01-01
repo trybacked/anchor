@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "anchor-engine[pdf,postgres]==1.0.0rc2",
+    "anchor-engine[pdf,postgres,vectors]==1.0.0rc2",
     "cryptography>=43",
     "fastapi>=0.115,<1",
     "psycopg[binary,pool]>=3.2,<4",

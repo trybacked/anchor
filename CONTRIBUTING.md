@@ -38,13 +38,18 @@ uv run pytest -q
 uv run anchor-server openapi --check docs/openapi.json
 ```
 
-CI runs the same commands.
+CI runs the same commands, and `make bench`.
 
 - **A test for every behavior change.** Tests live in `tests/<package>/` and read like
   specifications: name what must hold.
 - **The API contract.** When routes or wire models change, regenerate it with
   `make openapi`, update both SDKs and `tests/sdk/test_gateway.py`, which asserts that Python and
   TypeScript put identical requests on the wire.
+- **The prompts of the build.** `benchmarks/` stores the replies of a model to every request of
+  five builds. A change to a prompt, to the order of the material or to the documents changes the
+  requests, and `anchor-bench rebuild` then reports requests without a reply. That is expected
+  after a deliberate change: say in the pull request that the published numbers describe the
+  previous version until somebody repeats the runs.
 - **Documentation samples run.** Blocks fenced as `python` in `README.md`, `docs/python.md`,
   `docs/cloud.md` and `packages/python/README.md` are executed against a loopback fixture: keep
   exactly one per page. Blocks fenced as `ts` in the README, `docs/typescript.md`, `docs/cloud.md`

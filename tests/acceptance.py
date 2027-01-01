@@ -74,7 +74,7 @@ def checks(
             embedder=models.embedder,
         )
         numbers = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", reply.answer.replace(",", ""))}
-        numbers |= {float(c) for row in reply.rows for c in row if _number(c)}
+        numbers |= {float(c) for row in reply.rows for c in row.values() if _number(c)}
         assert EXPECTED in numbers, f"expected {EXPECTED} in the answer"
         return f"answered {EXPECTED} with {'SQL' if reply.sql else 'definitions only'}"
 

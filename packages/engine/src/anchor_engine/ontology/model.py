@@ -8,6 +8,10 @@ An ontology has two layers:
   data means. It is written by a model or by deterministic heuristics and may be
   grounded in documents through :class:`Evidence`.
 
+An organization can be made of parts that use the same word for different things: the
+companies of a group, autonomous divisions, countries. Each is a :class:`Domain`, and what
+only holds there says so. An organization with one vocabulary has no domains.
+
 Every cross reference is an identifier that :mod:`anchor_engine.ontology.validation`
 can check, so a published document is always internally consistent.
 """
@@ -111,6 +115,18 @@ class SourceInfo(Node):
     pages: int | None = None
 
 
+class Domain(Node):
+    """A part of the organization that keeps a vocabulary of its own."""
+
+    id: str
+    name: str
+    # Shorter names people use for it.
+    aliases: list[str] = Field(default_factory=list)
+    # Database schemas that hold its data, and documents that speak only for it.
+    schemas: list[str] = Field(default_factory=list)
+    documents: list[str] = Field(default_factory=list)
+
+
 class Attribute(Node):
     id: str
     name: str
@@ -129,6 +145,8 @@ class Term(Node):
     synonyms: list[str] = Field(default_factory=list)
     tables: list[str] = Field(default_factory=list)
     attributes: list[Attribute] = Field(default_factory=list)
+    # Where the meaning holds. ``None`` is the whole organization.
+    domain: str | None = None
     evidence: list[Evidence] = Field(default_factory=list)
     origin: Origin = "schema"
 
@@ -150,6 +168,8 @@ class Relationship(Node):
 class Metric(Node):
     id: str
     name: str
+    # Acronyms and other names it goes by.
+    synonyms: list[str] = Field(default_factory=list)
     description: str = ""
     term: str | None = None
     # How the business states the calculation, usually taken from a document.
@@ -158,6 +178,7 @@ class Metric(Node):
     sql: str | None = None
     tables: list[str] = Field(default_factory=list)
     unit: str | None = None
+    domain: str | None = None
     # True only when the SQL compiled against the source during validation.
     verified: bool = False
     evidence: list[Evidence] = Field(default_factory=list)
@@ -168,7 +189,13 @@ class Rule(Node):
     id: str
     statement: str
     terms: list[str] = Field(default_factory=list)
+    domain: str | None = None
+    # Holds for every figure about its data, even when a question does not mention it:
+    # test records that never count, for example.
+    always: bool = False
     evidence: list[Evidence] = Field(default_factory=list)
+    # The rule that replaces this one, when a newer document says so.
+    superseded_by: str | None = None
 
 
 class ModelRef(Node):
@@ -189,6 +216,7 @@ class Ontology(Node):
     generated_at: str
     generator: Generator
     sources: list[SourceInfo] = Field(default_factory=list)
+    domains: list[Domain] = Field(default_factory=list)
     catalog: Catalog = Field(default_factory=Catalog)
     terms: list[Term] = Field(default_factory=list)
     relationships: list[Relationship] = Field(default_factory=list)
@@ -200,6 +228,14 @@ class Ontology(Node):
 
     def metric(self, id: str) -> Metric | None:
         return next((m for m in self.metrics if m.id == id), None)
+
+    def domain(self, id: str | None) -> Domain | None:
+        return next((d for d in self.domains if d.id == id), None)
+
+    def domain_of(self, table: str) -> str | None:
+        """The domain whose schema holds a table."""
+        schema = table.rpartition(".")[0]
+        return next((d.id for d in self.domains if schema in d.schemas), None)
 
     def database(self) -> SourceInfo | None:
         return next((s for s in self.sources if s.kind == "database"), None)

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "f01",
+  "text": "How many Booking.com bookings were made during the first quarter of 2026, counting every one whatever happened to it afterwards? Give the single number.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f02",
+  "text": "How many no-shows did each cluster have among bookings due to arrive in 2026? Return the cluster code and the count.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f03",
+  "text": "What was house occupancy at each Alpine cluster hotel in the first quarter of 2026? Return the hotel code and the percentage to one decimal.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f04",
+  "text": "What was our achieved rate in each cluster for the second quarter of 2026? Return the cluster code and the amount in euros to two decimals.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f05",
+  "text": "What was the cancellation rate in each cluster for the first half of 2026? Return the cluster code and the percentage to one decimal.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f06",
+  "text": "What was direct share in each cluster for the third quarter of 2026? Return the cluster code and the percentage to one decimal.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f07",
+  "text": "What were our top two source markets for summer 2026, meaning June through August? Return the country code and the figure they are ranked on.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f08",
+  "text": "How many bookings for arrival in 2026 were made in the name of an inner circle member, in each cluster? Count them whatever their outcome, and return the cluster code and the count.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f09",
+  "text": "Of all bookings made during 2026, whatever their outcome, what percentage came through the big two in each cluster? Return the cluster code and the percentage to one decimal.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f10",
+  "text": "For stays that departed in 2026, how many nights did our guests actually sleep in a suite in each cluster? Include free nights, and return the cluster code and the number of nights.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f11",
+  "text": "How many of the bookings due to arrive in the first half of 2025 came to us by telephone, in each cluster? Count them whatever their outcome, and return the cluster code and the count.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f12",
+  "text": "A room needs to be taken out of order for five nights. Which role has to approve it?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "f13",
+  "text": "The bank has raised a chargeback and Finance has asked the hotel for the paperwork. How many days does the hotel have to send it?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "f14",
+  "text": "How many late cancellations did each cluster have for arrivals from April to September 2026? Return the cluster code and the count.",
+  "category": "superseded",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f15",
+  "text": "A guest complained about their stay this week. What is the largest goodwill refund, in euros, that a Duty Manager can approve without going to anyone else?",
+  "category": "superseded",
+  "answer_with": "text"
+ },
+ {
+  "id": "f16",
+  "text": "What was our guest recovery score for the third quarter of 2026?",
+  "category": "undefined",
+  "answer_with": "sql"
+ }
+]

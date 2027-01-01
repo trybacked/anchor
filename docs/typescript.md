@@ -47,6 +47,9 @@ if (hits.items[0]) console.log(await anchor.get(hits.items[0].id));
 for (const metric of (await anchor.metrics()).items)
   console.log(metric.name, metric.verified ? "verified SQL" : "formula only");
 
+// For an agent of yours that writes its own SQL: definitions, rules and tables, as text.
+console.log((await anchor.context("What is our net revenue?")).text);
+
 console.log((await anchor.ask("What is our net revenue?")).answer);
 for await (const event of anchor.stream("What is our net revenue?"))
   console.log(event.type === "progress" ? event.stage : event.answer);
@@ -89,6 +92,8 @@ to keep the stored one. Add `embedding: { model }` for semantic search. See [mod
 | `builds()` · `status(id)` · `cancel(id)` · `readiness()` | |
 | `ontology()` · `terms()` · `get(id)` · `relationships()` · `metrics()` · `rules()` | The published ontology. |
 | `search(query, limit?)` · `ask(question)` · `stream(question)` | |
+| `overview({ budget? })` | The ontology as `text`: whole (`complete`) when it fits, otherwise a map. What an agent reads first. |
+| `context(question, { budget? })` | What an agent needs to know for a question, as `text`, with the ids of what it contains, the `unknown` words and whether it was `truncated`. No model is called. |
 | `export(digest?)` | The YAML bytes as a `Buffer`, verified against the server's SHA-256. |
 
 List methods take `{ skip, limit }` and return `{ items, total, skip, limit }`.

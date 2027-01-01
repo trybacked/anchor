@@ -1,0 +1,3352 @@
+{
+ "alpine-cluster-q3-2026-variance-minutes.md": [
+  {
+   "kind": "rule",
+   "statement": "Electricity costs in the third quarter of 2026 were 6.8 per cent over the same quarter of 2025.",
+   "quote": "Electricity costs in the third quarter were 6.8 per cent over the same quarter of 2025",
+   "concepts": [
+    "Cluster utilities"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The tariff contract renews on 1 January 2027.",
+   "quote": "the tariff contract, which renews on 1 January 2027",
+   "concepts": [
+    "Tariff contract"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "A short note explaining any budget line more than 5 per cent away from plan.",
+   "quote": "explaining any line more than 5 per cent away from the budget",
+   "concepts": [
+    "Variance note"
+   ],
+   "name": "Variance note"
+  },
+  {
+   "kind": "rule",
+   "statement": "Annecy's seasonal costs finished 3 per cent below plan.",
+   "quote": "Annecy's seasonal costs finished 3 per cent below plan",
+   "concepts": [
+    "Annecy seasonal costs"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The insurance claim for the 2024 cellar leak has been closed.",
+   "quote": "The insurance claim for the cellar leak in 2024 has been closed",
+   "concepts": [
+    "Bolzano cellar leak"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The cluster agreed to keep the contingency line open until the end of the year.",
+   "quote": "The cluster agreed to keep the contingency line open until the end of the year",
+   "concepts": [
+    "Contingency line"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The next Alpine cluster finance meeting is on 18 January 2027.",
+   "quote": "Next meeting: 18 January 2027.",
+   "concepts": [
+    "Alpine cluster finance review"
+   ]
+  }
+ ],
+ "alpine-cluster-training-calendar-2027-q1.md": [
+  {
+   "kind": "rule",
+   "statement": "The Alpine cluster's Q1 2027 guest recognition half-day is set for Tuesday 12 January 2027 at Innsbruck Nordkette.",
+   "quote": "Innsbruck Nordkette hosts a half-day on guest recognition on Tuesday 12 January, 09:30 to 13:00.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Annecy Lakeside terrace service session needs at least six attendees.",
+   "quote": "It needs at least six attendees.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Alpine cluster training bookings close two weeks before each session.",
+   "quote": "Bookings close two weeks before each session.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Travel costs between Alpine hotels for training are agreed with the sending General Manager and are not covered by the cluster budget.",
+   "quote": "Travel costs between hotels are agreed with the sending General Manager and are not covered by the cluster budget.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "The Feather",
+   "statement": "The Alpine team's word for the quick half-hour refresher before a shift.",
+   "quote": "The Feather is the team's word for the quick half-hour refresher run before a shift.",
+   "concepts": []
+  }
+ ],
+ "alpine-property-insurance-renewal-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The broker proposed raising the standard excess from 1,000 to 2,500 euros in exchange for a lower premium.",
+   "quote": "proposed raising the standard excess from 1,000 to 2,500 euros in exchange for a lower premium",
+   "concepts": [
+    "Standard excess"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The rebuild value for Innsbruck Nordkette is 4.2 million euros.",
+   "quote": "The rebuild value for Innsbruck Nordkette is 4.2 million euros",
+   "concepts": [
+    "Rebuild value"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "The amount the hotel pays itself on each claim before the insurer pays.",
+   "quote": "the claim was settled for 14,800 euros after the excess",
+   "concepts": [
+    "Excess"
+   ],
+   "name": "Excess"
+  },
+  {
+   "kind": "rule",
+   "statement": "Bolzano Laurin Square had one water damage claim in 2024.",
+   "quote": "Bolzano Laurin Square had one water damage claim in 2024",
+   "concepts": [
+    "Bolzano Laurin Square"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Two leak sensors were installed in the Bolzano cellar in October 2024.",
+   "quote": "two sensors were installed in October 2024 and that their test log is kept in the cellar office",
+   "concepts": [
+    "Leak sensor"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The copy of the previous policy expires on 31 March 2026.",
+   "quote": "which expires on 31 March 2026",
+   "concepts": [
+    "Alpine cluster insurance"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The signed questionnaire is due on 20 February 2026.",
+   "quote": "Signed questionnaire: 20 February 2026",
+   "concepts": [
+    "Alpine cluster insurance"
+   ]
+  }
+ ],
+ "annecy-lake-view-postmortem.md": [
+  {
+   "kind": "rule",
+   "statement": "Sales were slow in the first three months of the soft launch.",
+   "quote": "11 bookings in June, 19 in July and 14 in August",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The booking page photograph showed the room with the curtains closed.",
+   "quote": "The photograph on the booking page showed the room with the curtains closed",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Changes to the package were handled by email because nobody owned it in the booking system.",
+   "quote": "Nobody owned the package in the booking system",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Boat tickets are released to the package 30 days before arrival.",
+   "quote": "Boat tickets are released to the package 30 days before arrival",
+   "concepts": [
+    "Lake-view package"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Marketing names one owner for every package before its launch date.",
+   "quote": "Marketing names one owner for every package before its launch date",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Lake-view package",
+   "statement": "A two-night superior room package facing the lake, with a boat trip and a picnic.",
+   "quote": "A two-night package in a superior room facing the lake",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The picnic supplier delivered late twice during the soft launch.",
+   "quote": "The picnic supplier delivered late twice",
+   "concepts": []
+  }
+ ],
+ "annecy-lakeside-seasonal-staffing-budget-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Overtime is not included in the seasonal staffing budget.",
+   "quote": "Overtime is not budgeted.",
+   "concepts": [
+    "Seasonal staffing budget"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Annecy season runs for 14 weeks from 15 June to 20 September 2026.",
+   "quote": "The season runs for 14 weeks from 15 June to 20 September 2026.",
+   "concepts": [
+    "Annecy season"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The seasonal rate in the plan is 13.20 euros an hour.",
+   "quote": "The seasonal rate in the plan is 13.20 euros an hour",
+   "concepts": [
+    "Seasonal rate"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "A reserve of 2,000 euros for the season, used for overtime.",
+   "quote": "funded from the hotel's contingency line, which is 2,000 euros for the season",
+   "concepts": [
+    "Contingency line"
+   ],
+   "name": "Contingency line"
+  },
+  {
+   "kind": "rule",
+   "statement": "Total seasonal staffing for Annecy Lakeside is 50,418 euros.",
+   "quote": "Total seasonal staffing: 50,418 euros.",
+   "concepts": [
+    "Seasonal staffing budget"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The plan funds six seasonal posts for 14 weeks.",
+   "quote": "The plan funds six seasonal posts for 14 weeks",
+   "concepts": [
+    "Seasonal staffing budget"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The People team has not yet confirmed whether the seasonal rate will rise in January 2026.",
+   "quote": "The People team has not yet confirmed whether the seasonal rate will rise in January 2026",
+   "concepts": [
+    "Seasonal rate"
+   ]
+  }
+ ],
+ "annecy-pre-season-briefing-checklist.md": [
+  {
+   "kind": "rule",
+   "statement": "The Annecy Lakeside pre-season briefing takes place in the week before the season opens on 1 May 2026.",
+   "quote": "This checklist is used at the staff briefing held in the week before the season opens.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each Annecy bicycle key carries a tag with its number and the name of the colleague who signed for it.",
+   "quote": "Each key has a tag with its number and the name of the colleague who signed for it.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A photo of the completed Annecy briefing checklist goes to the People team.",
+   "quote": "a photo of the completed version goes to the People team",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A colleague who misses the Annecy briefing completes it with the Duty Manager before their first shift.",
+   "quote": "completes it with the Duty Manager before their first shift",
+   "concepts": [
+    "Duty Manager"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Boat Gate",
+   "statement": "The Annecy dock access gate that must be closed after the last boat.",
+   "quote": "The Boat Gate is the dock access gate that must be closed after the last boat.",
+   "concepts": []
+  }
+ ],
+ "atlantic-cluster-project-pipeline-minutes-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The Atlantic cluster project pipeline holds seven projects.",
+   "quote": "The pipeline holds seven projects across the four Atlantic hotels.",
+   "concepts": [
+    "Project pipeline"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Atlantic cluster project commitments for 2027 total 118,000 euros excluding VAT.",
+   "quote": "The cluster's combined project commitments for 2027 are 118,000 euros excluding VAT",
+   "concepts": [
+    "Project pipeline"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "A pipeline entry that is reported every quarter rather than closed.",
+   "quote": "The group agreed to keep it, marked as a recurring item.",
+   "concepts": [
+    "Recurring item"
+   ],
+   "name": "Recurring item"
+  },
+  {
+   "kind": "rule",
+   "statement": "Each pipeline project reports a single next date instead of a range.",
+   "quote": "asked each project to report a single next date instead of a range",
+   "concepts": [
+    "Project pipeline"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Cascais bar refit is the largest project commitment at 64,000 euros.",
+   "quote": "of which the Cascais bar refit is the largest at 64,000 euros",
+   "concepts": [
+    "Cascais bar refit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Cascais bar refit is scheduled for the first quarter of 2027.",
+   "quote": "Cascais Bay: bar refit, scheduled for the first quarter of 2027.",
+   "concepts": [
+    "Cascais bar refit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each project plan will name its risks and weather dependency.",
+   "quote": "each project plan will name the risks and the weather dependency explicitly",
+   "concepts": [
+    "Project plan"
+   ]
+  }
+ ],
+ "bilbao-arenal-lease-renewal-notes.md": [
+  {
+   "kind": "rule",
+   "statement": "The increase in rent indexation is capped at three percent.",
+   "quote": "the increase is capped at three percent",
+   "concepts": [
+    "Rent indexation cap"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The current lease term ends on 31 May 2027.",
+   "quote": "The current term ends on 31 May 2027",
+   "concepts": [
+    "Bilbao Arenal lease"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "The second-floor meeting space at Bilbao Arenal.",
+   "quote": "the Arenal annex on the second floor, which is used for meetings",
+   "concepts": [
+    "Arenal annex"
+   ],
+   "name": "Arenal annex"
+  },
+  {
+   "kind": "rule",
+   "statement": "30 November 2026 is the last day for notice on the lease.",
+   "quote": "That makes 30 November 2026 the last day for notice.",
+   "concepts": [
+    "Bilbao Arenal lease"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The base rent is 212,000 euros a year, paid monthly.",
+   "quote": "The base rent is 212,000 euros a year, paid monthly",
+   "concepts": [
+    "Bilbao Arenal lease"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The ground-floor shopfront is shared with the bakery next door.",
+   "quote": "is shared with the bakery next door",
+   "concepts": [
+    "Shopfront"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Copies of all lease correspondence go to the Lisbon legal folder.",
+   "quote": "Copies of all correspondence go to the Lisbon legal folder.",
+   "concepts": [
+    "Lisbon legal folder"
+   ]
+  }
+ ],
+ "bilbao-multilingual-desk-phrasebook.md": [
+  {
+   "kind": "definition",
+   "name": "Arenal phrase card",
+   "statement": "The laminated card by the Bilbao Arenal desk listing the top ten phrases.",
+   "quote": "The Arenal phrase card is the laminated card by the desk with the top ten phrases.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "New Bilbao Arenal desk colleagues read each phrase aloud at least three times before their first desk shift.",
+   "quote": "Read each one aloud at least three times before your first shift.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Bilbao Arenal role-plays swap roles every five minutes, using the training house set.",
+   "quote": "Swap roles every five minutes and note any phrase you found hard to say.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The buddy signs the Bilbao Arenal practice log at the end of each role-play session.",
+   "quote": "The buddy signs the practice log at the end of the session.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Gure desk",
+   "statement": "A Basque phrase meaning our desk, used at Bilbao Arenal when handing over mid-shift.",
+   "quote": "Gure desk means our desk in Basque and is used when you hand over to a colleague mid-shift.",
+   "concepts": []
+  }
+ ],
+ "bolzano-laurin-square-print-supplier-review.md": [
+  {
+   "kind": "definition",
+   "statement": "A printed sample sent for sign-off before a print run.",
+   "quote": "Every job goes through a proof that the hotel signs off by e-mail before printing.",
+   "concepts": [
+    "Proof"
+   ],
+   "name": "Proof"
+  },
+  {
+   "kind": "rule",
+   "statement": "A run of 500 double-sided menus costs 412 euros including delivery.",
+   "quote": "A run of 500 double-sided menus costs 412 euros including delivery",
+   "concepts": [
+    "Druckerei Vinschgau"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Two of the eleven print jobs in the second quarter of 2026 were delivered late.",
+   "quote": "Two of the eleven jobs in the quarter were delivered late.",
+   "concepts": [
+    "Print supplier review"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Druckerei Vinschgau price list dates from January 2025.",
+   "quote": "The current price list dates from January 2025.",
+   "concepts": [
+    "Druckerei Vinschgau"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Colour matched the proof on 46 of 48 jobs.",
+   "quote": "Colour matches the proof on 46 of 48 jobs",
+   "concepts": [
+    "Print quality"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "From July 2026 the proof goes to the person who ordered the job.",
+   "quote": "From July 2026 the proof is sent to the person who ordered the job",
+   "concepts": [
+    "Proof"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Jobs sent to the printer after Thursday noon are usually printed the following week.",
+   "quote": "Jobs sent after Thursday noon are usually printed the following week.",
+   "concepts": [
+    "Druckerei Vinschgau"
+   ]
+  }
+ ],
+ "bolzano-tablet-reset-how-to.md": [
+  {
+   "kind": "rule",
+   "statement": "Bolzano desk staff reset a check-in tablet when its arrivals list has not refreshed for more than ten minutes.",
+   "quote": "when the arrivals list has not refreshed for more than ten minutes",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Bolzano shift badges are kept in the top drawer and must never be left on the counter.",
+   "quote": "The badge is kept in the top drawer and must never be left on the counter.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A Bolzano tablet reset is noted in the tablet log book with the time and initials.",
+   "quote": "Note the reset in the tablet log book, with the time and your initials",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Bolzano tablet updates wait for approval from the Technology team, normally on a Tuesday.",
+   "quote": "leave it until the Technology team has approved it, which is normally on a Tuesday",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Long Freeze",
+   "statement": "The Bolzano name for a reset that did not work the first time, meaning the service desk should be called.",
+   "quote": "The Long Freeze is a name the team uses for a reset that did not work the first time",
+   "concepts": []
+  }
+ ],
+ "bolzano-winter-spa-weekend-plan.md": [
+  {
+   "kind": "rule",
+   "statement": "The package includes two nights, one spa treatment for each guest and a late breakfast.",
+   "quote": "one spa treatment for each guest",
+   "concepts": [
+    "Winter spa weekend"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Winter spa weekend",
+   "statement": "A two-night package with one spa treatment per guest, launched in January 2027 at Bolzano Laurin Square.",
+   "quote": "Winter spa weekend: launch plan for Bolzano Laurin Square",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The package is capped at 16 bookings for the weekend.",
+   "quote": "the package is capped at 16 bookings for the weekend",
+   "concepts": [
+    "Winter spa weekend"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Once the cap is reached, the package page shows the weekend as full.",
+   "quote": "Once the cap is reached the package page shows the weekend as full",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The package is sold on the website and at the front desk only.",
+   "quote": "The package is sold on the website and at the front desk only.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Partner agencies may sell the package from February 2027 onward.",
+   "quote": "Partner agencies may sell it from February 2027 onward",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The spa has two treatment rooms.",
+   "quote": "The spa has two treatment rooms",
+   "concepts": []
+  }
+ ],
+ "booking-form-test-log.md": [
+  {
+   "kind": "rule",
+   "statement": "Two bookings failed on the room choice page on the first day of the test at Porto Ribeira.",
+   "quote": "Two bookings failed on the room choice page",
+   "concepts": [
+    "Booking form"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Abandonment review",
+   "statement": "A hand check of 40 sessions in which a guest started but did not finish a booking.",
+   "quote": "Abandonment review by hand for 40 sessions",
+   "concepts": [
+    "Booking form"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Guests on mobile were more likely to stop at the room choice step than guests on a laptop.",
+   "quote": "more likely to stop at the room choice step",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Four guests asked whether the best-rate message was a special offer.",
+   "quote": "asking whether the best-rate message was a special offer",
+   "concepts": [
+    "Best-rate message"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The booking form sends one confirmation email.",
+   "quote": "The form sends one confirmation email",
+   "concepts": [
+    "Booking form"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The team agreed to keep the old form for telephone bookings.",
+   "quote": "The team agreed to keep the old form for telephone bookings",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The project will not report a conversion figure before the test has run for a full quarter.",
+   "quote": "will not report a conversion figure until the test has run for a full quarter",
+   "concepts": [
+    "Booking form"
+   ]
+  }
+ ],
+ "booking-vendor-data-processing-faq-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The hotel keeps a PDF copy of each signed data processing agreement in its own admin folder.",
+   "quote": "The hotel keeps a PDF copy in its own admin folder, named with the vendor code and the year of signature.",
+   "concepts": [
+    "Data processing agreement"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Technology team in Lisbon holds the current sub-processor list for each vendor.",
+   "quote": "The Technology team in Lisbon holds the current list for each vendor.",
+   "concepts": [
+    "Sub-processor list"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "The Technology team's list of third parties that hold guest data for each vendor.",
+   "quote": "Ask them, not the vendor's account manager, because the account manager may not have the latest version.",
+   "concepts": [
+    "Sub-processor list"
+   ],
+   "name": "Sub-processor list"
+  },
+  {
+   "kind": "rule",
+   "statement": "A new addendum template from a vendor is not signed locally.",
+   "quote": "Do not sign it locally.",
+   "concepts": [
+    "Addendum template"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A vendor's data incident report is forwarded to the Technology team the same day.",
+   "quote": "Forward the report the same day to the Technology team",
+   "concepts": [
+    "Vendor data incident"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Vendor contact changes are emailed to the Technology team with the old and new contact.",
+   "quote": "Email the Technology team with the vendor name, the old and new contact, and the date the change took effect.",
+   "concepts": [
+    "Vendor contact change"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The retention period for guest data is written in each vendor addendum.",
+   "quote": "The retention period is written in each addendum.",
+   "concepts": [
+    "Retention period"
+   ]
+  }
+ ],
+ "breakfast-room-setup-bolzano.md": [
+  {
+   "kind": "rule",
+   "statement": "At Bolzano Laurin Square the breakfast set-up starts at 05:45 for a 07:00 opening.",
+   "quote": "The breakfast room opens at 07:00 and the set-up begins at 05:45",
+   "concepts": [
+    "Breakfast room"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The terrace doors at Bolzano stay closed until 08:30 unless the sun is already on the terrace.",
+   "quote": "The terrace doors stay closed until 08:30 unless the sun is on the terrace before then",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Laurin side",
+   "statement": "The Laurin side means tables 1 to 4 in the Bolzano breakfast room.",
+   "quote": "the \"Laurin side\" means tables 1 to 4",
+   "concepts": [
+    "Laurin side"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Slow table",
+   "statement": "A slow table is any breakfast table still holding plates at 09:15.",
+   "quote": "a \"slow table\" is any table that still has plates on it at 09:15",
+   "concepts": [
+    "Slow table"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Breakfast leads check the set-up at 06:30 using a torch.",
+   "quote": "Breakfast leads check the set-up at 06:30 with a torch, not the room lights",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The grey cloth leaves a film on the varnish of the breakfast tables.",
+   "quote": "The grey cloth leaves a film on the varnish",
+   "concepts": []
+  }
+ ],
+ "carpet-extractor-service-annecy.md": [
+  {
+   "kind": "definition",
+   "name": "AL-EXT-02",
+   "statement": "AL-EXT-02 is the orange carpet extractor at Annecy Lakeside, used on corridor runners, the lounge rug and stair landings.",
+   "quote": "Asset tag AL-EXT-02. This is the orange carpet extractor kept in the cupboard off the lower corridor",
+   "concepts": [
+    "Carpet extractor"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Annecy carpet extractor is serviced every 150 running hours or six months, whichever comes first.",
+   "quote": "every 150 running hours or every six months, whichever comes first",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Annecy extractor is not used on the lakeside terrace tiles.",
+   "quote": "It is not used on the lakeside terrace tiles, which are cleaned with the brush machine",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Savoie Machines replaced the worn brush roller on the Annecy extractor on 20 February 2026.",
+   "quote": "Pierre replaced it and set the roller height on the lower notch",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Electrical faults on the Annecy extractor go to the Group Technical Manager before the machine is used again.",
+   "quote": "Faults with the electrics are reported to the Group Technical Manager before the machine is used again",
+   "concepts": []
+  }
+ ],
+ "cascais-bay-booking-engine-contract-renewal.md": [
+  {
+   "kind": "rule",
+   "statement": "The annual booking engine fee is 18,400 euros excluding VAT.",
+   "quote": "The annual fee is 18,400 euros excluding VAT",
+   "concepts": [
+    "Harbourline contract"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Harbourline contract expires on 30 June 2027 unless renewed.",
+   "quote": "It expires on 30 June 2027 unless renewed.",
+   "concepts": [
+    "Harbourline contract"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The booking engine handled 9,870 Cascais Bay bookings in 2026.",
+   "quote": "In 2026 the engine handled 9,870 bookings for Cascais Bay.",
+   "concepts": [
+    "Booking engine"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Harbourline credited 1,200 euros after a database failure in March 2026.",
+   "quote": "Harbourline credited 1,200 euros against the next invoice.",
+   "concepts": [
+    "Harbourline contract"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "A third party that holds guest data on behalf of the vendor.",
+   "quote": "The updated addendum must list the sub-processors that hold data in Ireland and the United States.",
+   "concepts": [
+    "Sub-processor"
+   ],
+   "name": "Sub-processor"
+  },
+  {
+   "kind": "rule",
+   "statement": "Beatriz Lopes asked the vendor to keep the old fee if the renewal is signed before the end of March 2027.",
+   "quote": "Beatriz Lopes asked the vendor to keep the old fee if the renewal is signed before the end of March 2027",
+   "concepts": [
+    "Harbourline contract"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The engine's current service promise is 99.5 per cent availability measured monthly.",
+   "quote": "The current service promise is 99.5 per cent availability measured monthly",
+   "concepts": [
+    "Service levels"
+   ]
+  }
+ ],
+ "cascais-bay-phone-sales-training-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "Agents name one package only, the one that fits the purpose of the trip.",
+   "quote": "Name one package only, the one that fits the purpose",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Three calls a week are recorded and reviewed with the trainer.",
+   "quote": "Three calls a week are recorded with the guest's permission and reviewed with the trainer",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Call recordings are deleted after the review.",
+   "quote": "Recordings are deleted after the review",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Shoulder Break is not offered in summer.",
+   "quote": "The Shoulder Break is not offered in summer",
+   "concepts": [
+    "Shoulder Break"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Shoulder Break",
+   "statement": "The winter package with the partner boat trip on the second morning.",
+   "quote": "Shoulder Break: November to March, with the partner boat trip from Costa Sol Tours included on the second morning",
+   "concepts": [
+    "Shoulder Break"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Agents do not promise a package the guest has not asked about.",
+   "quote": "Do not promise a package the guest has not asked about",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The partner boat trip is not described as exclusive to Cascais Bay.",
+   "quote": "Do not describe the partner boat trip as exclusive to Cascais Bay",
+   "concepts": []
+  }
+ ],
+ "cascais-bay-tour-operator-minutes.md": [
+  {
+   "kind": "rule",
+   "statement": "Costa Sol Tours sends day-trip groups of 8 to 20 guests to the hotel terrace on Thursdays and Sundays.",
+   "quote": "sends day-trip groups of 8 to 20 guests to the hotel terrace on Thursdays and Sundays",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Shoulder-season package",
+   "statement": "A fixed bundle for November to March, sold to partners as a single line on their invoice.",
+   "quote": "The package is a fixed bundle, sold as one line on the partner's invoice",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Costa Sol Tours sends a draft package sheet by 13 February 2026.",
+   "quote": "Costa Sol Tours sends a draft package sheet by 13 February 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Ruben Teixeira sends the list of guest names on the morning of arrival.",
+   "quote": "Ruben Teixeira will send the list of names by email on the morning of arrival",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Exclusivity is not on offer to the partner.",
+   "quote": "exclusivity is not on offer",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The drink stays at the hotel's own menu price if the package runs.",
+   "quote": "the drink stays at the hotel's own menu price",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Cascais Bay tests the package for two Thursdays in February.",
+   "quote": "tests the package for two Thursdays in February, with 10 guests each time",
+   "concepts": []
+  }
+ ],
+ "cascais-wifi-outage-postmortem.md": [
+  {
+   "kind": "rule",
+   "statement": "The Cascais Bay guest Wi-Fi outage on 9 July 2025 followed a firmware update to the core switch.",
+   "quote": "The cause was a firmware update to the core switch in the comms cabinet on the ground floor",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Cascais Bay firmware updates on the comms cabinet now take place on Sunday at 03:00 only.",
+   "quote": "Firmware updates on the Cascais comms cabinet now take place on Sunday at 03:00 only.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Windows for Cascais network updates must be entered in the shared Technology calendar five working days ahead.",
+   "quote": "Windows must be entered in the shared Technology calendar at least five working days before the update.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The desk logged eleven complaints during the Cascais Bay outage of 9 July 2025.",
+   "quote": "The desk logged eleven complaints.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Tide",
+   "statement": "The Technology team's name for a short Wi-Fi outage at a hotel.",
+   "quote": "Tide is the team's name for a short Wi-Fi outage",
+   "concepts": []
+  }
+ ],
+ "central-cluster-rota-pattern-minutes-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The four Central cluster hotels agreed to share a relief pool for three months from 1 December 2025.",
+   "quote": "the group agreed to share the relief pool for three months from 1 December 2025",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Lyon ran a split late shift trial from January to March 2026, measured by guest questions logged at handover.",
+   "quote": "The group agreed to run the trial at Lyon only, from January to March 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Central cluster target for protected training is two hours per colleague per quarter, with summer exceptions.",
+   "quote": "The group agreed a target of two hours, with summer exceptions noted on each hotel's training plan.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each Central cluster General Manager confirms their hotel's training plan by 15 December 2025.",
+   "quote": "Each General Manager to confirm the training plan for their hotel by 15 December.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "The Split",
+   "statement": "The nickname for the Lyon split late shift trial.",
+   "quote": "The Split is the nickname for the split late shift trial.",
+   "concepts": []
+  }
+ ],
+ "cluster-waste-collection-contract-review-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The monthly waste collection fee across the four Central cluster hotels is 2,140 euros excluding VAT.",
+   "quote": "The monthly fee across the four hotels is 2,140 euros excluding VAT.",
+   "concepts": [
+    "Verdeco Recolha"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "A collection made between the scheduled ones at an additional charge.",
+   "quote": "Extra lifts charged at 38 euros each.",
+   "concepts": [
+    "Extra lift"
+   ],
+   "name": "Extra lift"
+  },
+  {
+   "kind": "rule",
+   "statement": "Verdeco missed 3 of the 52 scheduled Tuesday collections in 2025.",
+   "quote": "Verdeco missed 3 of the 52 scheduled Tuesday collections in 2025",
+   "concepts": [
+    "Verdeco Recolha"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The current waste contract term runs from 1 July 2025 to 30 June 2026.",
+   "quote": "The current term runs from 1 July 2025 to 30 June 2026",
+   "concepts": [
+    "Verdeco Recolha"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Lyon paid 912 euros in extra lifts in 2025.",
+   "quote": "In 2025 Lyon paid 912 euros in extra lifts",
+   "concepts": [
+    "Lyon waste"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A quote for a separate food waste collection is due by 30 April 2026.",
+   "quote": "Obtain Verdeco's quote for a separate food waste collection by 30 April 2026.",
+   "concepts": [
+    "Food waste collection"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Nadia Okonkwo recommends a separate food waste collection for Lyon only.",
+   "quote": "Nadia Okonkwo recommends option two for Lyon only",
+   "concepts": [
+    "Food waste collection"
+   ]
+  }
+ ],
+ "coffee-machine-descaling-utrecht.md": [
+  {
+   "kind": "rule",
+   "statement": "The breakfast room and bar coffee machines at Utrecht Canal House are descaled every second Monday.",
+   "quote": "are descaled every second Monday",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The bottle marked CLEANER is used only for the steam wands on Utrecht coffee machines.",
+   "quote": "Never use the bottle marked CLEANER, which is for the steam wands only",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Descaling at Utrecht starts from the machine menu, not from the power button.",
+   "quote": "start the descale programme from the menu, not from the power button",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Machine 2 at Utrecht had its grinder moved to the coarse side on 17 November 2025.",
+   "quote": "The setting was moved to the coarse side and checked with two shots",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Jurgen from the workshop replaced the espresso machine's steam wand washer on 4 December 2025.",
+   "quote": "Jurgen from the workshop replaced the washer on 4 December",
+   "concepts": []
+  }
+ ],
+ "courtyard-walk-round-ghent-graslei.md": [
+  {
+   "kind": "rule",
+   "statement": "The Ghent Graslei courtyard walk-round is done at 22:00 and again at 06:00.",
+   "quote": "Done at 22:00 and again at 06:00 by whoever is on the desk",
+   "concepts": [
+    "Walk-round"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Ghent Graslei bicycle store light was replaced on 3 December 2025 after the old fitting failed in the wet.",
+   "quote": "The bicycle store light was replaced on 3 December 2025 by the electrician from Ghent Installaties",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "At Ghent Graslei a red line in the courtyard book is removed only after someone has checked the fault.",
+   "quote": "A red line is only removed when someone has checked the fault with their own eyes",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Ghent Graslei herb planters were moved to the south wall in April 2025.",
+   "quote": "The herb planters were moved to the south wall in April 2025",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The mint at Ghent Graslei is kept in its own pot.",
+   "quote": "The mint is kept in its own pot",
+   "concepts": []
+  }
+ ],
+ "double-booked-turn-lyon-presqu-ile.md": [
+  {
+   "kind": "rule",
+   "statement": "Room 512 at Lyon Presqu'ile was started by two housekeepers on Saturday 17 May 2025.",
+   "quote": "room 512 was on two housekeepers' lists on the same morning",
+   "concepts": [
+    "Turn"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "At Lyon Presqu'ile a room swap on the morning list is entered on the housekeeping board before the list is printed.",
+   "quote": "Any swap of rooms on the morning list is entered on the housekeeping board by the supervisor before the list is printed",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A room marked clean on the tablet at Lyon is not reopened without the supervisor's initials on the board.",
+   "quote": "is not reopened without the supervisor's initials on the board",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The root cause of the room 512 duplicate was a swap agreed by text and never entered on the board.",
+   "quote": "the swap was made by text and never entered on the board",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Lyon swap rule had been used on 11 shifts by the time of the write-up.",
+   "quote": "The swap rule has been used on 11 shifts since and no duplicate has been found",
+   "concepts": []
+  }
+ ],
+ "email-campaign-tool-description.md": [
+  {
+   "kind": "definition",
+   "name": "Lantern newsletter",
+   "statement": "The regular newsletter sent to Lantern members through this platform.",
+   "quote": "The platform sends the Lantern newsletters",
+   "concepts": [
+    "Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The platform does not send guest messages about a stay.",
+   "quote": "It does not send guest messages about a stay",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A contact who unsubscribes is removed from every list on the same day.",
+   "quote": "A contact who unsubscribes is removed from every list on the same day",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Double opt-in is switched on for newsletters.",
+   "quote": "Double opt-in is switched on for newsletters",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The current plan covers 10,000 contacts per list.",
+   "quote": "The current plan covers 10,000 contacts per list",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Sends are limited to 20,000 emails a day.",
+   "quote": "Sends are limited to 20,000 emails a day",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Templates are named with the hotel code at the start.",
+   "quote": "templates are named with the hotel code at the start",
+   "concepts": []
+  }
+ ],
+ "entrance-matting-faq-utrecht.md": [
+  {
+   "kind": "rule",
+   "statement": "At Utrecht Canal House the heavy wet-weather mats go down on 1 November and come up on 31 March.",
+   "quote": "The heavy ribbed mats go down at the front door on 1 November and come up on 31 March",
+   "concepts": [
+    "Entrance matting"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Utrecht wet-weather mats are swapped each Monday at 08:00 by the early porter.",
+   "quote": "The wet-weather mats are swapped each Monday at 08:00 by the porter on the early shift",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A wet mat is not put back at the Utrecht front door.",
+   "quote": "A mat that is still wet is not put back",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Utrecht stone stairs are not cleaned with the cleaning spray.",
+   "quote": "Do not use the cleaning spray on the stone treads, as it leaves a bloom on the surface",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Utrecht entrance mats are carried by hand and never taken into the lift.",
+   "quote": "No. The lift floor is lined with a protective sheet that tears on the metal edges",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Utrecht front door mats are swept at 10:00 and 16:00 and the sweep is written on the Friday sheet.",
+   "quote": "A quick sweep at 10:00 and at 16:00 keeps the mat working",
+   "concepts": []
+  }
+ ],
+ "freiburg-altstadt-courtyard-cafe-study.md": [
+  {
+   "kind": "definition",
+   "statement": "Seating used in the courtyard when the breakfast room is full.",
+   "quote": "the breakfast overflow on sunny days",
+   "concepts": [
+    "Breakfast overflow"
+   ],
+   "name": "Breakfast overflow"
+  },
+  {
+   "kind": "rule",
+   "statement": "The seasonal kiosk option is estimated at 14,500 euros to set up.",
+   "quote": "Set-up cost is estimated at 14,500 euros",
+   "concepts": [
+    "Courtyard kiosk"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The glazed pavilion option is estimated at 61,000 euros to set up.",
+   "quote": "Set-up cost is estimated at 61,000 euros.",
+   "concepts": [
+    "Courtyard pavilion"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Three rooms on the second floor face the courtyard.",
+   "quote": "Three rooms on the second floor face the courtyard.",
+   "concepts": [
+    "Courtyard neighbours"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Any courtyard cafe plan would need opening hours that end by 21:00.",
+   "quote": "Any plan would need opening hours that end by 21:00",
+   "concepts": [
+    "Courtyard cafe"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The building permit for the pavilion would take about four months.",
+   "quote": "The building permit would take about four months",
+   "concepts": [
+    "Courtyard pavilion"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Lea Brandt is to get two kiosk quotes and one pavilion quote by 30 June 2026.",
+   "quote": "Lea Brandt to get two quotes for the kiosk and one for the pavilion by 30 June 2026.",
+   "concepts": [
+    "Courtyard cafe"
+   ]
+  }
+ ],
+ "freiburg-bike-rental-onboarding-checklist.md": [
+  {
+   "kind": "rule",
+   "statement": "Partners must hold an insurance certificate covering public liability for the whole agreement.",
+   "quote": "covering public liability for at least the period of the agreement",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The partner price list shows the hotel discount on a separate line.",
+   "quote": "never mixed into the standard price",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Partner complaints are passed to the named contact within two working days.",
+   "quote": "Partner complaints passed to the named contact within two working days",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Partner list",
+   "statement": "The shared folder record of every approved partner, with a named contact.",
+   "quote": "Partner added to the partner list in the shared folder",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Version 1 of the checklist had no line for the winter timetable.",
+   "quote": "Version 1 of this checklist had no line for the winter timetable",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A second person redeems a test voucher at the desk.",
+   "quote": "Test voucher redeemed at the desk by a second person",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Vouchers are printed in the same format as the hotel leaflet.",
+   "quote": "Vouchers printed in the same format as the hotel leaflet",
+   "concepts": []
+  }
+ ],
+ "freiburg-discovery-call-notes.md": [
+  {
+   "kind": "rule",
+   "statement": "The firm needs 40 rooms for three nights in November 2026.",
+   "quote": "They need 40 rooms for three nights in November 2026, for a training week",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The firm prefers invoices with a purchase order number.",
+   "quote": "The firm prefers invoices with a purchase order number",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The sales lead calls the travel coordinator on 16 September.",
+   "quote": "The sales lead will call the travel coordinator on 16 September",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Training week",
+   "statement": "A November 2026 training stay for a firm, with a daily meeting room.",
+   "quote": "for a training week",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The firm's current hotel is 20 minutes away by car.",
+   "quote": "Their current hotel is 20 minutes away by car",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The firm had a Wi-Fi outage during its last training week.",
+   "quote": "They had a Wi-Fi outage during the last training week",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The proposal is sent with two options, one with the meeting room and one without.",
+   "quote": "Send the proposal with the two options",
+   "concepts": []
+  }
+ ],
+ "freiburg-kettle-room-fridge-memo.md": [
+  {
+   "kind": "rule",
+   "statement": "From 19 January 2026, every item in the Freiburg Kettle Room fridge must carry a label with the owner's first name and date.",
+   "quote": "every item must carry a label with the owner's first name and the date it was put in",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Unlabelled items in the Freiburg staff fridge are moved to the top shelf on Monday and removed on Friday.",
+   "quote": "Items without a label will be moved to the top shelf on Monday and removed on Friday.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Freiburg staff fridge is cleaned every Friday after the lunch service by the stores colleague.",
+   "quote": "The fridge is cleaned every Friday after the lunch service by the stores colleague.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Freiburg staff milk is replaced each Monday from the stores, and guest milk must not be used.",
+   "quote": "Milk for the staff drinks is kept in the middle shelf and is replaced each Monday from the stores.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A Freiburg Kettle Room toaster that sparks or smells of burning is unplugged and reported before anyone uses it again.",
+   "quote": "A toaster that sparks or smells of burning is unplugged and reported to the front office team lead before anyone uses it again.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Shelf of Shame",
+   "statement": "The Freiburg team's name for the top fridge shelf where unlabelled items go.",
+   "quote": "The top shelf is called the Shelf of Shame by the team",
+   "concepts": []
+  }
+ ],
+ "garden-lighting-plan-freiburg-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The Freiburg courtyard post-top bulbs are replaced in week 34 of 2026.",
+   "quote": "Replace the six post-top bulbs along the courtyard path in week 34 (17 to 23 August 2026)",
+   "concepts": [
+    "Garden lighting"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Freiburg terrace string light timer is returned to 22:30 from 1 November 2026.",
+   "quote": "return it to 22:30 from 1 November 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The motion sensor by the Freiburg bicycle shed stayed on for ten minutes after the last bicycle had gone.",
+   "quote": "it stayed on for ten minutes after the last bicycle had gone",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "At Freiburg Altstadt the wall light covers on the north side are cleaned with the soft brush, not the window cloth.",
+   "quote": "The covers are cleaned with the soft brush, not with the window cloth",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Anything beyond the bulbs and sensor on the Freiburg garden lighting plan goes to the general manager before an order is placed.",
+   "quote": "Anything beyond that is referred to the general manager before an order is placed",
+   "concepts": []
+  }
+ ],
+ "ghent-graslei-basement-flood-incident-report-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The estimated loss from the basement flood is 2,180 euros.",
+   "quote": "The estimated loss is 2,180 euros.",
+   "concepts": [
+    "Basement flood"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Water ran for about five hours across the basement storage floor.",
+   "quote": "Water ran for about five hours across the floor and reached the lower shelves",
+   "concepts": [
+    "Basement flood"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The flooded connector was fitted in 2016 and was not on the maintenance plan.",
+   "quote": "The connector was fitted in 2016 and had not been on the maintenance plan",
+   "concepts": [
+    "Flexible connector"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "Member evenings in the lobby for the loyalty programme, which use decorations stored in the basement.",
+   "quote": "the event decorations used for the Lantern evenings",
+   "concepts": [
+    "Lantern evenings"
+   ],
+   "name": "Lantern evenings"
+  },
+  {
+   "kind": "rule",
+   "statement": "The insurance claim for the basement flood was registered on 18 November 2025.",
+   "quote": "The insurance claim was registered on 18 November 2025",
+   "concepts": [
+    "Basement flood"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "No one was hurt in the basement flood.",
+   "quote": "No one was hurt.",
+   "concepts": [
+    "Basement flood"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The basement sink uses the same type of connector and was replaced the same week.",
+   "quote": "The same type of connector is used on the basement sink, which was replaced the same week.",
+   "concepts": [
+    "Flexible connector"
+   ]
+  }
+ ],
+ "ghent-summer-holiday-swap-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "Ghent colleagues added their first summer holiday choices to the sheet by 15 February 2025.",
+   "quote": "Colleagues add their first choices by 15 February 2025 for the summer",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Ghent sheet does not replace a formal holiday request, which still goes to People.",
+   "quote": "It does not replace a formal holiday request.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Ghent front office colleagues review the sheet on the first Monday of each month.",
+   "quote": "The team lead reviews the sheet on the first Monday of each month.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "If three or more Ghent front office colleagues are away in one week, the team lead raises it at the monthly one-to-one.",
+   "quote": "If three or more colleagues in the front office are away in the same week",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Wall Chart",
+   "statement": "The paper copy of the Ghent holiday sheet pinned beside the kettle in the staff room.",
+   "quote": "The Wall Chart is the paper copy pinned beside the kettle in the staff room",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Kettle Room",
+   "statement": "The Ghent staff room, used by everyone including relief staff.",
+   "quote": "The Kettle Room is the staff room itself, and everyone uses it, including relief staff.",
+   "concepts": []
+  }
+ ],
+ "ghent-wine-evening-run-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "Tickets for the wine evening cost 45 EUR per person.",
+   "quote": "Tickets cost 45 EUR per person",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Lantern members pay the same ticket price and get no free places.",
+   "quote": "Lantern members pay the same price, with no free places",
+   "concepts": [
+    "Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The evening was staffed by two bar staff, one door host and one kitchen runner.",
+   "quote": "Two bar staff, one door host and one runner for the kitchen",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The winemaker's talk will be shorter at the next event.",
+   "quote": "The winemaker asked for the talk to be shorter next time",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The florist's table delivery is confirmed in writing.",
+   "quote": "Ask the florist for the table delivery in writing",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Tasting flights",
+   "statement": "Wine tastings served in three rounds, one round every 25 minutes.",
+   "quote": "Tasting flights served in three rounds",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Coats are returned by the side door, not the lobby.",
+   "quote": "Coats are returned by the side door, not the lobby",
+   "concepts": []
+  }
+ ],
+ "hearth-newsletter-plan-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The Hearth staff newsletter is sent on the first Monday of each month, starting with the June 2026 edition.",
+   "quote": "Hearth goes out on the first Monday of each month.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Hearth contributions are due on the 20th of the month before publication.",
+   "quote": "Contributions for each edition are due on the 20th of the month before",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Hearth team profiles are kept to 200 words and need the colleague's permission.",
+   "quote": "Team profiles are shared with the colleague's permission and kept to 200 words.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Hearth photographs must be sent as separate files and every person shown must have agreed.",
+   "quote": "Photographs must be sent as separate files, not pasted into the document",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Hearth table",
+   "statement": "The shared notes page in each Hearth edition where colleagues ask other hotels for things.",
+   "quote": "The hearth table is the group's name for the shared notes page in each edition",
+   "concepts": []
+  }
+ ],
+ "innsbruck-back-office-move-memo.md": [
+  {
+   "kind": "rule",
+   "statement": "The Innsbruck back office moved from the ground floor store to the mezzanine on 22 September 2025.",
+   "quote": "From Monday 22 September the back office moves from the ground floor store to the mezzanine above the luggage room",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Innsbruck colleagues should collect what they need from the store by 19 September 2025 at 17:00.",
+   "quote": "Please collect anything you need from the store by Friday 19 September at 17:00.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "New Innsbruck keys are collected from the mezzanine key cupboard from 23 September 2025.",
+   "quote": "new keys should be collected from there from 23 September",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Innsbruck team will try the new office layout for three months, with review at the December 2025 staff meeting.",
+   "quote": "The Innsbruck team has agreed to try the new layout for three months",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "The Bell",
+   "statement": "The luggage room bell that Innsbruck night staff ring when a guest needs help outside hours.",
+   "quote": "the Bell is the luggage room bell that night staff ring when a guest needs help outside hours",
+   "concepts": []
+  }
+ ],
+ "innsbruck-pre-arrival-email-guide.md": [
+  {
+   "kind": "rule",
+   "statement": "Pre-arrival emails are sent from the shared sender address, never from a personal mailbox.",
+   "quote": "Never send from a personal mailbox",
+   "concepts": [
+    "Pre-arrival email"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The pre-arrival email reaches the guest seven days before arrival.",
+   "quote": "The pre-arrival email reaches the guest seven days before arrival",
+   "concepts": [
+    "Pre-arrival email"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The ski-hire line is added only in the winter months.",
+   "quote": "Add the ski-hire line only in the winter months",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The mountain view is mentioned only when the room faces it.",
+   "quote": "Mention the mountain view only if the room faces it",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "The valley bus",
+   "statement": "The regional bus from the station car park to the hotel street.",
+   "quote": "means the regional bus that runs from the station car park to the hotel's street",
+   "concepts": [
+    "The valley bus"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The pre-arrival email does not repeat the cancellation terms.",
+   "quote": "It does not repeat the cancellation terms",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A copy of each pre-arrival email is saved in the booking notes with the date sent.",
+   "quote": "Save a copy in the booking notes with the date it was sent",
+   "concepts": []
+  }
+ ],
+ "innsbruck-purchase-order-coding-training.md": [
+  {
+   "kind": "definition",
+   "statement": "The word typed in a line description to send an unclear line to the cluster assistant.",
+   "quote": "flagged with the word CHECK in the description",
+   "concepts": [
+    "CHECK flag"
+   ],
+   "name": "CHECK flag"
+  },
+  {
+   "kind": "rule",
+   "statement": "One code is never split across two lines of a purchase order.",
+   "quote": "but never one code split across two lines",
+   "concepts": [
+    "Cost centre coding"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The description on a purchase order line must name the item and the quantity.",
+   "quote": "The description must name the item and the quantity.",
+   "concepts": [
+    "Purchase order line"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Printed welcome cards are coded to CC-4500 and envelopes to CC-4400.",
+   "quote": "The cards go to CC-4500 and the envelopes to CC-4400.",
+   "concepts": [
+    "CC-4500",
+    "CC-4400"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "CC-4300 Maintenance covers spare parts, tools, pool and spa chemicals where the hotel has them.",
+   "quote": "CC-4300 Maintenance: spare parts, tools, pool and spa chemicals where the hotel has them.",
+   "concepts": [
+    "CC-4300"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The cost centre training sheet is revised each January.",
+   "quote": "The sheet is revised each January, when the cost centre list is agreed with Finance.",
+   "concepts": [
+    "Cost centre list"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A printed welcome card costs 0.90 euros in the worked example.",
+   "quote": "24 printed welcome cards at 0.90 euros each",
+   "concepts": [
+    "Worked example"
+   ]
+  }
+ ],
+ "key-card-encoder-troubleshooting-ghent.md": [
+  {
+   "kind": "definition",
+   "name": "KE-3",
+   "statement": "The KE-3 is the key card encoder on the Ghent Graslei reception counter, with a green and a red light.",
+   "quote": "It is a KE-3 unit with a small green light on the front and a red one beside it",
+   "concepts": [
+    "Key card encoder"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "At Ghent Graslei only the Duty Manager restarts the key card encoder.",
+   "quote": "the desk encoder is restarted only by the Duty Manager",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "At Ghent Graslei a card is not written again for a door whose last write is less than ten minutes old.",
+   "quote": "If it is less than ten minutes old, wait and try again",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each Ghent door keeps the last three card writes in the system.",
+   "quote": "Each door keeps the last three writes",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A flashing red light on the Ghent encoder with a clean reader usually means damaged card stock.",
+   "quote": "A flashing red light with a clean reader usually means the card stock is damaged",
+   "concepts": []
+  }
+ ],
+ "learning-hub-lms-description.md": [
+  {
+   "kind": "rule",
+   "statement": "Each Learning Hub hotel area is administered by a named administrator, normally the front office team lead.",
+   "quote": "Each hotel has a named Learning Hub administrator, who is normally the front office team lead.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Only People can add courses to the Learning Hub group library.",
+   "quote": "Only People can add courses to the group library.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Learning Hub invitations expire after seven days.",
+   "quote": "Invitations are sent by email and expire after seven days.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Grey flag",
+   "statement": "The Learning Hub mark on a completion report showing a colleague who has left.",
+   "quote": "marked with a grey flag, so check the flag before you chase anyone",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Learning Hub certificates are stored in the colleague's profile for three years.",
+   "quote": "stored in the colleague's profile for three years",
+   "concepts": []
+  }
+ ],
+ "linen-room-count-salzburg-linzergasse.md": [
+  {
+   "kind": "rule",
+   "statement": "The Salzburg linen count is done every Monday at 14:00 by the laundry lead with a second person reading the numbers.",
+   "quote": "Counted every Monday at 14:00 by the laundry lead, Mehmet Aydin, with a second person reading the numbers out",
+   "concepts": [
+    "Linen count"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "At Salzburg a linen shortfall of more than ten per cent against the wall chart is written in red.",
+   "quote": "A shortfall of more than ten per cent against the chart is written in red on the chart and in the count book",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Salzburg king duvet covers were reduced from 24 to 18 in January 2026.",
+   "quote": "The king duvet covers were reduced from 24 to 18 in January 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A missed Salzburg linen count is done on the Tuesday morning and dated for the day it was done.",
+   "quote": "it is done on the Tuesday morning before the round starts, and the book entry is dated for the day it was done",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Salzburg single duvet covers are stored in the left-hand cupboard.",
+   "quote": "The single duvet covers are stored in the left-hand cupboard",
+   "concepts": []
+  }
+ ],
+ "lisbon-alfama-courtyard-drainage-works.md": [
+  {
+   "kind": "rule",
+   "statement": "The courtyard has flooded after heavy rain in four of the last six winters.",
+   "quote": "has flooded after heavy rain in four of the last six winters",
+   "concepts": [
+    "Courtyard flooding"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Camera inspection in April 2025 found a collapsed joint about nine metres from the courtyard gully.",
+   "quote": "Camera inspection in April 2025 found a collapsed joint about nine metres from the courtyard gully",
+   "concepts": [
+    "Courtyard gully"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The drainage works cost 6,750 euros excluding VAT.",
+   "quote": "The works cost 6,750 euros excluding VAT",
+   "concepts": [
+    "Courtyard drainage works"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The contractor's handover visit took place on 27 June 2025.",
+   "quote": "The contractor's handover visit took place on 27 June 2025",
+   "concepts": [
+    "Canal Sul"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "A basket in the courtyard gully that catches leaves.",
+   "quote": "Leaves from the plane trees need a sump basket in the gully, which was added.",
+   "concepts": [
+    "Gully sump basket"
+   ],
+   "name": "Gully sump basket"
+  },
+  {
+   "kind": "rule",
+   "statement": "Canal Sul gave a two-year guarantee on the liner.",
+   "quote": "Canal Sul gave a two-year guarantee on the liner and a one-year guarantee on the cobbles.",
+   "concepts": [
+    "Canal Sul"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Parish licences for cone lanes take about ten working days.",
+   "quote": "Parish licences for cone lanes take about ten working days, so request them early.",
+   "concepts": [
+    "Parish licence"
+   ]
+  }
+ ],
+ "lisbon-alfama-visitor-tax-filing-memo.md": [
+  {
+   "kind": "rule",
+   "statement": "Children under 13 are not charged the municipal visitor tax.",
+   "quote": "Children under 13 are not charged.",
+   "concepts": [
+    "Municipal visitor tax"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The final quarter of 2026 visitor tax return is due on 15 January 2027.",
+   "quote": "For the final quarter of 2026 the return is due on 15 January 2027.",
+   "concepts": [
+    "Quarterly return"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "A guest counted for the municipal visitor tax on an overnight stay.",
+   "quote": "The front desk records the number of taxable guests at check-in",
+   "concepts": [
+    "Taxable guest"
+   ],
+   "name": "Taxable guest"
+  },
+  {
+   "kind": "rule",
+   "statement": "The September 2026 count was 41 taxable guests short.",
+   "quote": "The count for September 2026 was 41 taxable guests short",
+   "concepts": [
+    "Visitor tax count"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Stays booked through the big two are charged by the channel at source.",
+   "quote": "Stays booked through the big two are charged by the channel at source where the platform collects the tax",
+   "concepts": [
+    "Big two"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The figures for the visitor tax return go to Finance by 8 January 2027.",
+   "quote": "Send the figures to Finance by 8 January 2027.",
+   "concepts": [
+    "Visitor tax return"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The return covers each calendar quarter.",
+   "quote": "The return covers each calendar quarter and is due on the fifteenth day of the month after quarter end.",
+   "concepts": [
+    "Quarterly return"
+   ]
+  }
+ ],
+ "lisbon-central-team-desk-move-plan.md": [
+  {
+   "kind": "rule",
+   "statement": "The Lisbon central teams move from the third floor to the second floor on the weekend of 8 and 9 August 2026.",
+   "quote": "The move itself takes place on Saturday 8 August and Sunday 9 August",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Lisbon central team members keep their existing extension numbers through the desk move.",
+   "quote": "Each person keeps their existing extension number.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Lisbon desks must be cleared by Friday 7 August 2026.",
+   "quote": "Clear your desk by Friday 7 August",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Items left on the third floor after 9 August 2026 are moved to the Alcântara store and collected by request.",
+   "quote": "Anything left on the third floor after 9 August will be moved to the storage unit in Alcântara",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Tagus room",
+   "statement": "The largest meeting room on the Lisbon second floor after the August 2026 move.",
+   "quote": "The Tagus room is the largest meeting room on the second floor.",
+   "concepts": []
+  }
+ ],
+ "lisbon-training-house-equipment-disposal-plan-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The spring refit replaced the training kitchen oven, two induction hobs, one dishwasher, a bread slicer and the practice bed frames.",
+   "quote": "The spring refit replaced the training kitchen oven, two induction hobs, one dishwasher, a bread slicer and the practice bed frames.",
+   "concepts": [
+    "Training house refit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The charity collection of the disposed items is on 12 October 2025.",
+   "quote": "Collection by the charity: 12 October 2025.",
+   "concepts": [
+    "Training house disposal"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The training house asset register lists 84 items.",
+   "quote": "The training house asset register lists 84 items.",
+   "concepts": [
+    "Asset register"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "After the refit the register lists 71 items.",
+   "quote": "After the refit it lists 71, with 9 removed to the charity or the recycling point and 4 moved to the Alfama spare store.",
+   "concepts": [
+    "Asset register"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "The store in Lisbon Alfama that holds spare equipment.",
+   "quote": "moved to the Alfama spare store",
+   "concepts": [
+    "Alfama spare store"
+   ],
+   "name": "Alfama spare store"
+  },
+  {
+   "kind": "rule",
+   "statement": "A new item bought for the training house needs a register entry on the day it arrives.",
+   "quote": "Any new item bought for the training house needs an entry on the day it arrives",
+   "concepts": [
+    "Asset register"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The charity asked whether the practice bed frames come with mattresses.",
+   "quote": "The charity has asked whether the bed frames come with mattresses.",
+   "concepts": [
+    "Training house disposal"
+   ]
+  }
+ ],
+ "luggage-store-memo-freiburg.md": [
+  {
+   "kind": "rule",
+   "statement": "The Freiburg Altstadt luggage store is opened by a porter at 07:00 and locked at 21:00.",
+   "quote": "The store is opened by a porter at 07:00 and locked at 21:00",
+   "concepts": [
+    "Luggage store"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A bag held at the Freiburg luggage store may stay for up to three days.",
+   "quote": "A bag may stay in the store for up to three days",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "At Freiburg Altstadt medicine is kept in the small safe at the desk, not in the luggage store.",
+   "quote": "Bags containing medicine are kept at the desk instead, in the small safe",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Freiburg luggage store memo took effect on 9 March 2026.",
+   "quote": "Effective: 9 March 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Freiburg luggage tags carry the guest's surname, room number and full date.",
+   "quote": "Write the date in full (for example 2 March 2026), not as a number on its own",
+   "concepts": []
+  }
+ ],
+ "luggage-trolley-check-bilbao.md": [
+  {
+   "kind": "definition",
+   "name": "Arenal cage",
+   "statement": "The Arenal cage is the luggage room at the back of the Bilbao Arenal lobby, where the trolleys are parked overnight.",
+   "quote": "The luggage room at the back of the lobby is known to the team as the Arenal cage",
+   "concepts": [
+    "Arenal cage"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Bilbao Arenal luggage trolleys are checked every Friday before the lobby shift starts.",
+   "quote": "Done every Friday before the lobby shift starts, by the porter on duty",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A trolley that fails the check is tagged with a yellow tie and not used by guests.",
+   "quote": "A tagged trolley is not used by guests, even for one trip",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Trolley 3 at Bilbao Arenal was taken out of service after a bent frame on 14 June 2025.",
+   "quote": "Trolley 3 had a bent frame on 14 June 2025",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The workshop collects tagged trolleys at Bilbao on Tuesdays.",
+   "quote": "The workshop collects tagged trolleys on Tuesdays",
+   "concepts": []
+  }
+ ],
+ "lyon-presqu-ile-trade-licence-checklist-2025.md": [
+  {
+   "kind": "definition",
+   "statement": "The city permission to put tables and chairs on the pavement.",
+   "quote": "The city renews the trade licence and the terrace permit once a year",
+   "concepts": [
+    "Terrace permit"
+   ],
+   "name": "Terrace permit"
+  },
+  {
+   "kind": "rule",
+   "statement": "The 2025 terrace fee is 310 euros and the trade licence fee is 95 euros.",
+   "quote": "The 2025 terrace fee is 310 euros and the trade licence fee is 95 euros.",
+   "concepts": [
+    "Lyon renewal"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The city asked for the 2025 renewal form to be returned by 31 March 2025.",
+   "quote": "The city asks for the form to be returned by 31 March 2025.",
+   "concepts": [
+    "Lyon renewal"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A late renewal return costs an additional 40 euros per month.",
+   "quote": "A late return costs an additional 40 euros per month",
+   "concepts": [
+    "Lyon renewal"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Last year the terrace drawing showed 14 tables but the terrace had 16.",
+   "quote": "Last year the drawing showed 14 tables and 40 chairs but the terrace had 16 tables.",
+   "concepts": [
+    "Terrace drawing"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Missing the renewal means the terrace tables must be taken in until the permit is confirmed.",
+   "quote": "Missing a renewal means the terrace tables must be taken in until the permit is confirmed.",
+   "concepts": [
+    "Terrace permit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The city rejects terrace drawings that are not to scale.",
+   "quote": "The city rejects forms with a terrace drawing that is not to scale.",
+   "concepts": [
+    "Terrace drawing"
+   ]
+  }
+ ],
+ "lyon-trade-fair-stand-plan.md": [
+  {
+   "kind": "rule",
+   "statement": "The stand fee for the Lyon fair is 1,240 EUR.",
+   "quote": "The stand fee is 1,240 EUR",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Staff take their breaks in the hall, not at the stand.",
+   "quote": "with a break scheduled in the hall, not at the stand",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Fourteen meetings are booked with tour operators from Spain, Italy and Belgium.",
+   "quote": "Fourteen meetings are booked in advance with tour operators from Spain, Italy and Belgium",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Trade fair stand",
+   "statement": "A 6 square metre space in the Lyon hall, staffed by hotel sales teams.",
+   "quote": "Stand: 6 square metres in the hall",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each lead is entered in the sales log within 48 hours of the meeting.",
+   "quote": "Each lead is entered in the sales log within 48 hours of the meeting",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Head of Marketing prepares a one-page brief for each fair meeting.",
+   "quote": "The Head of Marketing will prepare a one-page brief for each meeting",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Travel for fair staff is charged to each hotel.",
+   "quote": "Travel for the staff is charged to each hotel",
+   "concepts": []
+  }
+ ],
+ "new-starter-it-access-how-to.md": [
+  {
+   "kind": "rule",
+   "statement": "New starter IT requests must be sent to the central service desk at least five working days before the start date.",
+   "quote": "The form must be sent at least five working days before the start date.",
+   "concepts": [
+    "Central service desk"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A new colleague's desk tablet gets a staff tile only after the Duty Manager confirms their shift pattern on the schedule.",
+   "quote": "Desk tablets get a staff tile only after the Duty Manager has confirmed the colleague's shift pattern on the schedule.",
+   "concepts": [
+    "Duty Manager"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Leaver forms are sent at least two working days before the colleague's last day.",
+   "quote": "the hiring manager sends the leaver form at least two working days before the last day",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Leaver accounts are closed at the end of the last shift, so that handover emails can be read.",
+   "quote": "Accounts are closed at the end of the last shift, not earlier, so that handover emails can be read.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Hire Box",
+   "statement": "The group's name for the set of accounts issued to a new starter in one batch.",
+   "quote": "The Hire Box is the group's name for the set of accounts issued in one batch.",
+   "concepts": []
+  }
+ ],
+ "night-auditor-interview-panel-procedure.md": [
+  {
+   "kind": "rule",
+   "statement": "Nobody sits on a Lyon night auditor panel for a candidate they have already met socially or professionally in the last two years.",
+   "quote": "Nobody sits on a panel for a candidate they have already met socially or professionally in the last two years",
+   "concepts": [
+    "Duty Manager"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Candidates for the Lyon panel are not asked to log into the live system during the practical.",
+   "quote": "Candidates are not asked to log into the live system.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A Lyon candidate needs an average score of at least three to reach a second conversation with the General Manager.",
+   "quote": "A candidate needs an average of at least three across the criteria",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Dark desk",
+   "statement": "The nickname for the Lyon night handover slot between 23:00 and 23:30.",
+   "quote": "The dark desk is the nickname for the night handover slot between 23:00 and 23:30",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Two-stamp",
+   "statement": "An offer signed off by both the General Manager and the Duty Manager on the sheet.",
+   "quote": "Two-stamp means an offer that both the General Manager and the Duty Manager have signed off on the sheet",
+   "concepts": [
+    "Duty Manager"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Lyon candidate packs are kept in the locked drawer behind the desk rather than the shared folder.",
+   "quote": "Keep the candidate pack in the locked drawer behind the desk, not in the shared folder.",
+   "concepts": []
+  }
+ ],
+ "night-shift-handover-lisbon-alfama.md": [
+  {
+   "kind": "rule",
+   "statement": "The handover between night and early supervisors at Lisbon Alfama starts at 06:45 in the back office.",
+   "quote": "The handover starts at 06:45 in the back office",
+   "concepts": [
+    "Night handover"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Alfama board",
+   "statement": "The Alfama board is the whiteboard by the back office door where open items are written in red until closed.",
+   "quote": "The Alfama board is the whiteboard by the back office door where open items are written in red until they are closed",
+   "concepts": [
+    "Alfama board"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Room 207 remains a turn until the plumber leaves on Thursday morning.",
+   "quote": "Room 207 is still a turn. The plumber is due on Thursday morning and the room stays dirty until he has left.",
+   "concepts": [
+    "Turn"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Only the person who opened an item on the handover sheet closes it, once the work is written in the sheet.",
+   "quote": "Only the person who opened them does that, once the work is done and written in the sheet",
+   "concepts": [
+    "Night handover"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The side door card reader had its backup battery replaced on 9 February 2026.",
+   "quote": "The contractor replaced its backup battery on 9 February 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The garden lantern string is switched off at the laundry panel before the 22:00 walk-round.",
+   "quote": "Switch it off at the panel by the laundry before the 22:00 walk-round, not at the lamp",
+   "concepts": []
+  }
+ ],
+ "noise-review-second-floor-porto-ribeira.md": [
+  {
+   "kind": "rule",
+   "statement": "Eighteen of the 41 Porto Ribeira noise comments mention the 06:15 bin collection from the lane.",
+   "quote": "Eighteen of the 41 mention it",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Porto Ribeira bin collection moved to 07:30 from 1 October 2025.",
+   "quote": "From 1 October 2025 the bin collection is moved to 07:30",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Function room parties at Porto Ribeira that end after 23:00 are asked to close the lightwell windows.",
+   "quote": "Function room parties ending after 23:00 are asked to close the lightwell windows",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The rooftop access stair door at Porto Ribeira closes with a bang when the wind is from the river.",
+   "quote": "the rooftop access stair door, which closes with a bang when the wind is from the river",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Porto Ribeira noise review covered 41 guest comments from 1 July to 26 September 2025.",
+   "quote": "41 guest comments about noise, logged between 1 July and 26 September 2025",
+   "concepts": []
+  }
+ ],
+ "package-wording-style-memo.md": [
+  {
+   "kind": "rule",
+   "statement": "Package pages use one shared structure from January 2027.",
+   "quote": "Package pages will use one shared structure from January 2027",
+   "concepts": [
+    "Package page"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Write the phrase lake view as two words.",
+   "quote": "Write \"lake view\" as two words",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Lantern member is capitalised every time it appears.",
+   "quote": "Capitalise \"Lantern member\" every time it appears",
+   "concepts": [
+    "Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The phrase best price guaranteed is not used on package pages.",
+   "quote": "Do not write \"best price guaranteed\", because the site does not guarantee a price",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The new structure goes first to the Atlantic hotels in January 2027.",
+   "quote": "The new structure goes first to the Atlantic hotels in January 2027",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Content leads send their current package lists to Marketing by 22 December 2026.",
+   "quote": "Content leads send their current package list to Marketing by 22 December 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Package pages have grown in different styles across the hotels.",
+   "quote": "Package pages have grown in different styles across the hotels",
+   "concepts": []
+  }
+ ],
+ "porto-keycard-terminal-rollout-project-notes.md": [
+  {
+   "kind": "rule",
+   "statement": "Porto Ribeira's new key card encoders went to all floors on 6 April 2026, after a pilot on the first and second floors.",
+   "quote": "Full rollout to all floors took place on 6 April.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Porto encoder stopped whenever the desk PC went to sleep, and Technology changed the power setting to fix it.",
+   "quote": "Technology has changed the power setting on the desk PC and the problem has not returned.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Porto project stand-up met each Tuesday at 09:15 at the desk for ten minutes.",
+   "quote": "The team met each Tuesday at 09:15 at the desk for ten minutes.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Porto Ribeira's old encoders were scheduled for collection on 19 May 2026.",
+   "quote": "The vendor's collection slot is 19 May 2026",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Ribeira sleeve",
+   "statement": "The paper sleeve printed at the Porto front desk when a card is encoded.",
+   "quote": "The Ribeira sleeve is the paper sleeve printed at the desk",
+   "concepts": []
+  }
+ ],
+ "porto-ribeira-roof-membrane-project-minutes.md": [
+  {
+   "kind": "rule",
+   "statement": "Hammering on the ground-floor rooms is not allowed after 09:00 on weekdays.",
+   "quote": "Hammering on the ground-floor rooms is not allowed after 09:00 on weekdays",
+   "concepts": [
+    "Porto Ribeira roof works"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "A stock of covers kept in the store room near the lift for sudden rain.",
+   "quote": "keep the tarpaulin reserve in the store room near the lift",
+   "concepts": [
+    "Tarpaulin reserve"
+   ],
+   "name": "Tarpaulin reserve"
+  },
+  {
+   "kind": "rule",
+   "statement": "Phase one of the roof works runs from 7 April to 23 May 2025.",
+   "quote": "Phase one runs from 7 April to 23 May 2025",
+   "concepts": [
+    "Porto Ribeira roof works",
+    "Phase one"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The contractor quoted 38,600 euros excluding VAT for phase one.",
+   "quote": "The contractor quoted 38,600 euros excluding VAT for phase one",
+   "concepts": [
+    "Porto Ribeira roof works"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The membrane work covers 310 square metres of flat roof.",
+   "quote": "covers the full flat roof area of 310 square metres",
+   "concepts": [
+    "Porto Ribeira roof works"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The rooftop bar will be closed during phase two.",
+   "quote": "The rooftop bar will be closed during phase two.",
+   "concepts": [
+    "Rooftop bar",
+    "Phase two"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each dry day lost moves phase one back by one day.",
+   "quote": "each dry day lost moves phase one back by one day",
+   "concepts": [
+    "Porto Ribeira roof works"
+   ]
+  }
+ ],
+ "porto-ribeira-weekly-huddle-june-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Two groups of twelve guests arrive by coach at Porto Ribeira on Friday 19 June 2026.",
+   "quote": "two groups of twelve arrive by coach and need rooms on the second floor",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "At Porto Ribeira coach arrivals are dropped at the side lane, not the front.",
+   "quote": "the coach drop is at the side lane and not the front",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Porto Ribeira housekeeping visits requested for late stayovers are scheduled after 11:00.",
+   "quote": "Filipa will schedule those after 11:00 so they do not clash with the turns",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The roof terrace at Porto Ribeira was booked by a corporate group on Saturday 14 June 2026.",
+   "quote": "The roof terrace hire on Saturday 14 June was booked by a corporate group",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Porto Ribeira parking lot painting is booked for 22 June 2026.",
+   "quote": "The parking lot painting is booked for 22 June",
+   "concepts": []
+  }
+ ],
+ "public-review-response-guide.md": [
+  {
+   "kind": "rule",
+   "statement": "Every review on the main booking sites gets a reply within three days.",
+   "quote": "Reply to every review on the main booking sites within three days",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A public reply to a review never offers a discount.",
+   "quote": "Do not offer a discount in a public reply",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Public replies never name a member of staff.",
+   "quote": "Never name a member of staff",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Public replies do not describe the guest's booking or room.",
+   "quote": "Do not describe the guest's booking or room in public",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Marketing reviews the reply templates each spring.",
+   "quote": "Marketing reviews the templates each spring",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A reply is read by many people who were not at the hotel.",
+   "quote": "A reply is read by many people who were not at the hotel",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Lisbon Alfama team asked for a fourth template for group stays.",
+   "quote": "has asked for a fourth version for group stays",
+   "concepts": []
+  }
+ ],
+ "q3-2026-social-calendar-summary.md": [
+  {
+   "kind": "rule",
+   "statement": "Lantern member posts never carry an offer.",
+   "quote": "Lantern members receive two posts a month, and none of them carries an offer",
+   "concepts": [
+    "Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each city hotel posts three times a week on Instagram.",
+   "quote": "Each city hotel posts three times a week on Instagram",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Social posts are approved by the Head of Marketing before they are scheduled.",
+   "quote": "posts are approved by the Head of Marketing before they are scheduled",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Guest pictures are not used without written consent.",
+   "quote": "The team does not use pictures of guests without written consent",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Q3 2026 calendar",
+   "statement": "The July to September 2026 plan for every social channel.",
+   "quote": "Social media calendar summary: Q3 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Lyon fair is covered in a single post in the week after it closes.",
+   "quote": "The Lyon fair is covered in a single post in the week after it closes",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The content leads send their drafts by the end of the previous month.",
+   "quote": "The content leads send their drafts by the end of the previous month",
+   "concepts": []
+  }
+ ],
+ "roof-terrace-reopening-plan-innsbruck.md": [
+  {
+   "kind": "rule",
+   "statement": "The Innsbruck Nordkette rooftop terrace has been closed since 14 October 2025 for resurfacing of the deck boards.",
+   "quote": "has been closed since 14 October 2025 for resurfacing of the deck boards",
+   "concepts": [
+    "Roof terrace"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Innsbruck deck cleaning is done in the mornings only, because the stair access is needed by guests from noon.",
+   "quote": "The contractor works in the mornings only, because the stair access is needed by guests from noon",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Innsbruck terrace stays closed if wind exceeds the level on the wind board by the stair door.",
+   "quote": "if the forecast shows wind above the level printed on the wind board by the stair door, the terrace stays closed",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Furniture for the Innsbruck terrace was delivered on 27 April 2026 by the local joiner Tischlerei Moser.",
+   "quote": "Furniture delivery, 27 April 2026, from the local joiner Tischlerei Moser",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Innsbruck terrace was scheduled to reopen on 1 May 2026 at 16:00.",
+   "quote": "Reopening, 1 May 2026, at 16:00, with the bar open from that time only",
+   "concepts": []
+  }
+ ],
+ "room-photography-shoot-plan.md": [
+  {
+   "kind": "rule",
+   "statement": "Room photography is the first agreed action from the October commercial meeting.",
+   "quote": "Room photography is the first agreed action from the October commercial meeting",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Rooms are shot only when they are free of guests.",
+   "quote": "Rooms are shot only when they are free of guests",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "No shoot may take a room that is still booked for that night.",
+   "quote": "no shoot may take a room that is still booked for that night",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The room shoot is estimated at EUR 1,850 for the two hotels together.",
+   "quote": "The shoot is estimated at EUR 1,850 for the two hotels together",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Shot list",
+   "statement": "The agreed list of rooms and spaces the photographer covers at each hotel.",
+   "quote": "Porto Ribeira: 12 classic rooms, 4 superior rooms",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The spa corridor is photographed, but no treatment rooms are shot.",
+   "quote": "no treatment rooms are shot",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "No conversion target is set for the photography until a full quarter of pictures has been live.",
+   "quote": "No conversion target is set for the photography",
+   "concepts": []
+  }
+ ],
+ "rotaboard-staff-faq.md": [
+  {
+   "kind": "definition",
+   "name": "Grey block",
+   "statement": "The Rotaboard placeholder for a shift that the Duty Manager has not yet published.",
+   "quote": "the shift shows as a grey block with no start or end time",
+   "concepts": [
+    "Duty Manager"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Rotaboard staff must use the staff tile on the desk tablet and must not share a login.",
+   "quote": "Use the staff tile on the home screen, not the guest tile.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Rotaboard exports cannot be shared outside the hotel group.",
+   "quote": "Exports cannot be shared outside the hotel group.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Only Duty Managers and the General Manager can edit a published Rotaboard shift.",
+   "quote": "Only Duty Managers and the General Manager can edit a published shift.",
+   "concepts": [
+    "Duty Manager"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Amber dot",
+   "statement": "A Rotaboard marker showing a shift changed since it was last printed.",
+   "quote": "An amber dot marks a shift that has been changed since it was last printed.",
+   "concepts": []
+  }
+ ],
+ "salzburg-bolzano-press-trip-itinerary.md": [
+  {
+   "kind": "rule",
+   "statement": "No interviews are held in the kitchen during service.",
+   "quote": "No interviews are held in the kitchen during service",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The press pack is embargoed until 1 August 2026.",
+   "quote": "The press pack is embargoed until 1 August 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The press guests are three travel writers and one photographer.",
+   "quote": "three travel writers, from Germany and Italy, and one photographer",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Trip receipts go to Marketing within one week.",
+   "quote": "receipts go to Marketing within one week",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The cooking class uses produce from the Salzburg market.",
+   "quote": "using produce from the Salzburg market",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Photographs are taken only where guests have consented.",
+   "quote": "Photographs are taken only where guests have consented",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Bolzano square dinner",
+   "statement": "The Day 3 dinner on the square with local wine.",
+   "quote": "a dinner on the square with local wine",
+   "concepts": [
+    "Bolzano Laurin Square"
+   ]
+  }
+ ],
+ "salzburg-guest-wifi-upgrade-postmortem-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Guest Wi-Fi and the card terminals on the ground floor were down for three hours and ten minutes.",
+   "quote": "Guest Wi-Fi and the card terminals on the ground floor went down for three hours and ten minutes during the evening check-in peak",
+   "concepts": [
+    "Salzburg Wi-Fi outage"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Wi-Fi outage was caused by the new access point firmware.",
+   "quote": "The fault was in the new access point firmware",
+   "concepts": [
+    "Access point firmware"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The access point upgrade was carried out on a Wednesday evening.",
+   "quote": "The upgrade was carried out on a Wednesday evening",
+   "concepts": [
+    "Access point upgrade"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The firmware had been tested in the training house with only a single access point.",
+   "quote": "The firmware version had been tested in the training house only with a single access point",
+   "concepts": [
+    "Training house"
+   ]
+  },
+  {
+   "kind": "definition",
+   "statement": "The central unit that manages the access points.",
+   "quote": "The controller stopped seeing the replaced unit",
+   "concepts": [
+    "Controller"
+   ],
+   "name": "Controller"
+  },
+  {
+   "kind": "rule",
+   "statement": "Eleven arrivals were checked in on paper during the outage.",
+   "quote": "Eleven arrivals were checked in on paper",
+   "concepts": [
+    "Salzburg Wi-Fi outage"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Other hotels using the same access point model should check their controller firmware before any upgrade.",
+   "quote": "Other hotels using the same access point model should check the firmware version on their controller before any upgrade.",
+   "concepts": [
+    "Access point firmware"
+   ]
+  }
+ ],
+ "salzburg-staff-locker-break-in-incident.md": [
+  {
+   "kind": "rule",
+   "statement": "A Salzburg Linzergasse staff locker was forced open between 14:30 and 16:00 on 28 November 2025.",
+   "quote": "a staff locker in the back corridor was forced open",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Salzburg lock plate on all six staff lockers was replaced on 2 December 2025.",
+   "quote": "The lock plate on all six lockers was replaced on 2 December by a locksmith",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Salzburg staff lockers each have their own key, issued and recorded by the front office team lead.",
+   "quote": "Each locker now has its own key, issued and recorded by the front office team lead",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Salzburg corridor door must not be propped open.",
+   "quote": "The corridor door is not to be propped open.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Spare List",
+   "statement": "The sheet of Salzburg locker key holders kept in the manager's office.",
+   "quote": "The Spare List is the sheet of locker key holders kept in the manager's office.",
+   "concepts": []
+  }
+ ],
+ "salzburg-travel-agency-partner-faq.md": [
+  {
+   "kind": "rule",
+   "statement": "Groups of eight or more guests are handled by the sales coordinator.",
+   "quote": "Groups of eight or more guests are handled by the sales coordinator",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Duty Manager takes out-of-hours calls about groups and passes the message on the next morning.",
+   "quote": "Outside office hours, the Duty Manager takes the call and passes the message on the next morning",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Agencies may use the hotel logo only with written permission from Marketing.",
+   "quote": "Only with written permission from Marketing",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Maja Huber is the sales coordinator at Salzburg Linzergasse.",
+   "quote": "The Salzburg Linzergasse sales coordinator, Maja Huber, on weekdays",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Changes to a group's arrival date get a reply within one working day.",
+   "quote": "who replies within one working day",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Confirmations are sent in German or English, chosen on the group form.",
+   "quote": "German and English, chosen by the agency on the group form",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Group request form",
+   "statement": "The form on the partner page used for groups of eight or more guests.",
+   "quote": "Use the group request form on the partner page",
+   "concepts": []
+  }
+ ],
+ "spring-lantern-mailing-draft.md": [
+  {
+   "kind": "rule",
+   "statement": "The spring mailing draft stays provisional until Finance has been consulted.",
+   "quote": "Nothing in the draft is final until Finance has been consulted.",
+   "concepts": [
+    "Spring member mailing"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Spring member mailing",
+   "statement": "The seasonal email sent to Lantern members, drafted in January 2026 to promote a quiet-season offer.",
+   "quote": "the spring mailing to Lantern members",
+   "concepts": [
+    "Lantern"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The breakfast offer is a fixed supplement on the booking, so it needs no special rate code.",
+   "quote": "priced as a fixed supplement on the booking",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Innsbruck Nordkette spa afternoon can be booked only Tuesday to Thursday.",
+   "quote": "is only available Tuesday to Thursday",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Placeholder dates in the draft are shown in capitals.",
+   "quote": "Placeholder dates are marked in capitals in the draft.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The team preferred the subject line that names the hotel.",
+   "quote": "the team preferred the one that names the hotel",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The mailing must not promise any reward that has not yet been agreed.",
+   "quote": "not promise any reward that has not yet been agreed",
+   "concepts": [
+    "Spring member mailing"
+   ]
+  }
+ ],
+ "stairwell-slip-incident-salzburg.md": [
+  {
+   "kind": "rule",
+   "statement": "A guest slipped on the stairs between floor 1 and the ground floor at Salzburg Linzergasse on 18 September 2025.",
+   "quote": "The guest slipped on the last two steps, caught the rail and grazed the left palm",
+   "concepts": [
+    "Incident report"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The cause of the Salzburg stairwell slip was mopping done while guests were using the stairs.",
+   "quote": "the stairs were mopped at the same time as guests were using them",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "At Salzburg Linzergasse the stairs are mopped only after 11:00.",
+   "quote": "Mopping of the stairs moves to after 11:00, when the check-out traffic has finished",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The wet-floor sign at Salzburg now hangs on a hook beside the stairwell door.",
+   "quote": "The wet-floor sign now hangs on the hook beside the stairwell door",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The bulb over the Salzburg side door was replaced on 22 September 2025.",
+   "quote": "the bulb over the side door was replaced on 22 September 2025",
+   "concepts": []
+  }
+ ],
+ "sunset-tea-training-annecy-lakeside.md": [
+  {
+   "kind": "rule",
+   "statement": "The Annecy Lakeside sunset tea runs from 16:30 to 18:00 on the lakeside side of the lounge.",
+   "quote": "The sunset tea runs from 16:30 to 18:00 on the lakeside side of the lounge",
+   "concepts": [
+    "Sunset tea"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "At Annecy Lakeside the teapot is warmed with hot water from the urn before it is used.",
+   "quote": "Start the service by warming the silver teapot with hot water from the urn",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "At Annecy Lakeside special diets are asked about at the start of the sunset tea, not at the cake stand.",
+   "quote": "Guests who are on a special diet are asked at the start of the service, not at the cake stand",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Annecy Lakeside sunset tea guests are offered two teas on a card.",
+   "quote": "Each guest is offered two teas on the card",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A new starter at Annecy Lakeside signs off the sunset tea sheet after two services with a trainer.",
+   "quote": "Your trainer will sign the sheet after the second service",
+   "concepts": []
+  }
+ ],
+ "training-house-check-in-practice-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "New starters work through the four training house check-in exercises in their first fortnight.",
+   "quote": "This sheet sets out the four exercises to work through in your first fortnight",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Training house practice records are reviewed monthly by the People team but are not scored there.",
+   "quote": "The People team reviews the practice records at the end of each month, but does not score them.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Group of four exercise is scored by the buddy out of ten.",
+   "quote": "Your buddy scores the exercise on the sheet, out of ten.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "In the Room change exercise the accommodation folio should still show one accommodation line.",
+   "quote": "Check that the folio still shows one accommodation line.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Practice set",
+   "statement": "The bookings used only inside the Lisbon training house.",
+   "quote": "The practice set is the collection of bookings used only in the training house.",
+   "concepts": []
+  }
+ ],
+ "utrecht-energy-meter-audit-2025.md": [
+  {
+   "kind": "definition",
+   "statement": "A meter on one circuit that reports its own consumption.",
+   "quote": "The audit checked the eleven sub-meters installed in 2019",
+   "concepts": [
+    "Sub-meter"
+   ],
+   "name": "Sub-meter"
+  },
+  {
+   "kind": "rule",
+   "statement": "Gas use in the 2025 heating season was 14 percent above the benchmark.",
+   "quote": "gas use in the 2025 heating season was 14 percent above the benchmark",
+   "concepts": [
+    "Utrecht Canal House"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The rear wing gas boiler is set to run at 82 degrees all day.",
+   "quote": "The gas boiler for the rear wing is set to run at 82 degrees all day",
+   "concepts": [
+    "Rear wing boiler"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The kitchen extraction fans and the walk-in cold room share one sub-meter.",
+   "quote": "Two circuits in the basement feed the kitchen extraction fans and the walk-in cold room, but they share one sub-meter",
+   "concepts": [
+    "Sub-meter"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Two new sub-meters cost 1,140 euros including installation.",
+   "quote": "Cost of two new sub-meters: 1,140 euros including installation.",
+   "concepts": [
+    "Sub-meter"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The lower boiler setpoint will be tested for four weeks from 1 December 2025.",
+   "quote": "The hotel will test the lower boiler setpoint for four weeks from 1 December 2025",
+   "concepts": [
+    "Boiler setpoint"
+   ]
+  }
+ ],
+ "utrecht-jazz-weekend-debrief.md": [
+  {
+   "kind": "rule",
+   "statement": "Music ends at 23:00 on the canal terrace for events in this hotel.",
+   "quote": "Music ends at 23:00 on the canal terrace for events in this hotel",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Ticket sales through the festival partner reached most of the 210 places before the Friday.",
+   "quote": "Ticket sales through the festival partner reached most of the 210 places before the Friday",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The band ran 40 minutes late on the Saturday.",
+   "quote": "The band ran 40 minutes late on the Saturday",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The hotel agreed with the neighbour to finish music by 23:00 on the second night.",
+   "quote": "to finish music by 23:00 on the second night",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The festival partner sends the guest list 10 days before the event.",
+   "quote": "Ask the festival partner for the guest list 10 days before the event",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Vrij Podium",
+   "statement": "The festival partner that sold the jazz weekend tickets.",
+   "quote": "Vrij Podium, which sold the tickets",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The sound check takes place at least two hours before doors open.",
+   "quote": "The sound check takes place at least two hours before doors open",
+   "concepts": []
+  }
+ ],
+ "utrecht-meeting-room-booking-how-to.md": [
+  {
+   "kind": "rule",
+   "statement": "The Utrecht Gracht room can be booked up to four weeks ahead.",
+   "quote": "Bookings can be made up to four weeks ahead.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A single Gracht room booking may not run past 18:00.",
+   "quote": "a single booking may not run past 18:00 because the room is used for evening briefings",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Gracht room screens are set to HDMI 1 because the old VGA cable was removed in the refit.",
+   "quote": "Set the screen input to HDMI 1, not the old VGA cable, which was removed in the refit.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Canal board",
+   "statement": "The wall calendar in the Utrecht corridor where notes about the meeting room are pinned.",
+   "quote": "The canal board is the wall calendar in the corridor where people pin up notes for the meeting room.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Paper-only bookings of the Gracht room are not valid and must also be entered in the shared calendar.",
+   "quote": "Bookings made only on paper are not valid.",
+   "concepts": []
+  }
+ ],
+ "wake-up-call-setup-cascais.md": [
+  {
+   "kind": "rule",
+   "statement": "At Cascais Bay a wake-up call can only be set once the guest is checked in to a stay.",
+   "quote": "so the guest must be checked in before a call can be set",
+   "concepts": [
+    "Wake-up call"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Cascais wake-up system refuses 24:00, so a midnight call is set as 00:00 on the following business date.",
+   "quote": "The system refuses 24:00, so a midnight call is set as 00:00 on the following business date",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "NA",
+   "statement": "An NA in the Cascais wake-up call log means a failed call, not a guest complaint.",
+   "quote": "Failed calls show as NA in the call log. An NA is not a guest complaint",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Pre-set wake-up calls at Cascais are cleared at night audit and must be set again afterwards.",
+   "quote": "Pre-set calls are cleared at night audit",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Portuguese wake-up voice file at Cascais was re-recorded in March 2026.",
+   "quote": "The Portuguese voice file was re-recorded in March 2026",
+   "concepts": []
+  }
+ ],
+ "window-cleaner-visit-log-bilbao-arenal.md": [
+  {
+   "kind": "definition",
+   "name": "Arenal contractors folder",
+   "statement": "The Arenal contractors folder in the Bilbao office holds the window cleaner's method statement.",
+   "quote": "is kept in the office folder marked Arenal contractors",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Visits by the Bilbao Arenal window cleaner run every six weeks.",
+   "quote": "Visits run every six weeks",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "At Bilbao Arenal nobody works from the window access platform without reading the method statement first.",
+   "quote": "Nobody works from the platform without reading it first",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The atrium rooflight at Bilbao Arenal had a cracked panel replaced on 16 September 2025.",
+   "quote": "The cracked panel was replaced by the building maintenance company",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A Bilbao window cleaning visit does not start while bins are still inside the cordon.",
+   "quote": "A visit is not started if the bins are still in the cordon",
+   "concepts": []
+  }
+ ]
+}

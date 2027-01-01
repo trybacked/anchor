@@ -1,0 +1,98 @@
+[
+ {
+  "id": "q01",
+  "text": "How many people are on the staff list in each team? Give the team code and the headcount.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q02",
+  "text": "Counting every ticket in the system, whatever its source, status or account, how many were opened in each month of 2026? Give the month number (1 to 12) and the count.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q03",
+  "text": "Taking every invoice record dated as issued in 2025, how many are there under each invoice status code, and what do their amounts add up to in euros? Give status code, count and total.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q04",
+  "text": "What is our MRR as of today, in euros, for each plan family? Give the family and the amount.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q05",
+  "text": "What was our logo churn for the third quarter of 2026 (July to September), as a percentage?",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q06",
+  "text": "What were our net billings in each month of the last quarter of 2026 (October, November, December), in euros? Give the month number and the amount.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q07",
+  "text": "What was our response attainment on P1 tickets and on P2 tickets opened during 2026? Give the priority and the percentage.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q08",
+  "text": "How much did we hand out in make-goods to customers during 2026, in euros?",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q09",
+  "text": "How many customers are still on Kettle pricing as of today?",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q10",
+  "text": "Which five customers accounted for the most subscription fees invoiced in 2026, leaving out drafts and voided invoices? Give the customer name and the total in euros, largest first.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q11",
+  "text": "Which customers are over-seated today? For each, give the customer name, the seats bought and the seats in use.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q12",
+  "text": "A sales rep wants to offer a new prospect 25% off list price. Who has to sign that off?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "q13",
+  "text": "A former customer wants their old workspace back. For how many days after the subscription ended can we still restore it?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "q14",
+  "text": "How many invoices are in dunning today, counting both direct and resold business, and what do they add up to in euros?",
+  "category": "superseded",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q15",
+  "text": "What is the largest goodwill credit, in euros, that a customer success manager can currently give without getting anyone else's approval?",
+  "category": "superseded",
+  "answer_with": "text"
+ },
+ {
+  "id": "q16",
+  "text": "What was our Adoption Depth Score for the fourth quarter of 2026?",
+  "category": "undefined",
+  "answer_with": "sql"
+ }
+]

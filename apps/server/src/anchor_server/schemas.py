@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr, StringConstraints
 
 from anchor_engine.llm.settings import ChatProvider, Effort, EmbeddingProvider
 from anchor_engine.ontology import Metric, Ontology, Relationship, Rule, Term
+from anchor_engine.retrieval.lookup import DEFAULT_BUDGET, MAX_BUDGET, MIN_BUDGET
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8192)]
 BuildStatus = Literal[
@@ -26,6 +27,8 @@ __all__ = [
     "Build",
     "BuildRequest",
     "Connect",
+    "ContextRequest",
+    "ContextView",
     "Document",
     "ErrorEvent",
     "Export",
@@ -182,6 +185,42 @@ class TermView(Term):
 class Search(Input):
     query: Text
     limit: int = Field(50, ge=1, le=100)
+
+
+class ContextRequest(Input):
+    question: Text
+    # Longest text to return, in characters. Four characters are about one token.
+    budget: int = Field(DEFAULT_BUDGET, ge=MIN_BUDGET, le=MAX_BUDGET)
+
+
+class ContextView(BaseModel):
+    """What the ontology says about a question, as text ready to show to a model."""
+
+    text: str
+    # Ids of the entries the text contains.
+    terms: list[str]
+    metrics: list[str]
+    rules: list[str]
+    tables: list[str]
+    passages: list[str]
+    # Parts of the organization the question names. Nothing from the others is shown.
+    domains: list[str]
+    # Terms and metrics the question mentions by name, as ``term:<id>`` or ``metric:<id>``.
+    named: list[str]
+    # Words found nowhere in the ontology, its documents or its data.
+    unknown: list[str]
+    # Whether something relevant was left out to respect the budget.
+    truncated: bool
+    build_id: str
+
+
+class OverviewView(BaseModel):
+    """The ontology at a glance, as text ready to show to a model."""
+
+    text: str
+    # Whether the text holds the whole ontology. If not, it is a map of it.
+    complete: bool
+    build_id: str
 
 
 class Question(Input):

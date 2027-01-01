@@ -1,0 +1,3401 @@
+{
+ "aarhus-customer-day-2025-retrospective.md": [
+  {
+   "kind": "rule",
+   "statement": "The Aarhus customer day was held on 23 October 2025 at the Aarhus office and the adjoining training room.",
+   "quote": "Event held on 23 October 2025 at the Aarhus office and the adjoining training room.",
+   "concepts": [
+    "Customer day"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Eighty-four customers and partners attended the Aarhus customer day.",
+   "quote": "Eighty-four customers and partners came,",
+   "concepts": [
+    "Customer day"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The average score for the event was 4.3 out of 5.",
+   "quote": "The average score was 4.3 out of 5.",
+   "concepts": [
+    "Feedback"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Thirty-one leads were logged from the event.",
+   "quote": "Thirty-one leads were logged from the event,",
+   "concepts": [
+    "Lead"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each lead from the event was assigned to an account manager within two working days.",
+   "quote": "each was assigned to an account manager within two working days.",
+   "concepts": [
+    "Lead"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Open table",
+   "statement": "The name for the panel at the customer day, with chairs in a circle and no head seat.",
+   "quote": "The panel is always called the open table, because the chairs are arranged in a circle without a head seat.",
+   "concepts": [
+    "Open table"
+   ]
+  }
+ ],
+ "aarhus-office-move-project-notes.md": [
+  {
+   "kind": "rule",
+   "statement": "The Aarhus office team moves to the Harbour Quarter building over one weekend in mid-November 2025.",
+   "quote": "The move takes place over one weekend in mid-November",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Aarhus office move includes 58 height-adjustable desks plus six spares.",
+   "quote": "58 height-adjustable desks were ordered from a Danish supplier, and six spares are kept",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The kitchen stays on the ground floor of the new Aarhus building, decided on 20 October 2025.",
+   "quote": "the kitchen stays on the ground floor rather than the second",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The moving day checklist for the Aarhus move must be written by 7 November 2025.",
+   "quote": "will be written by 7 November by Pia Thorsen",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "If the lift is not confirmed by 31 October, the box move adds about a day to the schedule.",
+   "quote": "If the lift is not confirmed by 31 October",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Badge readers were fitted in the new Aarhus office but had not yet been tested with the door controller.",
+   "quote": "Badge readers are fitted but not yet tested with the new door controller",
+   "concepts": []
+  }
+ ],
+ "aarhus-printer-faq.md": [
+  {
+   "kind": "rule",
+   "statement": "Aarhus office staff use Secure print and release jobs by tapping their badge at a printer.",
+   "quote": "Send the job from your laptop and choose Secure print",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Unreleased print jobs in the Aarhus office are deleted after 24 hours.",
+   "quote": "Unreleased jobs are deleted after 24 hours",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Only the colour printer by the north window on Aarhus floor 2 takes A3 paper.",
+   "quote": "Only the colour printer by the north window takes A3",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Sleepy printer",
+   "statement": "The staff nickname for the 2019 printer on floor 3 that enters standby after ten minutes.",
+   "quote": "It is the staff nickname for the 2019 model on floor 3",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The floor 3 confidential paper bin in the Aarhus office is emptied on Mondays and Thursdays.",
+   "quote": "The floor 3 bin is emptied on Mondays and Thursdays",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Staff must not replace printer toner themselves and should log it on the printer ticket.",
+   "quote": "Do not replace the toner yourself",
+   "concepts": []
+  }
+ ],
+ "aarhus-wifi-outage-postmortem.md": [
+  {
+   "kind": "rule",
+   "statement": "The Aarhus office Wi-Fi was down from 08:20 to 10:30 on 2 February 2026.",
+   "quote": "The office Wi-Fi was down for 2 hours and 10 minutes, from 08:20 to 10:30",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A controller firmware update was pushed to every access point at once, without a test group.",
+   "quote": "The update was pushed to every access point at once. There was no test group",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The controller was rolled back to the previous build at 10:25 on 2 February 2026.",
+   "quote": "10:25: the controller was rolled back to the previous build",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Future firmware releases will go first to a canary group of five access points.",
+   "quote": "Create a canary group of five access points for every firmware release",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The controller rollback runbook is due by 13 March 2026.",
+   "quote": "Action 3 is due by 13 March 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Wired desks on floor 2 kept working during the Wi-Fi outage, and telephones were not affected.",
+   "quote": "Wired desks on floor 2 kept working, and the telephones were not affected",
+   "concepts": []
+  }
+ ],
+ "aeo-readiness-checklist-2026.md": [
+  {
+   "kind": "definition",
+   "name": "AEO",
+   "statement": "AEO means authorised economic operator, a customs status that the company is applying for.",
+   "quote": "authorised economic operator",
+   "concepts": [
+    "AEO"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Registration extracts for every Kestrand company in the application are no older than 30 days.",
+   "quote": "no older than 30 days",
+   "concepts": [
+    "Registration extract"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Finance confirmed on 12 January 2026 that there is no overdue tax or customs debt.",
+   "quote": "Finance confirmed this on 12 January 2026",
+   "concepts": [
+    "Solvency"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Shipment records are kept for at least five years.",
+   "quote": "Shipment records are kept for at least five years",
+   "concepts": [
+    "Records"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The visitor log at Malmö is to be extended from 9 months to 12 months before filing.",
+   "quote": "It must be extended to 12 months before filing",
+   "concepts": [
+    "Visitor log"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The AEO application is to be filed in March 2026 once every box is ticked.",
+   "quote": "the application will be filed in March 2026",
+   "concepts": [
+    "AEO application"
+   ]
+  }
+ ],
+ "baltic-reseller-agreement-memo-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Baltic Parcel Link signed a twelve-month reseller agreement with the company on 15 January 2026.",
+   "quote": "Baltic Parcel Link, a forwarder based in Tallinn with a depot in Riga, signed a reseller agreement with us on 15 January 2026.",
+   "concepts": [
+    "Baltic Parcel Link"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The reseller agreement renews automatically unless either party gives written notice three months ahead.",
+   "quote": "renews automatically unless either party gives written notice three months ahead.",
+   "concepts": [
+    "Reseller agreement"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Baltic Parcel Link keeps a commission of 8 per cent of the base freight charge on delivered parcels.",
+   "quote": "Baltic Parcel Link keeps a commission of 8 per cent of the base freight charge on delivered parcels, with the surcharges kept by us.",
+   "concepts": [
+    "Commission"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Parcels collected by Baltic Parcel Link come into the network at the Hamburg hub, not directly into Riga.",
+   "quote": "Parcels collected by Baltic Parcel Link come into our network at the Hamburg hub, not directly into Riga.",
+   "concepts": [
+    "Baltic Parcel Link"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Jana Weiss will set up the nightly partner file and test it with 200 parcels.",
+   "quote": "Jana Weiss will set up the nightly file and test it with a sample of 200 parcels.",
+   "concepts": [
+    "Nightly file"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "The Link",
+   "statement": "Internal chat name for Baltic Parcel Link, which must not be used with customers.",
+   "quote": "The partner is called the Link in internal chat.",
+   "concepts": [
+    "Baltic Parcel Link"
+   ]
+  }
+ ],
+ "booking-portal-outage-incident-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The web booking portal was unavailable from 07:40 to 09:15 on 17 November 2026.",
+   "quote": "The web booking portal was unavailable for customers and for shop integrations from 07:40 to 09:15.",
+   "concepts": [
+    "Booking portal"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "412 bookings failed at the first attempt during the outage.",
+   "quote": "During that time 412 bookings failed at the first attempt.",
+   "concepts": [
+    "Outage"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The outage was caused by an expired security certificate on the API gateway.",
+   "quote": "IT found that the security certificate on the API gateway had expired.",
+   "concepts": [
+    "Certificate"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Certificate renewals move to the automated process by 15 December 2026.",
+   "quote": "Jana will move certificate renewals to the automated process by 15 December 2026.",
+   "concepts": [
+    "Certificate"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The first customer message goes out within twenty minutes of the first failure, even before the cause is known.",
+   "quote": "Next time the first message goes within twenty minutes of the first failure, even before the cause is known.",
+   "concepts": [
+    "Customer notice"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Jana Weiss is the IT incident owner for the outage.",
+   "quote": "Incident owner in IT: Jana Weiss.",
+   "concepts": [
+    "Incident"
+   ]
+  }
+ ],
+ "budget-review-q3-2026-minutes.md": [
+  {
+   "kind": "rule",
+   "statement": "Spend at Odense, Turku and Kiel is 4.2 per cent above the plan year to date.",
+   "quote": "Spend at Odense, Turku and Kiel is 4.2 per cent above the plan year to date",
+   "concepts": [
+    "Satellite depots"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The fourth-quarter forecast is raised by EUR 9,500 for Kiel.",
+   "quote": "the fourth-quarter forecast will be raised by EUR 9,500 for Kiel",
+   "concepts": [
+    "Q4 forecast"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Hire costs are 11 per cent under plan because subcontracted capacity was used less over the summer.",
+   "quote": "Hire costs are 11 per cent under plan",
+   "concepts": [
+    "Hire costs"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "No further change is made to the forecast before the year-end count.",
+   "quote": "no further change will be made before the year-end count",
+   "concepts": [
+    "Year-end count"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Business Intelligence will issue the quarterly pack on 13 November 2026.",
+   "quote": "Business Intelligence will issue the quarterly pack on 13 November 2026",
+   "concepts": [
+    "Quarterly pack"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The pack is to show the cost per trunk departure as a separate line.",
+   "quote": "the cost per trunk departure",
+   "concepts": [
+    "Trunk departure"
+   ]
+  }
+ ],
+ "cage-inspection-checklist.md": [
+  {
+   "kind": "rule",
+   "statement": "The base panel of a roll cage may have a split no longer than 5 cm.",
+   "quote": "The base panel is flat, with no split longer than 5 cm.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A failed cage is tagged red and moved to the end rack.",
+   "quote": "Tag the cage red and move it to the end rack of the cage bay.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A red cage stays out of the load until the workshop clears it.",
+   "quote": "A red cage is not loaded until the workshop has cleared it.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Cages are not repaired on the sort floor.",
+   "quote": "Do not repair a cage on the sort floor, even if the fault looks small",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Odense results are written on paper cards at the cage bay.",
+   "quote": "Odense records results on paper cards kept in the box at the cage bay",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A new inspector shadows three cages before signing alone.",
+   "quote": "A new inspector shadows an experienced one for three cages before signing a tag alone.",
+   "concepts": []
+  }
+ ],
+ "case-study-approval-howto-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Case studies use only the figures the customer has already seen in a report, a review or an email.",
+   "quote": "Use only the figures the customer has seen in a report, a review or an email.",
+   "concepts": [
+    "Case study"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A customer quote in a case study is kept to under two sentences.",
+   "quote": "Quote the customer's own words where you can, and keep the quote under two sentences.",
+   "concepts": [
+    "Case study"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "No case study is published until both the sign-off and the account manager confirmation are in the folder.",
+   "quote": "No case study is published until both signatures are in the folder.",
+   "concepts": [
+    "Case study"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Mikkel Dahl signs off the final text of every case study.",
+   "quote": "Mikkel signs off the final text.",
+   "concepts": [
+    "Case study"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Yellow form",
+   "statement": "The customer approval form for a case study, still called by that name though it is now a PDF.",
+   "quote": "We call the approval form the yellow form even though it is now a PDF.",
+   "concepts": [
+    "Yellow form"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A customer may delete any line of the approval form, and the case study is rewritten without it.",
+   "quote": "A customer may delete any line, and the case study is rewritten without it.",
+   "concepts": [
+    "Case study"
+   ]
+  }
+ ],
+ "chat-workspace-channel-guide.md": [
+  {
+   "kind": "rule",
+   "statement": "Replies to the #hub-news channel are not allowed, so readers use a thread instead.",
+   "quote": "Replies are not allowed here; use a thread",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "The watch",
+   "statement": "The shortened name staff use for the #peak-watch channel in November and December.",
+   "quote": "Its nickname is the peak thread, and people often shorten it to \"the watch\"",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The IT service desk archives any channel with no posts for 180 days.",
+   "quote": "A channel with no posts for 180 days is archived by the IT service desk",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "An archived chat channel can be restored on request within 30 days.",
+   "quote": "Archived channels can be restored on request within 30 days",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Personal chat is allowed only in the #aarhus-social channel.",
+   "quote": "Personal chat is allowed in #aarhus-social only",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The #lost-property channel lists items found at the Aarhus office and at each depot.",
+   "quote": "#lost-property lists items found at the Aarhus office and at each depot",
+   "concepts": []
+  }
+ ],
+ "coffee-machine-replacement-memo.md": [
+  {
+   "kind": "rule",
+   "statement": "The Aarhus ground-floor kitchen gets a leased bean-to-cup coffee machine from 25 May 2026.",
+   "quote": "old pod machine goes back to the supplier on Monday 25 May",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The coffee machine lease from Nordbrew Service costs EUR 265 per month for 36 months.",
+   "quote": "leased from Nordbrew Service for 36 months at EUR 265 per month",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Nordbrew lease includes a service visit every two months and all descaling tablets.",
+   "quote": "The lease includes a service visit every two months and all descaling tablets",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Staff must not bring coffee pods from home after the old pod machine goes back.",
+   "quote": "Please do not bring pods from home after that date",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Nordbrew Service gives a 20 minute demonstration on Tuesday 26 May 2026 at 12:00.",
+   "quote": "Nordbrew Service will run a 20 minute demonstration in the kitchen on Tuesday 26 May at 12:00",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Comments on the new coffee machine are due to Pia Thorsen by 15 June 2026.",
+   "quote": "send any comments on the machine, the coffee or the mugs to Pia Thorsen by email before 15 June",
+   "concepts": []
+  }
+ ],
+ "data-privacy-e-learning-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "Staff must not forward spreadsheets to personal addresses and should share a shared drive link instead.",
+   "quote": "Do not forward a spreadsheet to a personal address to work on at home",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The personal data e-learning quiz has 10 questions and a pass mark of 8.",
+   "quote": "The final quiz has 10 questions and the pass mark is 8",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A third quiz attempt needs a new session on the next working day.",
+   "quote": "A third attempt needs a new session the next working day",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Every office employee in Aarhus and Malmö takes the personal data module in their first month.",
+   "quote": "Every office employee in Aarhus and Malmö takes this module in their first month",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The full personal data module takes about 45 minutes across five parts.",
+   "quote": "The full module takes about 45 minutes and is split into five parts",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The personal data certificate is uploaded to the training system automatically once the quiz is passed.",
+   "quote": "The certificate is uploaded to the training system automatically once the quiz is passed",
+   "concepts": []
+  }
+ ],
+ "desk-booking-pilot-plan.md": [
+  {
+   "kind": "rule",
+   "statement": "Twelve desks on the north side of floor 2 become bookable from 1 June to 12 July 2026.",
+   "quote": "Twelve desks on the north side of floor 2 become bookable through the shared calendar from 1 June to 12 July 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The desk pilot aims for at least 70 percent of bookings checked in by 10:00.",
+   "quote": "at least 70 percent of bookings should be checked in by 10:00 on the day",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A desk booking not checked in by 10:00 is released to the walk-in list.",
+   "quote": "A booking not checked in by 10:00 is released to the walk-in list",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The booking licence for the desk pilot costs EUR 2,400 for the pilot period.",
+   "quote": "the booking licence is EUR 2,400 for the pilot period",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A desk can be booked up to ten working days ahead during the pilot.",
+   "quote": "a desk can be booked up to ten working days ahead",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Desk pilot results will be presented at the July office meeting.",
+   "quote": "Results will be presented at the July office meeting",
+   "concepts": []
+  }
+ ],
+ "dock-6-opening-checklist-malmo.md": [
+  {
+   "kind": "rule",
+   "statement": "The dock 6 outbound trailer is confirmed on the dock board first.",
+   "quote": "Confirm the outbound trailer for dock 6 is on the dock board before the first inbound trailer is backed in.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The roller shutter is opened halfway, the seal is checked, then fully opened.",
+   "quote": "Open the roller shutter halfway, check the seal, then open it fully.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The shutter is never left open with nobody at the panel.",
+   "quote": "Do not leave the shutter open with nobody at the panel.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Holding rack",
+   "statement": "The rack at the end of the bay for freight waiting for an outbound trailer.",
+   "quote": "Anything that needs to wait is put on the holding rack at the end of the bay",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Holding rack items are not left overnight.",
+   "quote": "Items on the holding rack are not left overnight.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The leveller is tested for full travel before the first trailer.",
+   "quote": "Check the dock leveller moves freely to full height and back.",
+   "concepts": []
+  }
+ ],
+ "double-payment-postmortem-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Invoice BL-25-1184 from Brightline Labels ApS was paid twice on 18 and 19 November 2025, a total of EUR 6,240.",
+   "quote": "Invoice BL-25-1184 from Brightline Labels ApS was paid twice on 18 and 19 November 2025, a total of EUR 6,240",
+   "concepts": [
+    "Brightline Labels"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The second payment was caught on 27 November by the supplier statement check.",
+   "quote": "The second payment was caught on 27 November by the supplier statement check",
+   "concepts": [
+    "Statement check"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Brightline refunded the full amount on 2 December 2025.",
+   "quote": "Brightline refunded the full amount on 2 December 2025",
+   "concepts": [
+    "Refund"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Invoice-number check",
+   "statement": "The payment system checks invoice numbers for exact matches only.",
+   "quote": "The payment system checks invoice numbers for exact matches only",
+   "concepts": [
+    "Invoice-number check"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A normalised invoice-number check is added before each payment run.",
+   "quote": "Add a normalised invoice-number check before each payment run",
+   "concepts": [
+    "Payment run"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The statement check runs each week for the ten largest suppliers.",
+   "quote": "Run the statement check each week for the ten largest suppliers",
+   "concepts": [
+    "Supplier statement"
+   ]
+  }
+ ],
+ "ecommerce-sales-pitch-training-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "In role play, one pair member runs a twenty-minute discovery call.",
+   "quote": "The other runs a twenty-minute discovery call.",
+   "concepts": [
+    "Discovery call"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Walk-through",
+   "statement": "A follow-up at the shop's warehouse, not to be called a visit.",
+   "quote": "A walk-through is a follow-up at the shop's warehouse.",
+   "concepts": [
+    "Walk-through"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Visits are booked through the field calendar and need a day's notice.",
+   "quote": "visits are booked through the field calendar and need a day's notice.",
+   "concepts": [
+    "Field calendar"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Account managers ask a shop for its last three invoices and one recent complaint instead of criticising another carrier.",
+   "quote": "Ask for the shop's last three invoices and one complaint from the last quarter.",
+   "concepts": [
+    "Objection handling"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Sanne Holm is the trainer for the ECM sales pitch sheet.",
+   "quote": "Trainer: Sanne Holm.",
+   "concepts": [
+    "ECM segment"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The three-parcel test uses a boxed item, a bagged item and a fragile item.",
+   "quote": "Ask the shop to name three of its most common parcel types: a boxed item, a bagged item and something fragile.",
+   "concepts": [
+    "Three-parcel test"
+   ]
+  }
+ ],
+ "esbjerg-satellite-lease-study-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The rent is EUR 9.20 per square metre per month on a five-year term.",
+   "quote": "The rent is EUR 9.20 per square metre per month on a five-year term",
+   "concepts": [
+    "Havnevej unit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The estimated capital cost of the canopy option is EUR 64,000, plus the yard rent.",
+   "quote": "The estimated capital cost is EUR 64,000, plus the yard rent",
+   "concepts": [
+    "Canopy option"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The rain delays recorded in 2025 number 14 mornings.",
+   "quote": "removes the rain delays recorded in 2025 (14 mornings)",
+   "concepts": [
+    "Rain delays"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The decision on the Esbjerg lease is deferred to the September review.",
+   "quote": "The decision is deferred to the September review",
+   "concepts": [
+    "Esbjerg"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "No change to prices has been agreed for Esbjerg.",
+   "quote": "No change to prices has been agreed",
+   "concepts": [
+    "Rate card"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The landlord's acceptance of a break clause after 36 months is still an open question.",
+   "quote": "Whether the landlord accepts a break clause after 36 months",
+   "concepts": [
+    "Break clause"
+   ]
+  }
+ ],
+ "faq-night-shift-depot-keys.md": [
+  {
+   "kind": "rule",
+   "statement": "The key book is signed when a yard gate key is taken.",
+   "quote": "Sign the key book when you take a key, and return it before you leave the site.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The yard gate is closed within 20 minutes of a late trailer arriving.",
+   "quote": "Close the gate again within 20 minutes of the trailer arriving, even if the yard is still busy.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Alarms are not silenced by night staff themselves.",
+   "quote": "Do not silence the alarm yourself, because the panel records who did it.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Fault code 14",
+   "statement": "A door sensor on the east mezzanine that has lost signal.",
+   "quote": "This is usually a door sensor on the east mezzanine that has lost signal.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The dock light override switch is used only by the night lead.",
+   "quote": "should be used only by the night lead",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The first aid box is checked at the start of each month.",
+   "quote": "Check the expiry sticker on the lid at the start of each month and tell the night lead if anything is missing.",
+   "concepts": []
+  }
+ ],
+ "fleet-motor-insurance-renewal-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The annual premium is EUR 412,000, up 6.5 per cent on 2025.",
+   "quote": "The annual premium is EUR 412,000, up 6.5 per cent on 2025",
+   "concepts": [
+    "Motor fleet policy"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Excess on damage to our own vehicles rises from EUR 1,000 to EUR 1,500 per event.",
+   "quote": "Excess on damage to our own vehicles rises from EUR 1,000 to EUR 1,500 per event",
+   "concepts": [
+    "Excess"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Chief Financial Officer approved the renewal on 27 November 2025.",
+   "quote": "The Chief Financial Officer approved the renewal on 27 November 2025",
+   "concepts": [
+    "Renewal"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Windscreen cover is included at no extra cost for vehicles under four years old.",
+   "quote": "Windscreen cover is included at no extra cost for vehicles under four years old",
+   "concepts": [
+    "Windscreen cover"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Fleet has agreed to fit reversing cameras to new vehicles from March 2026.",
+   "quote": "Fleet has agreed to fit reversing cameras to new vehicles from March 2026",
+   "concepts": [
+    "Reversing camera"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The insurer asked for telematics data from every truck over 7.5 tonnes for the first 60 days of 2026.",
+   "quote": "The request covers the first 60 days of 2026 only",
+   "concepts": [
+    "Telematics"
+   ]
+  }
+ ],
+ "forklift-battery-charging-aarhus.md": [
+  {
+   "kind": "rule",
+   "statement": "Charger connections are not broken while the charging light is on.",
+   "quote": "Never disconnect a charger that is still showing the charging light.",
+   "concepts": [
+    "Forklift battery"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A truck with a dark charge indicator after ten minutes is tagged red.",
+   "quote": "Put a red tag on any truck whose charge indicator stays dark after ten minutes on the charger.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The charger log is opened on the clipboard at the post before any connection.",
+   "quote": "Open the charger log on the clipboard hung on the post.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Top-ups between shifts are limited to Bay A.",
+   "quote": "Top-ups are done in Bay A only, so that the long charges in Bay D are not interrupted.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "West row",
+   "statement": "The bays A to D along the workshop yard wall.",
+   "quote": "West row means bays A to D along the workshop yard wall.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The battery cover of a faulty truck is not opened by the operator.",
+   "quote": "Do not open the battery cover yourself.",
+   "concepts": []
+  }
+ ],
+ "fuel-card-faq-odense-drivers.md": [
+  {
+   "kind": "rule",
+   "statement": "Pump 2 at the Odense satellite yard is the pump drivers use.",
+   "quote": "Pump 2 at the Odense satellite yard.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The card reader on pump 1 has been out of use since May 2025.",
+   "quote": "The card reader on pump 1 has been out of use since May 2025",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A declined card is not retried at the pump three times.",
+   "quote": "Do not try the card three times at the pump, because the reader then holds it for the rest of the day.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The mileage log is written before the vehicle leaves the yard.",
+   "quote": "Write the vehicle number, the odometer reading and your initials before you leave the yard.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Fuel is dispensed into vehicles only, never into jerry cans for vehicles.",
+   "quote": "Fuel goes into vehicles from the pump only.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Driver board",
+   "statement": "The board in the canteen corridor that holds the mileage log sheet.",
+   "quote": "clipped to the driver board in the canteen corridor",
+   "concepts": []
+  }
+ ],
+ "germany-ecommerce-market-notes-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "There are 37 web shops in the Hamburg to Bremen corridor on the current prospect list.",
+   "quote": "There are 37 web shops in the Hamburg to Bremen corridor on the current prospect list.",
+   "concepts": [
+    "Prospect list"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Eleven prospects have asked for a locker option and nine have asked about returns.",
+   "quote": "Eleven have asked for a locker option and nine have asked about returns.",
+   "concepts": [
+    "Prospect list"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The team should not repeat the rival's entry price figure to customers.",
+   "quote": "the team should not repeat the figure to customers.",
+   "concepts": [
+    "Competitor pricing"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Corridor",
+   "statement": "The three-city area between Hamburg and Bremen used in the German market notes.",
+   "quote": "a corridor means the three-city area between Hamburg and Bremen, with Lübeck and Hanover left out for now.",
+   "concepts": [
+    "Corridor"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The German market notes are internal estimates and are not audited figures.",
+   "quote": "These are internal estimates from our own pipeline and from trade press.",
+   "concepts": [
+    "Market notes"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Lukas Brandt will visit five shops in June 2026.",
+   "quote": "Lukas will visit five shops in June and bring the feedback to the Hamburg pilot review.",
+   "concepts": [
+    "Market notes"
+   ]
+  }
+ ],
+ "greenledger-tool-description.md": [
+  {
+   "kind": "definition",
+   "name": "Greenledger",
+   "statement": "Greenledger is a hosted tool that estimates the CO2 for a customer's shipments from distance, vehicle type and load factor.",
+   "quote": "is a hosted tool that estimates the CO2 for a customer's shipments",
+   "concepts": [
+    "Greenledger"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The figures from Greenledger are estimates in kilograms per shipment.",
+   "quote": "The figures are estimates in kilograms per shipment",
+   "concepts": [
+    "Emissions estimate"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A licence that has not been used for 60 days is withdrawn.",
+   "quote": "a licence that has not been used for 60 days is withdrawn",
+   "concepts": [
+    "Licence"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The company holds twenty named licences for Greenledger.",
+   "quote": "The company holds twenty named licences",
+   "concepts": [
+    "Licences"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each emissions statement quotes the Greenledger method version.",
+   "quote": "Quote the method version in every statement",
+   "concepts": [
+    "Method version"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Results from method version 1.x must not be compared with version 2.1.",
+   "quote": "results from version 1.x must not be compared with it",
+   "concepts": [
+    "Method version"
+   ]
+  }
+ ],
+ "hamburg-hub-internal-audit-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The audit was carried out from 6 to 8 October 2025 at the Hamburg hub.",
+   "quote": "Audit carried out 6 to 8 October 2025",
+   "concepts": [
+    "Internal audit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Racks in use without a load plate cannot be checked against their rated load.",
+   "quote": "Racks in use without a load plate cannot be checked against their rated load",
+   "concepts": [
+    "Load plate"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Hamburg hub received the overall rating Satisfactory, with actions.",
+   "quote": "Satisfactory, with actions",
+   "concepts": [
+    "Audit rating"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Fire door 3 is to be fitted with a closer, reported by 31 January 2026.",
+   "quote": "Fire door 3 is to be fitted with a closer",
+   "concepts": [
+    "Fire door"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Calibration certificates were found for only two of the six pallet scales.",
+   "quote": "certificates were found for only two",
+   "concepts": [
+    "Pallet scale"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The major finding was closed at the follow-up visit on 14 April 2026.",
+   "quote": "The major finding was closed on that date",
+   "concepts": [
+    "Follow-up visit"
+   ]
+  }
+ ],
+ "helpdesk-tool-supplier-review.md": [
+  {
+   "kind": "rule",
+   "statement": "The IT service desk recommended signing with Brightdesk for 36 months from 1 March 2026.",
+   "quote": "Sign with Brightdesk for 36 months from 1 March 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Brightdesk costs EUR 14 per agent per month, against EUR 19 for Fieldhelp.",
+   "quote": "Brightdesk offers a per-agent licence at EUR 14 per agent per month",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Brightdesk scored 4.2 on average in the supplier review, and Fieldhelp scored 3.6.",
+   "quote": "Brightdesk scored 4.2 on average and Fieldhelp scored 3.6",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The desk asked Brightdesk for a 90-day export clause before signature.",
+   "quote": "Ask the supplier to add a 90-day export clause before signature",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Brightdesk trial covered 240 tickets and three agents on the Aarhus desk.",
+   "quote": "The trial covered 240 tickets and three agents on the Aarhus desk",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Fieldhelp scored lower on exit terms because its export needed manual cleaning.",
+   "quote": "its export produced files that needed manual cleaning",
+   "concepts": []
+  }
+ ],
+ "hiring-panel-minutes-depot-supervisor.md": [
+  {
+   "kind": "rule",
+   "statement": "The hiring panel agreed to offer the depot supervisor post in Odense to Tove Hendriksen.",
+   "quote": "The panel agreed to offer the post to Tove Hendriksen",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Odense depot supervisor was due to start on 1 May 2025 with a six-week probation.",
+   "quote": "Start date 1 May 2025, with a six-week probation period",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Candidates scored from 1 to 5 on shift planning, coaching and safety leadership.",
+   "quote": "scored each candidate from 1 to 5 on three criteria: shift planning, coaching and safety leadership",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Candidates who were not offered the post receive their feedback by email from Sofie Brandt, not from the panel.",
+   "quote": "will receive feedback by email from Sofie Brandt, not from the panel",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Anders Kjær will draft a 30-day check-in template for the probation review by 4 April 2025.",
+   "quote": "Anders Kjær will draft a 30-day check-in template for the probation review",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Practice briefing",
+   "statement": "A short role play in which a candidate runs a morning shift briefing for the second interview round.",
+   "quote": "ran a practice briefing for a morning shift",
+   "concepts": []
+  }
+ ],
+ "how-to-label-printer-satellite-kolding.md": [
+  {
+   "kind": "rule",
+   "statement": "The labels feed from the bottom when the new roll is loaded.",
+   "quote": "Load the new roll with the labels feeding from the bottom, as shown in the picture on the inside of the lid.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The printer is switched off at the back before the roll is changed.",
+   "quote": "Turn the printer off at the switch on the back and wait for the display to go dark.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The print head is never touched with bare fingers.",
+   "quote": "Never touch the head with your fingers, because the oil marks show up as faint lines on every label after that.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Test label",
+   "statement": "A label printed after a roll change to check print and scan.",
+   "quote": "Print a test label and scan it with a handheld.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Two printer failures in one shift are reported to the satellite manager.",
+   "quote": "tell the Kolding satellite manager if the printer fails twice in one shift",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A new label order is placed when fewer than four rolls remain.",
+   "quote": "When the count drops below four rolls, the satellite manager is asked to place the order with the stores team.",
+   "concepts": []
+  }
+ ],
+ "incident-report-dock5-pallet-truck-hamburg.md": [
+  {
+   "kind": "rule",
+   "statement": "A loaded pallet truck struck an empty trailer at dock 5 in April 2026.",
+   "quote": "A powered pallet truck carrying two full pallets of return cartons struck the side skirt of an empty trailer parked at dock 5",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Returns cage",
+   "statement": "The cage at Hamburg where return cartons are collected before loading.",
+   "quote": "had collected the pallets from the returns cage",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The lane marking at the dock edge was faded for about two metres.",
+   "quote": "The lane marking at the dock edge was faded for about two metres",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The pallet truck horn was worn and the warning was heard late.",
+   "quote": "The horn on the pallet truck was worn and the driver did not hear the dispatcher until late.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The facilities contractor is asked to quote for new lane markings by 15 May.",
+   "quote": "the facilities contractor is asked to quote by 15 May",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Trailer brakes at dock 5 are not released before dispatch confirms parking.",
+   "quote": "Dispatch to confirm trailer parking at dock 5 with the yard before any brake is released.",
+   "concepts": []
+  }
+ ],
+ "industrial-spare-parts-express-offer-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "A spare part booked before 15:30 on a working day is picked up the same afternoon for the local area.",
+   "quote": "A part booked before 15:30 on a working day is picked up the same afternoon for the local area",
+   "concepts": [
+    "Express service"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Express spare parts are delivered on the next working morning across the hub corridor.",
+   "quote": "delivered on the next working morning for the hub corridor.",
+   "concepts": [
+    "Express service"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Account managers do not quote a price in writing from the one-pager, and price questions go to Commercial.",
+   "quote": "Do not quote a price in writing from this sheet; price questions go to Commercial through the usual route.",
+   "concepts": [
+    "Spare parts"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Late hold",
+   "statement": "A booking that arrives after 15:30, which goes on the next day's list without a new price.",
+   "quote": "The team calls a booking that arrives after 15:30 a late hold, not a late booking.",
+   "concepts": [
+    "Late hold"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Mikkel Dahl prepared the industrial spare parts one-pager.",
+   "quote": "Prepared by Mikkel Dahl for the industrial sales list.",
+   "concepts": [
+    "Spare parts"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The spare parts desk works from 06:00 to 18:00 on working days.",
+   "quote": "The desk works from 06:00 to 18:00 on working days.",
+   "concepts": [
+    "Spare parts desk"
+   ]
+  }
+ ],
+ "internal-comms-working-group-minutes.md": [
+  {
+   "kind": "rule",
+   "statement": "The old Aarhus lobby bulletin board is retired by 31 July 2026.",
+   "quote": "The old bulletin board is retired by 31 July 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The monthly internal digest is sent on the first working day of each month.",
+   "quote": "A monthly digest will be sent on the first working day of each month",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "58 percent of 120 surveyed staff said they missed news from the depots.",
+   "quote": "58 percent of respondents missed news from the depots",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Ida Mortensen will circulate the digest template by 26 June 2026.",
+   "quote": "Ida Mortensen drafts the digest template and circulates it by 26 June",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The first monthly digest goes out on 3 August 2026.",
+   "quote": "The first digest goes out on 3 August 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The fire drill calendar moves from the old bulletin board to the Hub pinboard.",
+   "quote": "Its one useful notice, the fire drill calendar, moves to the Hub pinboard",
+   "concepts": []
+  }
+ ],
+ "intranet-announcement-how-to.md": [
+  {
+   "kind": "rule",
+   "statement": "Intranet headlines on depot kiosks must be no more than 60 characters, or they are cut off.",
+   "quote": "Give the post a headline of no more than 60 characters. Longer headlines are cut off on the depot kiosks",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Sticky",
+   "statement": "A sticky is a banner shown on every depot kiosk for up to 48 hours.",
+   "quote": "A sticky is a banner for up to 48 hours on every kiosk in the network",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Stickies are for time-sensitive notices only; general news goes on the pinboard.",
+   "quote": "Do not use a sticky for a general news item; put that on the pinboard instead",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Intranet post images must be uploaded at 1600 by 900 pixels.",
+   "quote": "Upload one image at 1600 by 900 pixels",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Ida Mortensen reviews intranet post drafts on weekdays before 14:00.",
+   "quote": "She reads drafts on weekdays before 14:00",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Questions about the Kestrand Hub go to the IT service desk, not the comms inbox.",
+   "quote": "Questions about the Hub itself go to the IT service desk, not to the comms inbox",
+   "concepts": []
+  }
+ ],
+ "it-laptop-loan-checklist.md": [
+  {
+   "kind": "rule",
+   "statement": "A loan laptop may not be left in a van overnight, even inside a locked depot.",
+   "quote": "Leaving it in a van overnight is not permitted, even inside a locked depot",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Walk-in collections of loan laptops at the Aarhus IT cupboard happen on Tuesdays only.",
+   "quote": "Walk-ins are taken on Tuesdays only.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Grey tag",
+   "statement": "The serial number sticker on a loan laptop, which the IT desk calls a grey tag.",
+   "quote": "The desk calls these stickers grey tags",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The docking station PIN must never be written on the carry sleeve.",
+   "quote": "Do not write the PIN on the carry sleeve.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A loan is closed only once the returned serial number matches the ticket.",
+   "quote": "the loan is closed only when the serial number matches",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Loans still open after 90 days are reviewed by the desk lead, Mikkel Dahl.",
+   "quote": "Loans still open after 90 days are reviewed by the desk lead, Mikkel Dahl",
+   "concepts": []
+  }
+ ],
+ "kestrand-post-q1-2026-newsletter.md": [
+  {
+   "kind": "rule",
+   "statement": "Winter Parcel brought 96 new web shops to the company in its first season.",
+   "quote": "Winter Parcel brought 96 new web shops to us in its first season, and their bookings grew through January.",
+   "concepts": [
+    "Winter Parcel"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Two lockers at the Risskov satellite depot opened to shoppers in March 2026, with the pilot running until August.",
+   "quote": "From March two lockers at our Risskov satellite depot let shoppers collect their parcels in the evening.",
+   "concepts": [
+    "Locker pilot"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A returns label service is in planning for autumn 2026, and customers will be told before bookings open.",
+   "quote": "A returns label service is in planning for this autumn, and we will write to you before it opens for bookings.",
+   "concepts": [
+    "Returns label"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Customers are asked not to forward the locker address unless they have asked for it.",
+   "quote": "Please do not forward the locker address to customers who have not asked for it.",
+   "concepts": [
+    "Locker"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Survey respondents enter a draw for a EUR 50 voucher for their next booking.",
+   "quote": "Everyone who finishes the survey enters a draw for a EUR 50 voucher for their next booking.",
+   "concepts": [
+    "Survey"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Mikkel Dahl drafted the Q1 2026 newsletter for review by Oskar Lindqvist.",
+   "quote": "Draft by Mikkel Dahl for review by Oskar Lindqvist.",
+   "concepts": [
+    "Kestrand Post"
+   ]
+  }
+ ],
+ "kronvik-customs-broker-nda-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Both parties agreed a mutual NDA before the pilot started on 3 March 2025.",
+   "quote": "Both parties agreed a mutual NDA before the pilot started on 3 March 2025",
+   "concepts": [
+    "NDA"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Confidential information",
+   "statement": "Confidential information covers customer identities, agreed rates and declarations, in any form.",
+   "quote": "Confidential information covers customer identities, agreed rates and declarations, in any form",
+   "concepts": [
+    "Confidential information"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Obligations under the Kronvik NDA last for three years after the agreement ends.",
+   "quote": "Obligations last for three years after the agreement ends",
+   "concepts": [
+    "Kronvik Customs Brokers"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Kronvik may not use our data to train its own declaration software.",
+   "quote": "Kronvik may not use our data to train its own declaration software",
+   "concepts": [
+    "Kronvik Customs Brokers"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Kronvik asked for a six-month notice period; the company agreed one month.",
+   "quote": "We agreed one month",
+   "concepts": [
+    "Notice period"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Copying declaration extracts to a personal drive for training was refused.",
+   "quote": "this was refused, and training uses anonymised samples",
+   "concepts": [
+    "Anonymised samples"
+   ]
+  }
+ ],
+ "long-service-awards-memo.md": [
+  {
+   "kind": "rule",
+   "statement": "Kestrand's 2026 long-service awards mark staff who reach 5, 10, 15 and 20 years.",
+   "quote": "mark staff who reach 5, 10, 15 and 20 years with Kestrand",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Line managers must send long-service award nominations to People and Culture by 4 December 2026.",
+   "quote": "Line managers send nominations to People and Culture by 4 December 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Aarhus long-service awards ceremony takes place in the canteen on 15 December 2026 at 15:00.",
+   "quote": "The Aarhus ceremony takes place in the canteen on Tuesday 15 December 2026 at 15:00",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each long-service award is an engraved glass token with the year of service.",
+   "quote": "Each award is an engraved glass token with the year of service and the Kestrand mark",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "People and Culture checks nominations against the payroll start date and asks for no reason.",
+   "quote": "checks the start date against the payroll record and does not need a reason",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Malmö and Hamburg staff receive their long-service tokens by post in January.",
+   "quote": "Colleagues in Malmö, Hamburg and the satellite depots will receive theirs by post in January",
+   "concepts": []
+  }
+ ],
+ "malmo-roller-shutter-incident-report.md": [
+  {
+   "kind": "rule",
+   "statement": "A roller shutter on dock 6 at the Malmö hub stopped mid-travel on 19 August 2025.",
+   "quote": "The roller shutter on dock 6 stopped with its bottom edge 1.2 metres above the ground",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The sensor cable on dock 6 had been crushed by a pallet truck in July 2025.",
+   "quote": "The sensor cable had been crushed by a pallet truck in July",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The duty manager was phoned at 06:58 on 19 August 2025 about the dock 6 shutter.",
+   "quote": "The duty manager was phoned at 06:58",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A metal guard will be fitted over the sensor cable on docks 4, 5 and 6 at the Malmö hub.",
+   "quote": "Fit a metal guard over the sensor cable at the base of dock 6 and at docks 4 and 5",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Nordic Doors Service replaced the bottom edge sensor on dock 6 on 19 August 2025.",
+   "quote": "a contractor, Nordic Doors Service, attended at 14:10 and replaced the bottom edge sensor",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Dock 6 at the Malmö hub reopened on 20 August 2025 after three sensor tests.",
+   "quote": "Dock 6 reopened on 20 August after the sensor was tested three times",
+   "concepts": []
+  }
+ ],
+ "malmo-waste-permit-renewal-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The new Malmö hub waste permit is valid until 31 December 2031 and replaces the 2016 permit.",
+   "quote": "The new permit is valid until 31 December 2031 and replaces the permit issued in 2016",
+   "concepts": [
+    "Waste permit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Wood pallets are collected separately from other waste and recorded on the monthly waste sheet.",
+   "quote": "Wood pallets must be collected separately from other waste",
+   "concepts": [
+    "Waste sheet"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The oil separator at the trailer wash is inspected every quarter by an approved firm.",
+   "quote": "The oil separator at the trailer wash is inspected every quarter by an approved firm",
+   "concepts": [
+    "Oil separator"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The monthly collection fee under the waste contract is EUR 2,850.",
+   "quote": "The monthly collection fee is EUR 2,850",
+   "concepts": [
+    "Collection fee"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Facilities reports the first quarterly oil separator inspection to Legal by 30 April 2026.",
+   "quote": "Facilities to report the first quarterly oil separator inspection to Legal by 30 April 2026",
+   "concepts": [
+    "Inspection"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The authority asked for a plan for the damaged racking area beside the waste compound.",
+   "quote": "The authority asked for a plan for the damaged racking area beside the compound",
+   "concepts": [
+    "Waste compound"
+   ]
+  }
+ ],
+ "malmo-wellbeing-room-project-notes.md": [
+  {
+   "kind": "rule",
+   "statement": "The Malmö hub wellbeing room is a converted store room beside the staff entrance.",
+   "quote": "store room beside the staff entrance is empty for most of the day",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Malmö quiet corner works run from 5 to 30 October 2026.",
+   "quote": "Works run from 5 to 30 October 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Malmö quiet corner is not bookable and is open to all staff from the staff entrance.",
+   "quote": "The room is not bookable. It is open to all staff from the staff entrance",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The converted wellbeing room at Malmö is 14 square metres.",
+   "quote": "The room is 14 square metres",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Västra Bygg AB is replacing the lighting and fitting the sink in the Malmö quiet corner.",
+   "quote": "The contractor, Västra Bygg AB, is replacing the lighting and fitting the sink",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Malmö wellbeing room opens on 2 November 2026.",
+   "quote": "The room opens on 2 November 2026",
+   "concepts": []
+  }
+ ],
+ "memo-cage-tags-kolding-trial.md": [
+  {
+   "kind": "rule",
+   "statement": "Every Kolding roll cage gets a numbered tag from 1 June 2026.",
+   "quote": "From 1 June 2026 every roll cage at Kolding carries a numbered plastic tag on its handle.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Kolding was losing track of roughly 30 roll cages a month.",
+   "quote": "The Kolding team has been losing track of roughly 30 roll cages a month",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The tag trial lasts six weeks, to 12 July 2026.",
+   "quote": "The trial runs for six weeks, to 12 July 2026.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A tag from a scrapped cage is not reused.",
+   "quote": "Do not reuse a tag from a cage that has been scrapped",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Tag log",
+   "statement": "The record that matches each roll cage number to its tag.",
+   "quote": "The cage number is entered in the tag log when the tag is fitted.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Tags are removed if the trial does not reduce the count.",
+   "quote": "If the trial does not reduce the count, the tags are removed from the cages and the tag log is archived.",
+   "concepts": []
+  }
+ ],
+ "near-miss-trailer-rollforward-malmo-2026-09.md": [
+  {
+   "kind": "rule",
+   "statement": "A tractor unit was moved while its trailer was still being unloaded on dock 3.",
+   "quote": "A trailer was partly unloaded on dock 3 when its tractor unit was moved by a yard driver",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The wheel chocks were stored on the far side of the yard.",
+   "quote": "The wheel chocks were stored on the far side of the yard instead of on the dock.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Yard drivers check the dock board before moving a trailer parked at a dock.",
+   "quote": "Yard drivers check the dock board before moving any trailer that is parked at a dock.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Dock board",
+   "statement": "The whiteboard at the yard gate showing which trailer is at which dock.",
+   "quote": "The dock board is the whiteboard at the yard gate that shows which trailer is at which dock.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A yard team briefing on half-unloaded trailers is planned by Erik Holm.",
+   "quote": "Erik Holm will brief the yard team on the difference between an empty trailer and a half-unloaded one.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A half-unloaded trailer left overnight is chocked and carries a yellow card.",
+   "quote": "A trailer left half unloaded overnight is chocked and marked with a yellow card on its rear door.",
+   "concepts": []
+  }
+ ],
+ "new-starter-phone-training-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "Customer Service trainees read tracking numbers back in groups of four during the phone training.",
+   "quote": "read the number back in groups of four, and pause after each group",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A call-record notes summary should stay under 30 words.",
+   "quote": "should be a single summary of under 30 words",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A trainee passes the phone handling course with seven of eight checklist points.",
+   "quote": "A trainee passes with seven of the eight checklist points in the final role play",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Every phone role play uses training accounts, so no real customer is called during training.",
+   "quote": "Every role play uses the training accounts, so no real customer is called",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Four-four rule",
+   "statement": "The habit of reading a tracking number back to the caller in groups of four.",
+   "quote": "Agents in the room call this the four-four rule",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Malene Ahlgren",
+   "statement": "Malene Ahlgren is the senior agent who trains new Customer Service starters on phone handling.",
+   "quote": "Trainer: Malene Ahlgren, senior agent",
+   "concepts": []
+  }
+ ],
+ "nordic-logistics-expo-2025-notes.md": [
+  {
+   "kind": "rule",
+   "statement": "The Nordic Logistics Expo was held in Malmö on 11 and 12 March 2025.",
+   "quote": "The expo ran in Malmö on 11 and 12 March 2025.",
+   "concepts": [
+    "Nordic Logistics Expo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The expo team captured 62 leads, and the sales team followed up 58 of them within a week.",
+   "quote": "We captured 62 leads on the scanner app, and the sales team followed up 58 of them within a week.",
+   "concepts": [
+    "Lead"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The company does not offer Sunday collection and should not imply that it does.",
+   "quote": "We do not offer that today and should not imply it.",
+   "concepts": [
+    "Sunday collection"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "About a third of the brochures printed for the expo went unused.",
+   "quote": "About a third went unused.",
+   "concepts": [
+    "Brochure"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Contact",
+   "statement": "A visitor counted after a badge scan alone, before any real conversation.",
+   "quote": "The team counts a scanned visitor as a contact after a badge scan alone.",
+   "concepts": [
+    "Contact"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Contacts and leads are kept separate in the monthly funnel report.",
+   "quote": "This matters for the monthly funnel report, so please keep the two separate.",
+   "concepts": [
+    "Funnel report"
+   ]
+  }
+ ],
+ "nordvik-key-account-review-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The Nordvik Home key account review was held on 9 June 2026 at the Aarhus office.",
+   "quote": "Meeting held 9 June 2026 at the Aarhus office.",
+   "concepts": [
+    "Nordvik Home"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Nordvik Home sends about 1,900 shipments a month and expects Q4 2026 volumes to rise by about 20 per cent.",
+   "quote": "sending about 1,900 shipments a month.",
+   "concepts": [
+    "Nordvik Home"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Sofa run",
+   "statement": "The Nordvik customer name for large-item bookings.",
+   "quote": "Its own customers call large-item bookings the sofa run,",
+   "concepts": [
+    "Sofa run"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A packaging sample for Nordvik's oversized items is due by 30 June 2026.",
+   "quote": "We agreed to send a packaging sample by 30 June 2026.",
+   "concepts": [
+    "Nordvik Home"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Nordvik Home becomes the first customer on the returns label pilot from September 2026.",
+   "quote": "Nordvik will be the first customer on the returns label pilot from September.",
+   "concepts": [
+    "Returns label"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Escalations on the Nordvik account go to Sanne Holm first.",
+   "quote": "Escalations go to Sanne first, and Sanne decides whether Oskar needs to join.",
+   "concepts": [
+    "Nordvik Home"
+   ]
+  }
+ ],
+ "northern-germany-retail-pilot-review-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The Hamburg click-and-collect pilot ran from 8 July to 19 September 2025 at a single drop shelf of 60 positions.",
+   "quote": "From 8 July to 19 September 2025 a home furnishings retailer with four stores around Hamburg sent its online returns and click-and-collect orders through a drop shelf at the Hamburg hub.",
+   "concepts": [
+    "Pilot"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The retailer's reports show 71 per cent of pilot parcels collected within three days.",
+   "quote": "The retailer's own reports show 71 per cent collected within three days.",
+   "concepts": [
+    "Drop shelf"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The home furnishings retailer will not be extended to other stores before the Q1 2026 review.",
+   "quote": "The retailer is not extended to other stores until the Q1 2026 review.",
+   "concepts": [
+    "Pilot"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Drop shelf",
+   "statement": "A shelf at the hub where a customer collects a parcel with a four-digit code.",
+   "quote": "Customers picked up their parcels from the shelf with a four-digit code sent by text message.",
+   "concepts": [
+    "Drop shelf"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Parcels not collected from the drop shelf within seven days return to the sender under the retailer's written agreement.",
+   "quote": "Parcels not collected within seven days went back to the sender, which the retailer had agreed in writing before the pilot started.",
+   "concepts": [
+    "Drop shelf"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Lukas Brandt will rebuild the shelf plan for two shelves.",
+   "quote": "Lukas will rebuild the shelf plan for two shelves and a rule that clears shelf positions daily.",
+   "concepts": [
+    "Shelf plan"
+   ]
+  }
+ ],
+ "onboarding-buddy-plan-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The 2026 onboarding buddy pilot runs from February to June 2026 in Malmö and Odense.",
+   "quote": "The pilot runs from February to June 2026 in the Malmö hub and the Odense depot",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A depot onboarding buddy must have at least six months in the role and have completed the scanner training.",
+   "quote": "has been in the role for at least six months and has completed the scanner training course",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The onboarding buddy meets the new starter for 15 minutes each working day for the first ten working days.",
+   "quote": "meets the new starter for 15 minutes each working day in the first ten working days",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The 2025 baseline for depot starters leaving within 30 days was 14 percent in Malmö and Odense.",
+   "quote": "with the 2025 baseline of 14 percent in the same two sites",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each buddy fills in a buddy log sheet with four boxes after every meeting.",
+   "quote": "fill in a buddy log sheet after each meeting",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The buddy pilot is reviewed at the June 2026 operations meeting.",
+   "quote": "The review is scheduled for the June 2026 operations meeting",
+   "concepts": []
+  }
+ ],
+ "pallet-wrap-reorder-procedure.md": [
+  {
+   "kind": "rule",
+   "statement": "Stock is counted on the first working day of each week, and a requisition is raised when fewer than four pallets of stretch film remain.",
+   "quote": "raise a requisition in the purchasing portal",
+   "concepts": [
+    "Stretch film"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The reorder level was set after the shortage in November 2025, when the wrap run stopped for two shifts.",
+   "quote": "the wrap run stopped for two shifts",
+   "concepts": [
+    "Wrap run"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A standard stretch film order from Ostkap Packaging is 12 pallets.",
+   "quote": "A standard order is 12 pallets",
+   "concepts": [
+    "Ostkap Packaging"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each requisition gets one purchase order number, and one requirement is never split across two numbers.",
+   "quote": "Each requisition gets one purchase order number",
+   "concepts": [
+    "Purchase order"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Red roll",
+   "statement": "The red roll is the heavier-gauge SF-500 film used by the wrap run for heavy pallets.",
+   "quote": "is SF-500 with the heavier gauge",
+   "concepts": [
+    "Red roll"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Corner board",
+   "statement": "Corner board in this procedure means the cardboard edge protector used on pallet corners.",
+   "quote": "means the cardboard edge protector",
+   "concepts": [
+    "Corner board"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Stretch film is stored out of direct sunlight and never left on the wrap store floor.",
+   "quote": "Store the film out of direct sunlight",
+   "concepts": [
+    "Wrap store"
+   ]
+  }
+ ],
+ "parcel-locker-vendor-evaluation-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Lockwise was chosen for a two-locker pilot at the Risskov satellite depot from 1 March 2026.",
+   "quote": "Lockwise is chosen for a pilot of two lockers at the Risskov satellite depot from 1 March 2026.",
+   "concepts": [
+    "Lockwise"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Lockwise quoted EUR 290 per locker per month, with installation billed once.",
+   "quote": "They quoted EUR 290 per locker per month, with installation billed once.",
+   "concepts": [
+    "Lockwise"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The vendor scores were Lockwise 81, Parcelbox Nord 74 and Kiosk Lane 62.",
+   "quote": "Lockwise scored 81, Parcelbox Nord 74 and Kiosk Lane 62.",
+   "concepts": [
+    "Vendor scoring"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each locker vendor was asked for a 60-compartment unit with a 24-hour fault response.",
+   "quote": "Each was asked for a 60-compartment unit in a 2-metre footprint, a booking-portal integration, and a service contract with a 24-hour fault response.",
+   "concepts": [
+    "Locker"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The locker pilot runs for six months.",
+   "quote": "The pilot runs for six months.",
+   "concepts": [
+    "Locker pilot"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Compartment",
+   "statement": "One locker door, as opposed to the whole cabinet.",
+   "quote": "Compartment means one locker door.",
+   "concepts": [
+    "Compartment"
+   ]
+  }
+ ],
+ "plan-aarhus-returns-bay-2027.md": [
+  {
+   "kind": "rule",
+   "statement": "Aarhus returns grew by about a fifth since 2025.",
+   "quote": "Returns at Aarhus have grown by about a fifth since 2025",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Returns move to bay 9 with three lanes.",
+   "quote": "Bay 9 gets three lanes: one for inbound returns carts, one for sorted returns waiting for pickup and one for damaged returns that need a photograph.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The old cage bay is kept for roll cages only.",
+   "quote": "The current cage bay is kept for roll cages only.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Layout work is scheduled for early February 2027.",
+   "quote": "Layout work is done in the first two weeks of February 2027 by the facilities team.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The bay 9 layout is estimated at 14,000 euros.",
+   "quote": "The estimated cost is 14,000 euros for the floor markings, signs and two new racks.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Slippery yard floor in February is a risk for the bay 9 markings.",
+   "quote": "The main risk is slippery yard floor in February, so the markings should be non-slip paint",
+   "concepts": []
+  }
+ ],
+ "plan-hamburg-yard-lighting-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The Hamburg yard has 18 mast lights fitted in 2011.",
+   "quote": "The yard at Hamburg has 18 mast lights that were fitted in 2011.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Six yard near misses in 2026 were logged as poor visibility at night.",
+   "quote": "Six near misses in the yard in 2026 were logged as poor visibility at night",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Mast lights are replaced in groups of six at night.",
+   "quote": "The work is done at night in groups of six, so that a third of the parking area is dark at any time",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Each lighting group gets a sensor so lights stay on during trailer moves.",
+   "quote": "The contractor will fit a sensor to each group so that lights stay on while a trailer is being moved.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The north corner feeder cost is still open.",
+   "quote": "The north corner feeder is not yet costed.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Jens brings two quotes for the feeder to the February meeting.",
+   "quote": "Jens will bring the quotes to the February meeting",
+   "concepts": []
+  }
+ ],
+ "pollwise-dpa-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Pollwise processes personal data only on written instructions from Kestrand.",
+   "quote": "Pollwise processes personal data only on written instructions from Kestrand",
+   "concepts": [
+    "Pollwise ApS"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Hosting for the Pollwise survey is in Ireland.",
+   "quote": "Hosting is in Ireland",
+   "concepts": [
+    "Pollwise ApS"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Survey responses are deleted 180 days after the survey closes.",
+   "quote": "Survey responses are deleted 180 days after the survey closes",
+   "concepts": [
+    "Customer survey"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Pollwise notifies us within 48 hours of a suspected personal data breach.",
+   "quote": "Pollwise notifies us within 48 hours of a suspected personal data breach",
+   "concepts": [
+    "Data breach"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Pollwise has accepted the firmer warning line in the free-text box.",
+   "quote": "Pollwise has accepted it",
+   "concepts": [
+    "Free-text warning"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The survey does not ask about open claims.",
+   "quote": "The survey does not ask about open claims",
+   "concepts": [
+    "Survey"
+   ]
+  }
+ ],
+ "post-mortem-handheld-upload-delay-odense-2026-01.md": [
+  {
+   "kind": "rule",
+   "statement": "About 900 Odense scans reached the server two days late in January 2026.",
+   "quote": "about 900 scans from the Odense satellite reached the server on 15 and 16 January",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The basement access point went offline after a power test.",
+   "quote": "the basement access point went offline after a power test on the mezzanine circuit",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The access point was missing from the depot's monitoring list.",
+   "quote": "The access point was not on the depot's monitoring list, so nobody was alerted.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Upload status showed only on a second handheld screen.",
+   "quote": "The handhelds show upload status only on a second screen, which drivers do not open at the start of a round.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "IT confirms monitoring of the basement access point by 30 January.",
+   "quote": "Add the basement access point to monitoring; IT to confirm by 30 January.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Basement access point",
+   "statement": "The Wi-Fi access point covering the Odense basement sort room.",
+   "quote": "the basement sort room has no coverage from the access point on the ground floor",
+   "concepts": []
+  }
+ ],
+ "procurement-faq-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "An emergency purchase under EUR 250 is allowed without a purchase order, with a receipt logged in the card log within two working days.",
+   "quote": "Only for an emergency under EUR 250, with a receipt, logged in the card log within two working days",
+   "concepts": [
+    "Emergency purchase"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A letter of intent for a supplier trial covers up to 10 working days and needs a written scope.",
+   "quote": "A letter of intent is possible for a short trial of up to 10 working days",
+   "concepts": [
+    "Letter of intent"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The approved supplier lists are updated at the start of each month.",
+   "quote": "The lists are updated at the start of each month",
+   "concepts": [
+    "Approved suppliers"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A returned requisition is corrected and resubmitted, not replaced by a second requisition.",
+   "quote": "Correct the field and resubmit; do not raise a second requisition",
+   "concepts": [
+    "Requisition"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Internal transfer",
+   "statement": "An internal transfer is not a purchase and is recorded with a transfer note.",
+   "quote": "An internal transfer is not a purchase",
+   "concepts": [
+    "Internal transfer"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The red roll is kept for heavy loads and is not used on standard loads.",
+   "quote": "The red roll is kept for heavies",
+   "concepts": [
+    "Red roll"
+   ]
+  }
+ ],
+ "project-note-odense-conveyor-upgrade.md": [
+  {
+   "kind": "rule",
+   "statement": "Phase 1 replaces 22 metres of belt on line 1 at Odense.",
+   "quote": "Phase 1 replaces 22 metres of belt at the induction end of line 1.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A Conveyor Nord engineer walked the Odense line in March 2026.",
+   "quote": "An engineer from Conveyor Nord GmbH walked the line with Mikkel",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The belt order waits for the Odense workshop to sign the mount drawing.",
+   "quote": "The supplier will not start the order until the mount drawing is signed off by the Odense workshop.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Line 1 can be shut for two six-hour night windows.",
+   "quote": "The line can be shut for two night windows of six hours each, on 24 and 25 April 2026.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The spare motor mount is not yet in stock.",
+   "quote": "The spare motor mount has been requested but is not yet in stock.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Mikkel decides on 1 April whether to bring the window forward.",
+   "quote": "Mikkel will decide on 1 April whether to bring the window forward.",
+   "concepts": []
+  }
+ ],
+ "purchase-card-training-sheet-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Each purchase card has a monthly limit of EUR 3,000 and a single transaction limit of EUR 500.",
+   "quote": "Each card has a monthly limit of EUR 3,000 and a single transaction limit of EUR 500",
+   "concepts": [
+    "Purchase card"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Requests for a higher purchase card limit go to Finance in writing, with the reason and the period.",
+   "quote": "Requests for a higher limit go to Finance in writing, with the reason and the period needed",
+   "concepts": [
+    "Card limit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Ordinary consumables go through the purchasing portal, not the card.",
+   "quote": "Ordinary consumables go through the purchasing portal, not the card",
+   "concepts": [
+    "Consumables"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Splitting one purchase into several transactions to stay under the EUR 500 limit is prohibited.",
+   "quote": "Splitting one purchase into several transactions to stay under the EUR 500 limit",
+   "concepts": [
+    "Split purchase"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each receipt is photographed and attached to the card log with a short reason.",
+   "quote": "Each receipt is photographed and attached to the card log with a short reason",
+   "concepts": [
+    "Card log"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Missing receipts are chased by Finance after five working days.",
+   "quote": "Missing receipts are chased by Finance after five working days",
+   "concepts": [
+    "Receipts"
+   ]
+  }
+ ],
+ "q3-2026-webinar-run-of-show.md": [
+  {
+   "kind": "rule",
+   "statement": "The spare parts webinar was held online on 16 September 2026 at 10:00 Central European time.",
+   "quote": "Webinar held online on 16 September 2026 at 10:00 Central European time for machine part suppliers in Denmark, Germany and the Netherlands.",
+   "concepts": [
+    "Webinar"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The webinar had 214 sign-ups, and 131 people attended live.",
+   "quote": "We opened registration on 10 August and had 214 sign-ups. On the day 131 people attended live.",
+   "concepts": [
+    "Webinar"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Speakers may use the phrase same-day runs only for the Aarhus and Odense areas.",
+   "quote": "Use the phrase same-day runs only for the Aarhus and Odense areas.",
+   "concepts": [
+    "Same-day runs"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Questions about prices during the webinar are answered with a call, not on air.",
+   "quote": "Any question about prices is answered with a call, not on air.",
+   "concepts": [
+    "Webinar"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Spare parts desk",
+   "statement": "The team that takes express bookings for machine parts, and not a support line.",
+   "quote": "The spare parts desk is the name for the team that takes express bookings for machine parts.",
+   "concepts": [
+    "Spare parts desk"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Jana Weiss moderates the booking questions in the webinar chat.",
+   "quote": "The chat moderator is Jana Weiss, who answers booking questions in writing.",
+   "concepts": [
+    "Webinar"
+   ]
+  }
+ ],
+ "racking-tender-malmo-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The criteria and weights were price 40 points, installation time 25 points, safety certification 25 points and after-sales service 10 points.",
+   "quote": "price 40 points, installation time 25 points",
+   "concepts": [
+    "Tender"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The panel recommends Pallux Systems at EUR 186,400 installed, including removal of the old racking.",
+   "quote": "The panel recommends Pallux Systems at EUR 186,400 installed",
+   "concepts": [
+    "Pallux Systems"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Installation at the Malmö hub must not start before 3 January 2027 and the hall stays clear during peak weeks.",
+   "quote": "Installation must not start before 3 January 2027",
+   "concepts": [
+    "Racking"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Pallux quoted steel of a different grade from the other two bids.",
+   "quote": "Pallux quoted steel of a different grade from the other two bids",
+   "concepts": [
+    "Mill certificate"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The scrap value of the old racking is excluded from the price comparison and reported separately.",
+   "quote": "The scrap value is not included in the price comparison",
+   "concepts": [
+    "Scrap value"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The fire marshal requires a clear 1.2 m route beside bays 25 to 30.",
+   "quote": "a clear 1.2 m route beside bays 25 to 30",
+   "concepts": [
+    "Fire route"
+   ]
+  }
+ ],
+ "reach-truck-refresher-training-sheet-b.md": [
+  {
+   "kind": "rule",
+   "statement": "Operators confirm a pre-use checklist aloud before they move a reach truck during the refresher.",
+   "quote": "Operators confirm each item aloud before they move",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The written reach truck refresher quiz has 20 questions and a pass mark of 16.",
+   "quote": "The written quiz has 20 questions and the pass mark is 16 correct answers",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Operators who fail the reach truck practical repeat it after 48 hours with a different instructor.",
+   "quote": "repeat the practical after 48 hours with a different instructor",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The Malmö hub reach truck refresher takes place in the training bay behind the workshop.",
+   "quote": "runs in the training bay behind the workshop",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The trainer enters each reach truck quiz result in the hub training spreadsheet on the shared drive.",
+   "quote": "enters the result in the hub training spreadsheet on the shared drive",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Ana Kowalczyk",
+   "statement": "Ana Kowalczyk runs the second reach truck practical session on Thursdays.",
+   "quote": "a different instructor, Ana Kowalczyk, who runs the second session on Thursdays",
+   "concepts": []
+  }
+ ],
+ "reach-truck-refresher-training-sheet.md": [
+  {
+   "kind": "rule",
+   "statement": "A driver returning after a six-month gap takes the full session.",
+   "quote": "Trainees who had a gap of more than six months in driving need the full session, not the short version.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The walk-round sheet is named item by item before any control is touched.",
+   "quote": "The trainee names every item on the walk-round sheet before touching the controls.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The slope drill takes place only on the Kolding ramp.",
+   "quote": "This part is done only on the Kolding ramp, never at Malmö.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Sign-off requires the trainer's initials on the training card.",
+   "quote": "The trainer initials the training card and the trainee keeps the copy.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Racking drill uses the second level of aisle 12.",
+   "quote": "The trainee places a pallet on the second level and retrieves it without touching the frame.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Training trucks",
+   "statement": "The two grey reach trucks used for training in Malmö.",
+   "quote": "Training trucks are the two grey reach trucks in the training corner of the Malmö hall, numbered RT-21 and RT-22.",
+   "concepts": []
+  }
+ ],
+ "returns-label-faq-draft-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "A returns label is valid for thirty days from the day the parcel was booked.",
+   "quote": "Thirty days from the day the parcel was booked.",
+   "concepts": [
+    "Returns label"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Returns follow the country of the original delivery at launch, and cross-border returns are considered after the autumn review.",
+   "quote": "Returns follow the country of the original delivery. Cross-border returns will be considered after the autumn review.",
+   "concepts": [
+    "Cross-border returns"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Locker drop points for returns are shown only in Denmark at launch.",
+   "quote": "Locker drop points are shown only in Denmark at launch.",
+   "concepts": [
+    "Locker drop point"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The validity of a returns label was shortened from forty-five days to thirty days.",
+   "quote": "The thirty-day validity was previously forty-five days.",
+   "concepts": [
+    "Returns label"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The support desk answers the shop rather than the end customer on returns.",
+   "quote": "Our support desk answers the shop, not the end customer.",
+   "concepts": [
+    "Support desk"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Sanne Holm is the product owner who drafted the returns label FAQ.",
+   "quote": "Draft by Sanne Holm, product owner.",
+   "concepts": [
+    "Returns label"
+   ]
+  }
+ ],
+ "returns-label-service-launch-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The returns label service launches on 1 September 2026 for web shops in Denmark and Germany.",
+   "quote": "Launch date 1 September 2026 for web shops in Denmark and Germany.",
+   "concepts": [
+    "Returns label"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A returns label uses the ECO service code, so the shop pays the economy rate on every return.",
+   "quote": "The returns label uses the ECO service code, so the shop pays the economy rate on every return.",
+   "concepts": [
+    "Returns label"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The target is that 15 per cent of web shop bookings carry a returns label within 60 days.",
+   "quote": "The target is that 15 per cent of web shop bookings carry a returns label within the first 60 days.",
+   "concepts": [
+    "Returns label"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "German returns go to depots at launch because locker supply for Germany is not yet agreed.",
+   "quote": "Locker supply for Germany is not yet agreed, so returns from German shops will go to depots at launch.",
+   "concepts": [
+    "Returns label"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Sidecard",
+   "statement": "The printed insert inside the box that carries the returns label.",
+   "quote": "In this plan, sidecard means the printed insert with the returns label.",
+   "concepts": [
+    "Sidecard"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Up to 40 web shops may opt in to the launch alongside the Nordvik pilot.",
+   "quote": "launch for the Nordvik pilot and for up to 40 web shops that opt in.",
+   "concepts": [
+    "Returns label"
+   ]
+  }
+ ],
+ "satellite-depot-budget-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The total running cost for the three satellite depots is EUR 297,800.",
+   "quote": "Total | 106,100 | 85,900 | 105,800 | 297,800",
+   "concepts": [
+    "Satellite depots"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The roof repair at Kiel in the first quarter is provided at EUR 28,000.",
+   "quote": "provided at EUR 28,000",
+   "concepts": [
+    "Kiel"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Chief Financial Officer approved the plan in principle on 8 December 2025.",
+   "quote": "Approved in principle by the Chief Financial Officer on 8 December 2025",
+   "concepts": [
+    "Budget 2026"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Variances above 5 per cent are reviewed in the quarterly budget review.",
+   "quote": "Variances above 5 per cent are reviewed in the quarterly budget review",
+   "concepts": [
+    "Variance"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "No provision is made for lease changes, and the Esbjerg lease study is kept separate.",
+   "quote": "There is no provision for lease changes",
+   "concepts": [
+    "Esbjerg lease"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Dock equipment service",
+   "statement": "Dock equipment service covers the levellers and vacuum lifters at each depot.",
+   "quote": "covers the levellers and the vacuum lifters at each depot",
+   "concepts": [
+    "Dock equipment"
+   ]
+  }
+ ],
+ "shift-handover-minutes-hamburg-2026-02.md": [
+  {
+   "kind": "rule",
+   "statement": "The early sort chocks the first trailer on dock 5 from now on.",
+   "quote": "Agreed: the early sort chocks the first trailer on dock 5 and writes the chock in the shift book.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The induction starts ten minutes earlier as a trial.",
+   "quote": "Felix will trial starting the induction ten minutes earlier from 16 February",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Pallet trucks were counted at Hamburg on 6 February 2026.",
+   "quote": "Anke counted 14 powered pallet trucks in service and 3 out of service on 6 February.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Unclaimed safety boots go to the staff association.",
+   "quote": "They will be offered to the staff association before the next stock take.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The dock 5 leveller drifts when the first trailer is not chocked.",
+   "quote": "the hydraulic leveller on dock 5 drifts down when the first trailer of the morning is not chocked",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The dock 5 seal kit is checked before the end of February.",
+   "quote": "Tobias: seal kit check on the dock 5 leveller, due before 28 February.",
+   "concepts": []
+  }
+ ],
+ "social-media-calendar-q2-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "LinkedIn posts go out on Tuesdays and Thursdays, aimed at shop owners and procurement managers.",
+   "quote": "LinkedIn goes out on Tuesdays and Thursdays, aimed at shop owners and procurement managers.",
+   "concepts": [
+    "LinkedIn"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Photos showing people may be used only with their written consent.",
+   "quote": "photos must show people only with written consent.",
+   "concepts": [
+    "Consent"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Pulse post",
+   "statement": "A short update about a live operational event, always approved the same day.",
+   "quote": "A \"pulse\" post is a short update about a live operational event",
+   "concepts": [
+    "Pulse post"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Only the campaign hashtag #KestrandMoves is used on posts, and no further hashtags are invented.",
+   "quote": "We use one campaign hashtag, #KestrandMoves, on every post.",
+   "concepts": [
+    "Hashtag"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "No posts go out in Ascension week or in the week after Easter.",
+   "quote": "Ascension week and the week after Easter have no posts.",
+   "concepts": [
+    "Quiet weeks"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Mikkel Dahl approves every post before it is queued.",
+   "quote": "Mikkel approves every post before it is queued.",
+   "concepts": [
+    "Social media"
+   ]
+  }
+ ],
+ "solar-roof-malmo-feasibility-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The Malmö hub roof covers about 9,800 square metres across the sort hall and the trailer bays.",
+   "quote": "covers about 9,800 square metres across the sort hall and the trailer bays",
+   "concepts": [
+    "Solar roof"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The design output is about 1.1 MWp.",
+   "quote": "The design output is about 1.1 MWp",
+   "concepts": [
+    "Design output"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The payback is about nine years on the current tariff, before any grant.",
+   "quote": "The payback is about nine years on the current tariff, before any grant",
+   "concepts": [
+    "Payback"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The regional energy grant covers up to 20 per cent of the capital cost if the work starts before 30 June 2026.",
+   "quote": "covers up to 20 per cent of the capital cost if the work starts before 30 June 2026",
+   "concepts": [
+    "Energy grant"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Proceed to tender in early 2026, with the structural works let as a separate package.",
+   "quote": "Proceed to tender in early 2026, with the structural works let as a separate package",
+   "concepts": [
+    "Solar tender"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "No purchase order for modules is placed until the grid operator confirms the connection date in writing.",
+   "quote": "Do not place a purchase order for modules until the grid operator confirms the connection date in writing",
+   "concepts": [
+    "Grid connection"
+   ]
+  }
+ ],
+ "sorter-jam-clearance-malmo.md": [
+  {
+   "kind": "rule",
+   "statement": "The belt is stopped before any jam is cleared.",
+   "quote": "Do not clear a jam while the belt is still moving.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The blue stop bar at the induction is pressed first.",
+   "quote": "Press the blue stop bar at the end of the induction first",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Diverter 7 is opened only with a supervisor present.",
+   "quote": "Lift the guard at diverter 7 only with the supervisor present, using the key on the lanyard.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Seven gate",
+   "statement": "The diverter at position 7 on sorter line 2.",
+   "quote": "Seven gate means the diverter at position 7 on sorter line 2.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Most jams in 2025 were caused by over-wide parcels.",
+   "quote": "Most jams in 2025 came from parcels wider than the induction guide",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A diverter that jams twice in one shift is reported to the supervisor.",
+   "quote": "If the same diverter jams twice in one shift, tell the supervisor",
+   "concepts": []
+  }
+ ],
+ "supplier-pallet-repair-nordvik.md": [
+  {
+   "kind": "rule",
+   "statement": "Pallets with nails sticking out are not accepted by Nordvik.",
+   "quote": "Nordvik does not take pallets with nails sticking out of them",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Pallet orders go by written count in the mailbox, not by phone.",
+   "quote": "Orders are placed by sending the count of pallets by type, not by phone",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "About 4 percent of returned wooden pallets failed the depot check in 2025.",
+   "quote": "In 2025 about 4 percent of returned wooden pallets failed the depot's own check and went back to Nordvik.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Plastic pallets go to a Vejle plant and return as a separate batch.",
+   "quote": "Plastic pallets are not repaired on site; they go to Nordvik's plant in Vejle and come back as a separate batch.",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Pallet log sheet",
+   "statement": "The sheet at the dock where pallets sent for repair are counted.",
+   "quote": "The depot keeps a count on the pallet log sheet at the dock",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Short deliveries of repaired pallets are reported with cage numbers and a photograph.",
+   "quote": "note the cage numbers on the return slip and send a photograph to the same mailbox the same day",
+   "concepts": []
+  }
+ ],
+ "supplier-review-ostkap-packaging-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Of 22 deliveries, 19 arrived on the agreed day.",
+   "quote": "Of 22 deliveries, 19 arrived on the agreed day",
+   "concepts": [
+    "Ostkap Packaging"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Ostkap credited the short deliveries and agreed that the delivery note lists the roll count from April.",
+   "quote": "agreed that the delivery note will list the roll count",
+   "concepts": [
+    "Delivery note"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The drivers from the greybacks that bring corner boards from the Ostkap yard are the most reliable of the three carriers.",
+   "quote": "are the most reliable of the three carriers",
+   "concepts": [
+    "Greybacks"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The old SF-400 film stock is to be used by 30 June 2025 so no trailer carries two grades.",
+   "quote": "the remaining stock is to be used by 30 June 2025",
+   "concepts": [
+    "SF-400"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Ostkap offered a 3 per cent reduction for orders above 40 pallets per quarter, which was not yet agreed.",
+   "quote": "Ostkap offered a 3 per cent reduction for orders above 40 pallets per quarter",
+   "concepts": [
+    "Pricing"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The hub had not ordered more than 36 pallets in any quarter up to February 2025.",
+   "quote": "the hub has not ordered more than 36 pallets in any quarter so far",
+   "concepts": [
+    "Forecast"
+   ]
+  }
+ ],
+ "vacuum-lifter-service-log-hamburg-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The vacuum gauge is checked before first use on each shift.",
+   "quote": "Operators check the vacuum gauge before first use on each shift and write a tick on the card on the lifter.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "VL-01 had a cracked hose at the cuff in September 2026.",
+   "quote": "VL-01: hose cracked at the cuff.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "VL-02 alarmed after a dock power cut in November 2026.",
+   "quote": "VL-02: alarm after a power cut at the dock.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A low gauge at shift start is reported before the lifter is used.",
+   "quote": "A gauge that reads low at the start of the shift is reported to maintenance before the lifter is used for a load.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A spare hose for VL-02 is ordered in January 2027.",
+   "quote": "a spare will be ordered from the supplier in January 2027 for stock",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A cracked suction cup is replaced before the lifter is used again.",
+   "quote": "A cracked cup is replaced before the lifter is used again, and the cup is marked on the card.",
+   "concepts": []
+  }
+ ],
+ "vejle-school-supplies-tender-followup-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The municipality of Vejle issued a tender for weekly delivery of school supplies to 14 schools and two libraries.",
+   "quote": "The municipality of Vejle issued a tender for weekly delivery of school supplies to 14 schools and two libraries.",
+   "concepts": [
+    "Vejle tender"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Vejle submission deadline was 28 April 2025.",
+   "quote": "The submission deadline was 28 April 2025,",
+   "concepts": [
+    "Vejle tender"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "On 19 May 2025 the buyer shortlisted three bidders, including the company.",
+   "quote": "On 19 May the buyer shortlisted three bidders, and we are one of them.",
+   "concepts": [
+    "Vejle tender"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Sanne Holm is asking the library network and one school district for reference letters.",
+   "quote": "Sanne is asking the library network and one school district.",
+   "concepts": [
+    "Reference letter"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The final presentation to the Vejle evaluation panel is on 24 June 2025.",
+   "quote": "The final presentation to the evaluation panel is on 24 June in Vejle, 40 minutes including questions.",
+   "concepts": [
+    "Vejle tender"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Round",
+   "statement": "In the Vejle file, the weekly school run and never a single stop.",
+   "quote": "In this file, round means the weekly school run and never a single stop.",
+   "concepts": [
+    "Round"
+   ]
+  }
+ ],
+ "vendor-portal-how-to-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Bank details are verified by a call to the supplier's known number, not to the number on the new invoice.",
+   "quote": "Bank details are verified by a call to the supplier's known number, not to the number on the new invoice",
+   "concepts": [
+    "Bank details"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A change of bank details that arrives by e-mail is not accepted on its own.",
+   "quote": "A change of bank details that arrives by e-mail is not accepted on its own",
+   "concepts": [
+    "Bank change"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Suppliers that handle personal data need a data processing agreement approved by Legal before the record is submitted.",
+   "quote": "Suppliers that handle personal data also need a data processing agreement approved by Legal",
+   "concepts": [
+    "Supplier onboarding"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Procurement checks a new supplier record within three working days.",
+   "quote": "Procurement checks it within three working days",
+   "concepts": [
+    "Procurement review"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The portal reads the IBAN from the bank letter.",
+   "quote": "The portal reads the IBAN",
+   "concepts": [
+    "Vendor portal"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The VAT number is checked in the EU VIES service and saved as a PDF in the supplier record.",
+   "quote": "Check the VAT number in the EU VIES service and save the result as a PDF in the supplier record",
+   "concepts": [
+    "VIES"
+   ]
+  }
+ ],
+ "visitor-sign-in-checklist.md": [
+  {
+   "kind": "rule",
+   "statement": "Candidates for a job are met at reception and never left alone in the open-plan area.",
+   "quote": "Candidates for a job are met at reception and never left alone in the open-plan area",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Visitors sign the visitor book at reception on floor 1 when they arrive at the Aarhus office.",
+   "quote": "The visitor signs the visitor book at reception on floor 1",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Contractors must forward an insurance certificate to facilities at least one working day before the visit.",
+   "quote": "forwards a copy of the insurance certificate to facilities at least one working day ahead",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Visitors may not take photographs in the open-plan area on floors 2 or 3.",
+   "quote": "Visitors do not take photographs in the open-plan area on floors 2 or 3",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Visitors use guest Wi-Fi from the reception screen and may not plug into the staff network.",
+   "quote": "Visitors may not plug into the staff network. Guest Wi-Fi is available from the reception screen",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Facilities checks the visitor book at the end of each day for missing departure times.",
+   "quote": "Facilities checks the book at the end of each day",
+   "concepts": []
+  }
+ ],
+ "web-shop-onboarding-checklist-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The tracking number is the only barcode on a web shop label, and the shop may not add a second one beside it.",
+   "quote": "The tracking number is the only barcode on the label, so the shop must not add a second barcode next to it.",
+   "concepts": [
+    "Web shop"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Web shop go-live is agreed in a short call held on a Tuesday, never on a Friday.",
+   "quote": "Go-live is agreed in a short call on a Tuesday, never on a Friday.",
+   "concepts": [
+    "Go-live"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Test week",
+   "statement": "Five working days on the training accounts before any real parcel from a new web shop leaves the warehouse.",
+   "quote": "Test week runs for five working days on the training accounts.",
+   "concepts": [
+    "Test week"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A new web shop order should show status BK on the first status check.",
+   "quote": "A new order should show BK on the first status check.",
+   "concepts": [
+    "BK"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Web shops are sorted into one of three daily volume bands at onboarding.",
+   "quote": "Agree the expected daily volume in one of three bands: under 50 parcels, 50 to 300, or over 300 parcels.",
+   "concepts": [
+    "Volume band"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Sanne Holm keeps the spring wave onboarding sheets in the account folder.",
+   "quote": "Sanne keeps the sheets in the account folder for the spring wave.",
+   "concepts": [
+    "Account Development"
+   ]
+  }
+ ],
+ "weekly-review-notes-aarhus-week-07-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Late scans at Aarhus fell from 41 items in week 5 to 28 in week 7.",
+   "quote": "The list fell from 41 items in week 5 to 28 in week 7.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Sorter 1 stopped six times in week 7 against two in week 5.",
+   "quote": "Sorter 1 stopped six times in week 7 against two in week 5.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Four of the week 7 sorter stops were at one diverter.",
+   "quote": "Four of the stops were at the same diverter.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The workshop lead checks the diverter sensor before the next weekend.",
+   "quote": "The workshop lead will check the diverter's sensor before the next weekend.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "The shelf parcel count stays on the board for another fortnight.",
+   "quote": "The team agreed to keep the count on the board for another fortnight before changing the process.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Kasper sends the extra-shift driver list by 27 February.",
+   "quote": "Kasper will send the list to the hub manager by 27 February.",
+   "concepts": []
+  }
+ ],
+ "winter-parcel-campaign-brief-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The Winter Parcel campaign ran from 10 November to 15 December 2025 for web shops in Denmark and Sweden.",
+   "quote": "Campaign window 10 November to 15 December 2025.",
+   "concepts": [
+    "Winter Parcel"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "New shops can use a promotional label rate of EUR 3.90 for their first 500 labels inside the campaign window.",
+   "quote": "New shops can use a promotional label rate of EUR 3.90 for their first 500 labels, valid for bookings made inside the campaign window.",
+   "concepts": [
+    "Winter Parcel"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The promotional offer ends on 15 December 2025 even if a shop still has labels left.",
+   "quote": "The offer ends on 15 December even if a shop has labels left.",
+   "concepts": [
+    "Winter Parcel"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Early bird",
+   "statement": "In Winter Parcel creative, the first 500 labels of the campaign and nothing else.",
+   "quote": "means the first 500 labels in the campaign, nothing else.",
+   "concepts": [
+    "Early bird"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Sanne Holm writes the separate email to shops on the quiet list.",
+   "quote": "Shops on the second list get a separate email, written by Sanne Holm, offering a call.",
+   "concepts": [
+    "Winter Parcel"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The first Winter Parcel list holds 1,150 web shops that asked for information in the last twelve months.",
+   "quote": "The first is 1,150 web shops that asked for information in the last twelve months.",
+   "concepts": [
+    "Winter Parcel"
+   ]
+  }
+ ],
+ "year-end-asset-count-checklist-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Count when the sort is quiet, not during the night trunk.",
+   "quote": "Count when the sort is quiet, not during the night trunk",
+   "concepts": [
+    "Asset count"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Awaiting repair",
+   "statement": "Items waiting for repair are counted under awaiting repair.",
+   "quote": "Items waiting for repair are counted under awaiting repair",
+   "concepts": [
+    "Awaiting repair"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Any untagged item is tagged with the next free number from the tag book.",
+   "quote": "Tag any untagged item with the next free number from the tag book",
+   "concepts": [
+    "Tag book"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The signed sheet and a scan are sent to Finance by 19 December 2025.",
+   "quote": "Sign the sheet and send a scan to Finance by 19 December 2025",
+   "concepts": [
+    "Year-end count"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Vehicles are not counted in the depot asset count, because Fleet keeps its own register.",
+   "quote": "Vehicles are not counted here. Fleet keeps its own register.",
+   "concepts": [
+    "Fleet register"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The register shows an item at its home depot until a transfer is recorded.",
+   "quote": "The register shows an item at its home depot until a transfer is recorded",
+   "concepts": [
+    "Transfer note"
+   ]
+  }
+ ]
+}

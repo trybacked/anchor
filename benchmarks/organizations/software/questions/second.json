@@ -1,0 +1,98 @@
+[
+ {
+  "id": "f01",
+  "text": "How many of the people on our staff list were hired during 2025, by team code? Give each team code and its headcount.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f02",
+  "text": "Taking every plan code on file, old and discounted ones included, what is the average list price per seat per month in euros for each plan family? Two decimals.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f03",
+  "text": "What is today's MRR in euros from our customers in Austria and Belgium together, split by plan family?",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f04",
+  "text": "What was logo churn for the second half of 2026 (1 July to 31 December) in each customer segment? Percentage to one decimal.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f05",
+  "text": "What were net billings in euros for each month of the fourth quarter of 2026?",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f06",
+  "text": "How many of our paying customers are over-seated today, by customer segment?",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f07",
+  "text": "What was our response attainment for each priority on tickets opened in the third quarter of 2026? Percentage to one decimal.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f08",
+  "text": "How much did we hand out in make-goods in each quarter of 2026, in euros?",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f09",
+  "text": "How many paying customers are on Kettle today, for each plan family?",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f10",
+  "text": "Which three customers that came to us through a reseller had the most invoiced for their subscriptions in 2026, and how much each? Count invoices of every kind issued in the year, written-off ones too, but not drafts or voided ones.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f11",
+  "text": "Of the seats in use today, how many in each customer segment are taken by people whose login was first created under some other account than the customer they are working for?",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f12",
+  "text": "An Account Executive wants to offer a prospect 22% off list price. Whose written approval is needed before the quote goes out?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "f13",
+  "text": "A customer's subscription has ended and they want their content back. For how many days after the end can we still restore the workspace?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "f14",
+  "text": "How many invoices are in dunning today and what do they add up to in euros, split into direct customers and customers who came through a reseller?",
+  "category": "superseded",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f15",
+  "text": "What is the largest goodwill credit, in euros, that a Customer Success Manager can grant today without anyone else's approval?",
+  "category": "superseded",
+  "answer_with": "text"
+ },
+ {
+  "id": "f16",
+  "text": "What is the average customer health score in each segment for the fourth quarter of 2026?",
+  "category": "undefined",
+  "answer_with": "sql"
+ }
+]

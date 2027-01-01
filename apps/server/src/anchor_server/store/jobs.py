@@ -153,14 +153,21 @@ class Jobs:
             raise ApiError(500, "snapshot_corrupt", "Snapshot integrity check failed.")
         return document
 
-    def vectors(self, id: str) -> bytes | None:
+    def search_data(self, id: str) -> tuple[bytes | None, bytes | None]:
+        """Vectors and passages of a published build. Either can be missing."""
         with self._db.transaction() as db:
             row = self._db.run(
                 db,
-                f"SELECT vectors FROM anchor_indexes WHERE job_id = %(id)s AND {scope()}",
+                f"SELECT vectors, passages FROM anchor_indexes WHERE job_id = %(id)s AND {scope()}",
                 id=as_uuid(id),
             ).fetchone()
-        return bytes(row["vectors"]) if row else None
+        if row is None:
+            return None, None
+        vectors, passages = row["vectors"], row["passages"]
+        return (
+            None if vectors is None else bytes(vectors),
+            None if passages is None else bytes(passages),
+        )
 
     # Worker operations. Run them on the system store to serve every tenant.
 
@@ -258,6 +265,7 @@ class Jobs:
         document: bytes,
         *,
         vectors: bytes | None = None,
+        passages: bytes | None = None,
         report: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Store the snapshot, mark the build ready and move the published pointer.
@@ -282,10 +290,11 @@ class Jobs:
                 "INSERT INTO anchor_snapshots (job_id, tenant_id, native) VALUES (%s, %s, %s)",
                 (job_id, tenant, document),
             )
-            if vectors is not None:
+            if vectors is not None or passages is not None:
                 db.execute(
-                    "INSERT INTO anchor_indexes (job_id, tenant_id, vectors) VALUES (%s, %s, %s)",
-                    (job_id, tenant, vectors),
+                    "INSERT INTO anchor_indexes (job_id, tenant_id, vectors, passages)"
+                    " VALUES (%s, %s, %s, %s)",
+                    (job_id, tenant, vectors, passages),
                 )
             job = required(
                 db.execute(

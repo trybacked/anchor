@@ -30,10 +30,12 @@ from .models import (
     Answer,
     AvailableModels,
     Build,
+    Context,
     Document,
     Json,
     Metric,
     ModelSettings,
+    Overview,
     Page,
     Progress,
     Readiness,
@@ -283,6 +285,28 @@ class Anchor:
 
     def search(self, query: str, limit: int = 50) -> Page[Term]:
         return self._read(Page[Term], "search", "POST", json={"query": query, "limit": limit})
+
+    def overview(self, budget: int | None = None) -> Overview:
+        """The ontology at a glance: read it once when an agent starts.
+
+        A small ontology comes whole and ``complete`` is true: nothing else needs to be
+        looked up. A large one comes as a map, to use with :meth:`context`. ``budget``
+        is the longest text to return, in characters.
+        """
+        params = {} if budget is None else {"budget": budget}
+        return self._read(Overview, "overview", params=params)
+
+    def context(self, question: str, budget: int | None = None) -> Context:
+        """Everything an agent needs to know for a question, as a short text.
+
+        Definitions, measures with their SQL, rules in force, tables, joins and
+        document passages, each with its source. No chat model is called. ``budget``
+        is the longest text to return, in characters.
+        """
+        body: dict[str, Any] = {"question": question}
+        if budget is not None:
+            body["budget"] = budget
+        return self._read(Context, "context", "POST", json=body)
 
     def ask(self, question: str) -> Answer:
         return self._read(Answer, "ask", "POST", json={"question": question, "stream": False})

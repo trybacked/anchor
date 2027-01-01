@@ -14,11 +14,13 @@ import type {
   BuildOptions,
   ChatProvider,
   ChatSettings,
+  Context,
   Document,
   EmbeddingSettings,
   Metric,
   ModelSettings,
   Ontology,
+  Overview,
   Page,
   PageOptions,
   Relationship,
@@ -279,6 +281,27 @@ export class Anchor {
 
   search(query: string, limit = 50, { signal }: RequestOptions = {}) {
     return this.#post<Page<Term>>("/search", { query, limit }, signal);
+  }
+
+  /**
+   * The ontology at a glance: read it once when an agent starts. A small one comes whole
+   * and `complete` is true. A large one comes as a map, to use with `context`.
+   */
+  overview({ budget, signal }: RequestOptions & { budget?: number } = {}) {
+    const query = budget === undefined ? "" : `?budget=${budget}`;
+    return this.#json<Overview>(`/overview${query}`, { signal });
+  }
+
+  /**
+   * Everything an agent needs to know for a question, as a short text: definitions,
+   * measures with their SQL, rules in force, tables and joins. No chat model is called.
+   * `budget` is the longest text to return, in characters.
+   */
+  context(
+    question: string,
+    { budget, signal }: RequestOptions & { budget?: number } = {},
+  ) {
+    return this.#post<Context>("/context", { question, budget }, signal);
   }
 
   get(termId: string, { signal }: RequestOptions = {}) {

@@ -8,6 +8,8 @@
 - `build` accepts `document_ids`, `mode`, `instructions` and `language`, and no longer requires
   a source. Builds report `mode`, `progress`, `usage` and `warnings`.
 - `metrics`, `rules` and `builds`.
+- `overview` and `context`: what an agent should read before it writes its own SQL, as text;
+  `anchor overview` and `anchor context`.
 - New shapes for terms, relationships and answers, matching the `anchor.ontology/v1` format.
 - `PayloadTooLargeError`, `ModelsDisabledError` and `StreamError`.
 - Every CLI command has a help line.

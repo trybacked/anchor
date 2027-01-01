@@ -1,0 +1,13 @@
+[
+ {"id":"q01","text":"How many products are there in each family? Return the family and the number.","category":"generic","answer_with":"sql"},
+ {"id":"q02","text":"Which 5 countries or fewer do our customers come from, and how many customers are in each?","category":"generic","answer_with":"sql"},
+ {"id":"q03","text":"What were net sales in the third quarter of 2026, in euro?","category":"definition","answer_with":"sql"},
+ {"id":"q04","text":"How many active customers do we have today?","category":"definition","answer_with":"sql"},
+ {"id":"q05","text":"What was the return rate of 2026, as a percentage?","category":"definition","answer_with":"sql"},
+ {"id":"q06","text":"How many members does the Coral club have, test accounts excluded?","category":"jargon","answer_with":"sql"},
+ {"id":"q07","text":"How many third-party orders were placed in 2026?","category":"jargon","answer_with":"sql"},
+ {"id":"q08","text":"Who has to approve a refund of 65 euro today?","category":"superseded","answer_with":"text"},
+ {"id":"q09","text":"How many quality refunds have been made since 1 September 2026?","category":"superseded","answer_with":"sql"},
+ {"id":"q10","text":"Who leads the team that owns the customer programme?","category":"policy","answer_with":"text"},
+ {"id":"q11","text":"What is our loyalty index for 2026?","category":"undefined","answer_with":"sql"}
+]

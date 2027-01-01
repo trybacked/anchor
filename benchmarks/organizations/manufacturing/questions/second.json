@@ -1,0 +1,98 @@
+[
+ {
+  "id": "f01",
+  "text": "Quanti fornitori in anagrafica hanno sede fuori dall'Italia, paese per paese? Dammi il codice del paese e il numero di fornitori.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f02",
+  "text": "Quanti lotti sono stati prodotti in ciascun trimestre del 2026 e per quanti pezzi in totale? Dammi trimestre, numero di lotti e pezzi.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f03",
+  "text": "Qual è stato il tasso di scarto di ciascuno stabilimento nel secondo semestre 2026? Stabilimento e percentuale con due decimali.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f04",
+  "text": "Quante ore di fermo non pianificato ha avuto ciascuno stabilimento nel terzo trimestre 2026? Stabilimento e ore con due decimali.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f05",
+  "text": "Come è andata la resa al primo passaggio trimestre per trimestre nel 2026, per l'azienda nel suo insieme? Trimestre e percentuale con due decimali.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f06",
+  "text": "Spedito netto del 2026 diviso per famiglia di articolo: dammi il codice famiglia e il valore in euro.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f07",
+  "text": "Quanti ordini di produzione di serie risultano terminati in ciascun mese del quarto trimestre 2026? Mese (numero) e conteggio.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f08",
+  "text": "Quanti pezzi ci sono oggi in Purgatorio, stabilimento per stabilimento? Stabilimento e numero di pezzi.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f09",
+  "text": "Quanti pezzi buoni ha fatto la Nonna in ciascun trimestre del 2026? Conta gli ordini terminati di qualsiasi tipo, nel trimestre in cui sono finiti. Trimestre e pezzi.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f10",
+  "text": "Quali sono i tre fornitori che oggi sono fornitore principale del maggior numero di articoli attivi? Ragione sociale e numero di articoli.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f11",
+  "text": "Dei pezzi spediti in vendita ai clienti esterni nel 2026 (per data di spedizione), quanti sono stati prodotti in ciascuno stabilimento? Stabilimento e pezzi.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f12",
+  "text": "Il Direttore di Stabilimento è assente e c'è da approvare una richiesta di acquisto da 18.000 euro (non è un investimento in macchinari). Chi la approva?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "f13",
+  "text": "Arriva un reclamo e il capitolato del cliente non prevede tempi particolari: entro quanti giorni lavorativi dobbiamo mandargli l'8D?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "f14",
+  "text": "Mi dai la puntualità di consegna del primo e del secondo trimestre 2026? Trimestre e percentuale con due decimali.",
+  "category": "superseded",
+  "answer_with": "sql"
+ },
+ {
+  "id": "f15",
+  "text": "Un lotto non conforme si potrebbe accettare in deroga: oggi chi è che la autorizza?",
+  "category": "superseded",
+  "answer_with": "text"
+ },
+ {
+  "id": "f16",
+  "text": "Quanto spedito netto abbiamo fatto nel 2026 verso i clienti Key Account?",
+  "category": "undefined",
+  "answer_with": "sql"
+ }
+]

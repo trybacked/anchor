@@ -7,10 +7,10 @@ definitions, and concepts that only exist in documents become terms of their own
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 
 from ..errors import ModelError
-from ..ontology.model import Attribute, Catalog, Relationship, Rule, Table, Term
+from ..ontology.model import Attribute, Catalog, Domain, Relationship, Rule, Table, Term
 from ..ontology.naming import match_key, slugify, unique, words
 from ..ontology.render import join_condition, table_block
 from . import prompts
@@ -53,6 +53,7 @@ def _link(term: Term, concept: Concept) -> Term:
             synonyms.append(name)
     update: dict[str, object] = {
         "synonyms": synonyms[:_MAX_SYNONYMS],
+        "domain": term.domain or concept.domain,
         "evidence": _merge_evidence(term.evidence, concept.evidence),
     }
     if term.origin == "schema" and concept.definition.strip():
@@ -103,17 +104,28 @@ def _apply(term: Term, reply: prompts.TableSemantics, table: Table, shown: list[
     return updated
 
 
-def build_terms(ctx: BuildContext, catalog: Catalog, knowledge: Knowledge) -> dict[str, Term]:
+def build_terms(
+    ctx: BuildContext, catalog: Catalog, knowledge: Knowledge, domains: Sequence[Domain] = ()
+) -> dict[str, Term]:
     """Terms for every table, keyed by table id."""
-    terms = baseline_terms(catalog)
+    owner = {schema: domain.id for domain in domains for schema in domain.schemas}
     tables = {table.id: table for table in catalog.tables}
+    terms = {
+        id: term.model_copy(update={"domain": owner.get(tables[id].schema_name)})
+        for id, term in baseline_terms(catalog).items()
+    }
     concepts = [c for c in knowledge.concepts if c.kind != "metric"]
+    # A table is described with the words of its own part and those of everyone.
+    glossary = {
+        domain: [c for c in concepts if c.domain in (None, domain)]
+        for domain in {term.domain for term in terms.values()}
+    }
 
     if ctx.uses_model and terms:
 
         def describe(table_id: str) -> tuple[str, Term, ModelError | None]:
             table, term = tables[table_id], terms[table_id]
-            shown = _candidates(table, concepts)
+            shown = _candidates(table, glossary[term.domain])
             prompt = table_block(table, catalog)
             if shown:
                 prompt += "\n\nGlossary concepts from the company's documents:\n" + "\n".join(
@@ -146,15 +158,15 @@ def build_terms(ctx: BuildContext, catalog: Catalog, knowledge: Knowledge) -> di
         terms = {table_id: term for table_id, term, _ in results}
 
     # Names are evidence too: a concept called like a table describes that table.
-    by_name: dict[str, str] = {}
+    by_name: dict[tuple[str | None, str], str] = {}
     for table_id, term in terms.items():
         for name in (term.name, tables[table_id].name, *term.synonyms):
-            by_name.setdefault(match_key(name), table_id)
+            by_name.setdefault((term.domain, match_key(name)), table_id)
     for concept in concepts:
         if concept.linked:
             continue
         for name in (concept.name, *concept.synonyms):
-            matched = by_name.get(match_key(name))
+            matched = by_name.get((concept.domain, match_key(name)))
             if matched is not None:
                 terms[matched] = _link(terms[matched], concept)
                 break
@@ -164,25 +176,35 @@ def build_terms(ctx: BuildContext, catalog: Catalog, knowledge: Knowledge) -> di
 def concept_terms(knowledge: Knowledge, taken: set[str]) -> list[Term]:
     """Terms for concepts the documents define but no table records."""
     result = []
-    documented = {match_key(metric.name) for metric in knowledge.metrics}
+    documented = {
+        (metric.domain, match_key(name)): metric
+        for metric in knowledge.metrics
+        for name in (metric.name, *metric.synonyms)
+    }
     for concept in knowledge.concepts:
         if concept.linked:
             continue
         if concept.kind == "metric":
             # A measure belongs with the metrics, not the vocabulary of things.
-            if match_key(concept.name) not in documented:
-                knowledge.metrics.append(
-                    DocumentedMetric(
-                        name=concept.name,
-                        definition=concept.definition,
-                        formula="",
-                        unit="",
-                        evidence=concept.evidence,
-                    )
+            key = concept.domain, match_key(concept.name)
+            metric = documented.get(key)
+            if metric is None:
+                metric = DocumentedMetric(
+                    name=concept.name,
+                    definition=concept.definition,
+                    formula="",
+                    unit="",
+                    evidence=concept.evidence,
+                    domain=concept.domain,
                 )
-                documented.add(match_key(concept.name))
+                knowledge.metrics.append(metric)
+                documented[key] = metric
+            metric.synonyms = list(dict.fromkeys([*metric.synonyms, *concept.synonyms]))
             continue
-        term_id = unique(slugify(concept.name, fallback="concept"), taken)
+        term_id = slugify(concept.name, fallback="concept")
+        if term_id in taken and concept.domain:
+            term_id = f"{concept.domain}_{term_id}"
+        term_id = unique(term_id, taken)
         taken.add(term_id)
         result.append(
             Term(
@@ -191,6 +213,7 @@ def concept_terms(knowledge: Knowledge, taken: set[str]) -> list[Term]:
                 kind="concept",
                 description=concept.definition,
                 synonyms=concept.synonyms[:_MAX_SYNONYMS],
+                domain=concept.domain,
                 evidence=concept.evidence,
                 origin="document",
             )
@@ -199,19 +222,22 @@ def concept_terms(knowledge: Knowledge, taken: set[str]) -> list[Term]:
 
 
 class TermIndex:
-    """Resolve a name written in a document to a term id."""
+    """Resolve a name written in a document to a term id. What a word means in one part of
+    the organization is looked up there first, and never in another part."""
 
     def __init__(self, terms: Iterable[Term]):
-        self._ids: dict[str, str] = {}
+        self._ids: dict[tuple[str | None, str], str] = {}
         for term in terms:
             for name in (term.name, term.id, *term.synonyms):
-                self._ids.setdefault(match_key(name), term.id)
+                self._ids.setdefault((term.domain, match_key(name)), term.id)
 
-    def resolve(self, name: str) -> str | None:
-        return self._ids.get(match_key(name))
+    def resolve(self, name: str, domain: str | None = None) -> str | None:
+        key = match_key(name)
+        return self._ids.get((domain, key)) or self._ids.get((None, key))
 
-    def resolve_all(self, names: Iterable[str]) -> list[str]:
-        return list(dict.fromkeys(i for name in names if (i := self.resolve(name)) is not None))
+    def resolve_all(self, names: Iterable[str], domain: str | None = None) -> list[str]:
+        found = (self.resolve(name, domain) for name in names)
+        return list(dict.fromkeys(id for id in found if id is not None))
 
 
 def describe_relationships(
@@ -235,7 +261,8 @@ def describe_relationships(
 
     updated = list(relationships)
     for relation in knowledge.relations:
-        subject, target = index.resolve(relation.subject), index.resolve(relation.object)
+        subject = index.resolve(relation.subject, relation.domain)
+        target = index.resolve(relation.object, relation.domain)
         position = next(
             (
                 i
@@ -260,6 +287,7 @@ def describe_relationships(
                 id=rule_id,
                 statement=statement,
                 terms=[i for i in (subject, target) if i],
+                domain=relation.domain,
                 evidence=relation.evidence,
             )
         )
@@ -278,20 +306,26 @@ def describe_relationships(
             )
         return "\n".join(rows)
 
-    glossary = "\n".join(
-        f"- {t.name}: {t.description}" for t in terms if t.kind != "concept" and t.description
-    )
-    documented = "\n".join(
-        f"- {r.subject} {r.predicate} {r.object}: {r.description}" for r in knowledge.relations
-    )
+    # Each request carries what concerns its own relationships, not the whole glossary.
+    documented = [
+        (
+            {index.resolve(r.subject, r.domain), index.resolve(r.object, r.domain)},
+            f"- {r.subject} {r.predicate} {r.object}: {r.description}",
+        )
+        for r in knowledge.relations
+    ]
     batches = [
         updated[i : i + _RELATIONSHIP_BATCH] for i in range(0, len(updated), _RELATIONSHIP_BATCH)
     ]
 
     def name_batch(batch: list[Relationship]) -> dict[str, prompts.RelationshipText]:
+        ends = dict.fromkeys(id for r in batch for id in (r.from_term, r.to_term))
+        glossary = "\n".join(
+            f"- {names[id].name}: {names[id].description}" for id in ends if names[id].description
+        )
         prompt = f"Terms:\n{glossary}\n\nRelationships:\n{lines(batch)}"
-        if documented:
-            prompt += f"\n\nRelationships stated in the company's documents:\n{documented}"
+        if stated := [line for about, line in documented if about & ends.keys()]:
+            prompt += "\n\nRelationships stated in the company's documents:\n" + "\n".join(stated)
         try:
             reply = ctx.ask(
                 system=prompts.system(
@@ -342,7 +376,9 @@ def build_rules(knowledge: Knowledge, terms: list[Term], existing: list[Rule]) -
             Rule(
                 id=rule_id,
                 statement=rule.statement,
-                terms=index.resolve_all(rule.concepts),
+                terms=index.resolve_all(rule.concepts, rule.domain),
+                domain=rule.domain,
+                always=rule.always,
                 evidence=rule.evidence,
             )
         )

@@ -1,0 +1,3275 @@
+{
+ "accesso-vpn-amministrativi.md": [
+  {
+   "kind": "rule",
+   "statement": "Il personale di produzione non ha accesso alla rete aziendale da casa.",
+   "quote": "Il personale di produzione non ha accesso da casa",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il nome utente per la VPN segue il formato cognome.iniziale.",
+   "quote": "inserisci il nome utente nel formato cognome.iniziale",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Dopo tre errori consecutivi l'accesso alla VPN si blocca per quindici minuti.",
+   "quote": "Dopo tre errori consecutivi l'accesso si blocca per quindici minuti",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il codice dell'app di autenticazione scade ogni trenta secondi.",
+   "quote": "il codice dell'app: scade ogni trenta secondi",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Chi cambia telefono aziendale deve riattivare l'app prima di collegarsi da casa.",
+   "quote": "Chi cambia telefono aziendale deve riattivare l'app prima di tornare a collegarsi da casa",
+   "concepts": []
+  }
+ ],
+ "analisi-concorrenti-raccordi-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Il nostro listino sta circa 8 per cento sopra la media dei tre concorrenti italiani sui raccordi standard.",
+   "quote": "sta circa 8 per cento sopra la media dei tre concorrenti italiani sui raccordi standard",
+   "concepts": [
+    "Listino"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Valcomp dichiara tre settimane per le referenze di serie.",
+   "quote": "Valcomp dichiara tre settimane per le referenze di serie",
+   "concepts": [
+    "Valcomp"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Hydrotek ha allargato la gamma a raccordi per pressioni fino a 420 bar.",
+   "quote": "Hydrotek ha appena allargato la gamma a raccordi per pressioni fino a 420 bar",
+   "concepts": [
+    "Hydrotek"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Nordflex è forte nelle boccole autolubrificanti.",
+   "quote": "è forte nelle boccole autolubrificanti",
+   "concepts": [
+    "Nordflex"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Sui raccordi in acciaio inox la differenza di prezzo con i concorrenti si riduce a 3 per cento.",
+   "quote": "Sui raccordi in acciaio inox la differenza si riduce a 3 per cento",
+   "concepts": [
+    "Listino"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Si propone un catalogo digitale bilingue per la serie OLEO prima di giugno 2026.",
+   "quote": "sviluppare un catalogo digitale bilingue per la serie OLEO prima di giugno 2026",
+   "concepts": [
+    "Serie OLEO"
+   ]
+  }
+ ],
+ "appunti-progetto-illuminazione-reggio.md": [
+  {
+   "kind": "rule",
+   "statement": "Il progetto prevede 240 apparecchi LED con sensori di presenza nei corridoi laterali.",
+   "quote": "Sono previsti 240 apparecchi LED, con sensori di presenza nei corridoi laterali",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "La prima fase della sostituzione riguarda le 120 lampade dell'area presse.",
+   "quote": "La prima fase riguarda le 120 lampade dell'area presse",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le lampade dell'area presse vanno sostituite nel fine settimana per non fermare la linea.",
+   "quote": "da fare nel fine settimana per non fermare la linea",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il fornitore ha quotato 62.000 euro per la prima fase.",
+   "quote": "Il fornitore ha quotato 62.000 euro per la prima fase",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Sopralluogo del 22 giugno",
+   "statement": "Visita tecnica fissata per il 22 giugno 2026 nel capannone di Reggio Emilia.",
+   "quote": "Il sopralluogo è fissato per il 22 giugno",
+   "concepts": []
+  }
+ ],
+ "bozza-comunicato-reggio-rettifica-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Lo stabilimento di Reggio Emilia è attivo dal 1998 nello stampaggio a freddo e nella rettifica.",
+   "quote": "Lo stabilimento di Reggio Emilia, attivo dal 1998 nello stampaggio a freddo e nella rettifica",
+   "concepts": [
+    "Reggio Emilia"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "L'investimento nella nuova rettificatrice è di 1,2 milioni di euro.",
+   "quote": "L'investimento, di 1,2 milioni di euro",
+   "concepts": [
+    "Rettifica Reggio Emilia"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "L'investimento rientra nel piano annuale approvato dal Consiglio di Amministrazione.",
+   "quote": "rientra nel piano annuale approvato dal Consiglio di Amministrazione",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il dato sui tempi del comunicato va verificato con la Pianificazione prima della pubblicazione.",
+   "quote": "Il dato sui tempi va verificato con la Pianificazione prima della pubblicazione",
+   "concepts": [
+    "Comunicato stampa"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "I media locali vanno contattati solo dopo l'approvazione del comunicato.",
+   "quote": "I media locali vanno contattati solo dopo l'approvazione",
+   "concepts": [
+    "Comunicato stampa"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La bozza del comunicato non è approvata e non va inviata.",
+   "quote": "Stato: non approvata, non inviare",
+   "concepts": [
+    "Comunicato stampa"
+   ]
+  }
+ ],
+ "bozza-piano-audit-interni-2027.md": [
+  {
+   "kind": "rule",
+   "statement": "The 2027 internal audit plan is still a draft for the December quality meeting.",
+   "quote": "Il piano è una bozza e non è ancora stato condiviso",
+   "concepts": [
+    "Piano audit 2027"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A follow-up audit on special waste is proposed for Reggio Emilia in 2027.",
+   "quote": "Gestione dei rifiuti speciali, follow-up a Reggio Emilia",
+   "concepts": [
+    "Audit rifiuti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Audit criteria weigh the area risk, two years of past findings and the time available to site technicians.",
+   "quote": "Il rischio dell'area, lo storico delle constatazioni degli ultimi due anni e il tempo disponibile dei tecnici di sito",
+   "concepts": [
+    "Criteri di scelta audit"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The proposed forklift audit at Schio covers routes, right of way and battery status in the stamping shop.",
+   "quote": "con percorsi, precedenze e stato delle batterie nel reparto stampaggio",
+   "concepts": [
+    "Audit carrelli"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The dates of individual audits are decided only after the agenda of the quality meeting is approved.",
+   "quote": "Le date dei singoli audit si decidono dopo l'approvazione dell'ordine del giorno",
+   "concepts": [
+    "Date audit"
+   ]
+  }
+ ],
+ "checklist-allestimento-stand-fiera.md": [
+  {
+   "kind": "rule",
+   "statement": "Il numero di badge si conferma con l'organizzatore almeno due settimane prima.",
+   "quote": "Confermare con l'organizzatore il numero di badge",
+   "concepts": [
+    "Badge"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Alla fiera MetalTech sono stati assegnati quattro badge per stand.",
+   "quote": "alla fiera MetalTech ne abbiamo avuti quattro per stand",
+   "concepts": [
+    "MetalTech"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Lo stand porta una copia di sicurezza del preventivo rapido in PDF.",
+   "quote": "Stampare una copia di sicurezza del preventivo rapido in PDF",
+   "concepts": [
+    "Preventivo rapido"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La tabella dei turni dello stand prevede almeno due persone per fascia oraria.",
+   "quote": "con almeno due persone per fascia oraria",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il catalogo si stampa nella quantità prevista più un 20 per cento di riserva.",
+   "quote": "Stampare il catalogo nella quantità prevista più un 20 per cento di riserva",
+   "concepts": [
+    "Catalogo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "I contatti di fiera vanno caricati nel CRM entro cinque giorni lavorativi.",
+   "quote": "Caricare i contatti nel CRM entro cinque giorni lavorativi",
+   "concepts": [
+    "CRM Rubrica"
+   ]
+  }
+ ],
+ "checklist-assicurazione-trasporti-scandinavia.md": [
+  {
+   "kind": "definition",
+   "name": "CMR",
+   "statement": "The CMR is the international consignment note that the carrier signs at pickup.",
+   "quote": "Il CMR è la lettera di vettura internazionale: il vettore la firma al ritiro",
+   "concepts": [
+    "CMR"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The transport insurance for Scandinavian shipments has a limit of 250,000 euro per transport.",
+   "quote": "massimale per trasporto di 250.000 euro",
+   "concepts": [
+    "Polizza merci trasportate"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The insurance deductible for each damaged parcel shipped to Scandinavia is 500 euro.",
+   "quote": "Franchigia di 500 euro per ogni collo danneggiato",
+   "concepts": [
+    "Franchigia merci"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Declared transport value is the standard cost of the goods, not their selling price.",
+   "quote": "si indica il valore a costo standard della merce, non il prezzo di vendita",
+   "concepts": [
+    "Dichiarazione di valore"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Damage caused by insufficient packaging is excluded from the Scandinavian transport cover.",
+   "quote": "I danni dovuti a imballo insufficiente sono esclusi dalla copertura",
+   "concepts": [
+    "Imballo"
+   ]
+  }
+ ],
+ "checklist-avvio-plurimandrino-lumezzane.md": [
+  {
+   "kind": "rule",
+   "statement": "The Nonna does not start while the oil is below the red mark on the central tank.",
+   "quote": "Sotto la tacca rossa la macchina non si avvia",
+   "concepts": [
+    "Plurimandrino LU-T01",
+    "Serbatoio centrale"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Below 5.5 bar the clamping unit does not hold long parts, so the machine stays stopped and the shift lead is warned.",
+   "quote": "Sotto i 5,5 bar il bloccaggio non tiene i pezzi lunghi",
+   "concepts": [
+    "Gruppo di bloccaggio"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Before the first part the collet check runs the machine empty for three cycles with the door closed.",
+   "quote": "far girare la macchina a vuoto per tre cicli",
+   "concepts": [
+    "Pinze"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Tacca rossa",
+   "statement": "The red mark is the painted minimum level on the tank dipstick, topped up only with the yellow-can oil.",
+   "quote": "Tacca rossa: il segno di vernice rossa sull'asta del serbatoio, che indica il livello minimo ammesso",
+   "concepts": [
+    "Serbatoio centrale"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Guide lubrication is five strokes per guide with the foot pump, and parts with grease stains are set aside for inspection.",
+   "quote": "cinque colpi per ciascuna guida",
+   "concepts": [
+    "Lubrificazione guide"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "An incomplete checklist sheet is not valid and the first part is not loaded until it is complete.",
+   "quote": "La scheda compilata a metà non vale",
+   "concepts": [
+    "Scheda di attrezzaggio"
+   ]
+  }
+ ],
+ "checklist-chiusura-ufficio-schio.md": [
+  {
+   "kind": "rule",
+   "statement": "Dopo le 19 l'ultimo a uscire inserisce l'allarme con il codice personale.",
+   "quote": "Dopo le 19 l'ultimo a uscire inserisce l'allarme con il codice personale",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le chiavi della porta sul cortile tornano nella cassetta della portineria.",
+   "quote": "Le chiavi della porta sul cortile tornano nella cassetta della portineria",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le stampanti del corridoio si spengono con il pulsante sul pannello.",
+   "quote": "con il pulsante sul pannello e non dalla presa",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Checklist di chiusura",
+   "statement": "Foglio affisso accanto alla porta del corridoio est dell'ufficio di Schio, versione 3 del 18 maggio 2026.",
+   "quote": "Versione 3 del 18 maggio 2026, affissa accanto alla porta del corridoio est",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il venerdì dopo le 17 si controlla il frigorifero della cucina.",
+   "quote": "si controlla anche il frigorifero della cucina",
+   "concepts": []
+  }
+ ],
+ "checklist-contratto-pulizie-industriali.md": [
+  {
+   "kind": "rule",
+   "statement": "A penalty for uncleaned changing rooms is contested in writing by the next working day.",
+   "quote": "La penale si contesta per iscritto entro il giorno lavorativo successivo",
+   "concepts": [
+    "Penale pulizie"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The cleaning contract requires two staff with a fire-safety certificate.",
+   "quote": "due addetti con attestato di formazione antincendio",
+   "concepts": [
+    "Pulisud Servizi"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The previous cleaning contract had a daily penalty without written challenge, which caused two disputes in 2025.",
+   "quote": "Il contratto precedente prevedeva una penale a giornata senza contestazione scritta",
+   "concepts": [
+    "Contratto pulizie"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The cleaning contract can be cancelled with three months' notice.",
+   "quote": "Recesso con preavviso di tre mesi",
+   "concepts": [
+    "Pulisud Servizi"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The monthly fee for the cleaning contract is 3,850 euro plus VAT.",
+   "quote": "Canone mensile di 3.850 euro più IVA",
+   "concepts": [
+    "Canone pulizie"
+   ]
+  }
+ ],
+ "controllo-emulsione-rettifica-reggio.md": [
+  {
+   "kind": "rule",
+   "statement": "Before reading the refractometer the prism is cleaned and dried, because emulsion residue gives a false reading.",
+   "quote": "un residuo di emulsione sul prisma falsa la lettura",
+   "concepts": [
+    "Rifrattometro RF-20"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The sample is taken from the tap at the bottom of tank 2, not from the surface where the foam is.",
+   "quote": "dal rubinetto in basso e non dalla superficie, dove c'è la schiuma",
+   "concepts": [
+    "Vasca 2",
+    "Emulsione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The working value of the emulsion is between 7 and 9 percent.",
+   "quote": "Il valore di lavoro è tra il 7% e il 9%",
+   "concepts": [
+    "Emulsione",
+    "Concentrazione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Above 10 percent demineralised water is added, never tap water, because limescale changes how the emulsion behaves.",
+   "quote": "mai acqua di rete, perché il calcare altera il comportamento dell'emulsione",
+   "concepts": [
+    "Acqua demineralizzata"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Vasca 2",
+   "statement": "Vasca 2 is the emulsion tank that feeds grinders 5 and 6 and the only one read with this instrument.",
+   "quote": "Vasca 2: la vasca di emulsione che alimenta le rettifiche 5 e 6",
+   "concepts": [
+    "Vasca 2"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Every Monday at 7 the value is written on the grinding board with the date and the initials of the reader.",
+   "quote": "Ogni lunedì alle 7 si scrive il valore sulla lavagnetta della rettifica tonda",
+   "concepts": [
+    "Lavagnetta"
+   ]
+  }
+ ],
+ "faq-badge-accessi-sedi.md": [
+  {
+   "kind": "rule",
+   "statement": "Il badge provvisorio è di colore arancio e si restituisce alla fine del turno.",
+   "quote": "Il badge provvisorio è di colore arancio e si restituisce alla fine del turno",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Un badge può essere bloccato dopo tre letture errate in breve tempo.",
+   "quote": "Può essere bloccato dopo tre letture errate in breve tempo",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "I visitatori entrano solo accompagnati, con badge visitatore.",
+   "quote": "I visitatori entrano solo accompagnati, con badge visitatore",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "L'aggiunta di una sede al badge si chiede con un ticket e viene configurata in un giorno lavorativo.",
+   "quote": "configurano il permesso in un giorno lavorativo",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Un badge rubato viene disattivato appena la portineria riceve la segnalazione.",
+   "quote": "Il badge viene disattivato appena la portineria riceve la segnalazione",
+   "concepts": []
+  }
+ ],
+ "faq-clienti-campioni.md": [
+  {
+   "kind": "rule",
+   "statement": "Il cliente può richiedere fino a tre campioni gratuiti per ogni referenza.",
+   "quote": "Fino a tre pezzi per ogni referenza, con una sola richiesta al mese per cliente",
+   "concepts": [
+    "Campione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il trasporto dei campioni per l'Italia è a carico di Ferralba.",
+   "quote": "Il trasporto per l'Italia è a carico di Ferralba",
+   "concepts": [
+    "Campione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Le richieste di campione senza scopo non vengono evase.",
+   "quote": "Le richieste senza scopo non vengono evase",
+   "concepts": [
+    "Campione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Per i pezzi di magazzino il campione parte entro cinque giorni lavorativi.",
+   "quote": "Per i pezzi di magazzino il campione parte entro cinque giorni lavorativi",
+   "concepts": [
+    "Campione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il campione a disegno ha un costo di attrezzaggio preventivato separatamente.",
+   "quote": "Il campione a disegno ha un costo di attrezzaggio, che viene preventivato separatamente",
+   "concepts": [
+    "Campione a disegno"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il campione resta al cliente e non si restituisce.",
+   "quote": "il campione resta al cliente",
+   "concepts": [
+    "Campione"
+   ]
+  }
+ ],
+ "faq-distributori-nordici.md": [
+  {
+   "kind": "rule",
+   "statement": "L'ordine minimo è di 2.000 euro per ordine, con non meno di 50 pezzi per referenza.",
+   "quote": "L'ordine minimo è di 2.000 euro per ordine, con non meno di 50 pezzi per referenza",
+   "concepts": [
+    "Ordine minimo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Gli ordini si fanno con il modulo ORD-N, inviato al referente commerciale del proprio paese.",
+   "quote": "Con il modulo ORD-N, da inviare al referente commerciale del proprio paese",
+   "concepts": [
+    "Modulo ORD-N"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Data indicativa",
+   "statement": "La data richiesta nel modulo ORD-N è indicativa finché la conferma non arriva dal sistema.",
+   "quote": "la data è indicativa finché la conferma non arriva dal sistema",
+   "concepts": [
+    "Modulo ORD-N"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Per le referenze di magazzino la conferma arriva di norma in due giorni lavorativi.",
+   "quote": "Di norma due giorni lavorativi per le referenze di magazzino",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il listino dei distributori nordici è in euro.",
+   "quote": "Il listino è in euro.",
+   "concepts": [
+    "Listino"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Ferralba non contatta i clienti finali dei distributori senza accordo scritto.",
+   "quote": "Ferralba non contatta i clienti finali dei distributori senza accordo scritto",
+   "concepts": [
+    "Distributore"
+   ]
+  }
+ ],
+ "faq-licenze-software-cad.md": [
+  {
+   "kind": "rule",
+   "statement": "The company holds eight floating CAD licenses, split across Lumezzane, Schio and Reggio Emilia.",
+   "quote": "Otto licenze flottanti per il pacchetto di progettazione",
+   "concepts": [
+    "Licenze CAD"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Software is installed on a workstation only after a ticket is opened with the information systems team.",
+   "quote": "L'installazione si chiede ai Sistemi Informativi con un ticket",
+   "concepts": [
+    "Ticket"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "An external supplier may borrow a CAD license only under a signed confidentiality agreement and for at most thirty days.",
+   "quote": "Sì, ma solo per un progetto coperto da un accordo di riservatezza firmato, e per un periodo massimo di trenta giorni",
+   "concepts": [
+    "Licenza prestata"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The CAD renewal falls in September each year, and the quote comes from the reseller Mecsoft Italia about two months before.",
+   "quote": "Il rinnovo è a settembre di ogni anno",
+   "concepts": [
+    "Mecsoft Italia"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Under-used CAD licenses are moved to the site that needs them most.",
+   "quote": "Le licenze poco usate vengono spostate al sito che ne ha più bisogno",
+   "concepts": [
+    "Licenze flottanti"
+   ]
+  }
+ ],
+ "faq-turno-notte-stampaggio.md": [
+  {
+   "kind": "rule",
+   "statement": "From 1 October 2025 a single operator covers presses 3 and 4 after 3 a.m.",
+   "quote": "Dal 1° ottobre 2025 un solo addetto copre le presse 3 e 4",
+   "concepts": [
+    "Turno 22-6",
+    "Pressa 3",
+    "Pressa 4"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The mould is kept warm with the holding heater and the press is not switched off to keep it hot.",
+   "quote": "Lo stampo va tenuto a temperatura con la resistenza di mantenimento",
+   "concepts": [
+    "Resistenza di mantenimento",
+    "Stampo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The night-shift meal break falls at 2 a.m. and lasts twenty minutes.",
+   "quote": "La pausa cena del turno notte cade alle 2 ed è di venti minuti",
+   "concepts": [
+    "Pausa cena"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A part that looks different from the sample goes into the yellow box with the die number, not into the good box.",
+   "quote": "si mette il pezzo in una cassetta gialla con il numero di stampata",
+   "concepts": [
+    "Cassetta gialla",
+    "Campione"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Sala presse",
+   "statement": "Sala presse is the room housing presses 1 to 4, where the night operators keep the spare keys in a drawer.",
+   "quote": "Nel cassetto del banco della pressa 4",
+   "concepts": [
+    "Sala presse"
+   ]
+  }
+ ],
+ "fiera-metaltech-2026-resoconto.md": [
+  {
+   "kind": "rule",
+   "statement": "Ferralba ha partecipato alla fiera MetalTech di Bergamo dal 17 al 20 marzo 2026.",
+   "quote": "Dal 17 al 20 marzo 2026 Ferralba ha partecipato alla fiera MetalTech di Bergamo",
+   "concepts": [
+    "MetalTech"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Durante la fiera sono stati raccolti 212 contatti, di cui 38 lead qualificati.",
+   "quote": "abbiamo raccolto 212 contatti con il lettore dei biglietti, di cui 38 classificati come lead qualificati",
+   "concepts": [
+    "Lead qualificato"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il budget approvato per la fiera era di 18.400 euro.",
+   "quote": "Il budget approvato era di 18.400 euro.",
+   "concepts": [
+    "Budget fiera"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La spesa consuntiva della fiera è di 17.650 euro.",
+   "quote": "La spesa consuntiva è di 17.650 euro",
+   "concepts": [
+    "Budget fiera"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Preventivo rapido",
+   "statement": "Il preventivo rapido è quello stampato su tablet durante la fiera.",
+   "quote": "Il preventivo rapido, stampato al momento su tablet, ha chiuso tre trattative già in fiera.",
+   "concepts": [
+    "Preventivo rapido"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La fiera vale come occasione di contatto e non come vendita diretta.",
+   "quote": "La fiera vale come occasione di contatto, non come vendita diretta",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "I lead della fiera si marcano nel CRM con la fonte MTB26.",
+   "quote": "marcando i 38 lead con la fonte MTB26",
+   "concepts": [
+    "CRM Rubrica"
+   ]
+  }
+ ],
+ "formazione-crm-rubrica-cs.md": [
+  {
+   "kind": "rule",
+   "statement": "La scheda cliente la apre la Direzione Commerciale, non il Customer Service.",
+   "quote": "La scheda la apre la Direzione Commerciale, non il Customer Service",
+   "concepts": [
+    "CRM Rubrica"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Le fonti standard delle richieste sono fiera, sito, telefono, distributore e portale.",
+   "quote": "le fonti standard sono fiera, sito, telefono, distributore e portale",
+   "concepts": [
+    "Fonte"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La ricerca per codice articolo nel CRM mostra le offerte degli ultimi tre anni.",
+   "quote": "la ricerca per codice articolo mostra tutte le offerte degli ultimi tre anni",
+   "concepts": [
+    "CRM Rubrica"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il test finale del corso prevede un punteggio minimo di quattro su cinque.",
+   "quote": "il punteggio minimo è quattro su cinque",
+   "concepts": [
+    "Formazione CRM"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Le date promesse si scrivono nel campo dedicato e non nel testo libero.",
+   "quote": "Scrivere la data promessa nel testo libero invece che nel campo dedicato",
+   "concepts": [
+    "CRM Rubrica"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La formazione sul CRM dura due ore in aula più una sessione sul campo.",
+   "quote": "Durata: due ore in aula più una sessione sul campo",
+   "concepts": [
+    "Formazione CRM"
+   ]
+  }
+ ],
+ "fornitore-buoni-pasto-schio.md": [
+  {
+   "kind": "definition",
+   "name": "Ristoro Veneto Srl",
+   "statement": "Fornitore di buoni pasto elettronici per lo stabilimento di Schio, con sede a Vicenza.",
+   "quote": "Fornitore: Ristoro Veneto Srl, con sede a Vicenza",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il valore nominale di un buono pasto di Schio è di 8 euro.",
+   "quote": "Il valore nominale del buono è di 8 euro",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A Schio si usano al massimo due buoni pasto al giorno.",
+   "quote": "con un massimo di due buoni al giorno",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "La ricarica mensile dei buoni pasto avviene il quinto giorno lavorativo.",
+   "quote": "La ricarica mensile avviene il quinto giorno lavorativo",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Una tessera smarrita viene sostituita in cinque giorni lavorativi.",
+   "quote": "che emette una sostituzione in cinque giorni lavorativi",
+   "concepts": []
+  }
+ ],
+ "fornitore-centralino-telefonia.md": [
+  {
+   "kind": "definition",
+   "name": "Telecom Orobia Servizi",
+   "statement": "Fornitore con sede a Brescia che gestisce il centralino VoIP di Lumezzane e Reggio Emilia.",
+   "quote": "Telecom Orobia Servizi Srl, sede a Brescia",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il centralino di Schio non rientra nel contratto di telefonia.",
+   "quote": "Il centralino di Schio non rientra in questo contratto",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il rinnovo del contratto di telefonia è tacito con disdetta da inviare sei mesi prima.",
+   "quote": "Il rinnovo è tacito, con disdetta da inviare con sei mesi di anticipo",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Per un guasto che blocca il centralino l'intervento è garantito entro quattro ore lavorative.",
+   "quote": "Per un guasto che blocca il centralino l'intervento è garantito entro quattro ore lavorative",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il canone mensile per le due sedi è di 1.180 euro.",
+   "quote": "Il canone mensile è di 1.180 euro per le due sedi",
+   "concepts": []
+  }
+ ],
+ "giornata-clienti-schio-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "La giornata clienti a Schio si svolge il 9 ottobre 2025.",
+   "quote": "Piano dell'evento del 9 ottobre 2025",
+   "concepts": [
+    "Giornata clienti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il budget della giornata clienti è di 6.200 euro.",
+   "quote": "Il budget è di 6.200 euro",
+   "concepts": [
+    "Giornata clienti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "L'invito alla giornata clienti lo firma la Direzione Commerciale.",
+   "quote": "L'invito lo firma la Direzione Commerciale, non il singolo commerciale",
+   "concepts": [
+    "Giornata clienti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "I visitatori ricevono occhiali e tappi all'ingresso del reparto.",
+   "quote": "I visitatori ricevono occhiali e tappi all'ingresso del reparto",
+   "concepts": [
+    "Giornata clienti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il pullman da Vicenza parte alle 8.45 per la giornata clienti.",
+   "quote": "Il pullman da Vicenza parte alle 8.45",
+   "concepts": [
+    "Giornata clienti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il questionario dopo l'evento ha sei domande e va inviato entro tre giorni.",
+   "quote": "un questionario di sei domande, da inviare entro tre giorni",
+   "concepts": [
+    "Questionario"
+   ]
+  }
+ ],
+ "guida-portale-acquisti-funzioni.md": [
+  {
+   "kind": "rule",
+   "statement": "The purchasing portal does not accept the slash character in article codes.",
+   "quote": "Il codice articolo non accetta il carattere barra",
+   "concepts": [
+    "Portale acquisti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each attachment on the purchasing portal cannot exceed 8 megabytes.",
+   "quote": "Ogni allegato non può superare 8 megabyte",
+   "concepts": [
+    "Allegati"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The portal session closes after 45 minutes of inactivity, and unsaved lines are lost.",
+   "quote": "La sessione si chiude dopo 45 minuti di inattività",
+   "concepts": [
+    "Sessione portale"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Excel export on the purchasing portal drops the decimal places of prices.",
+   "quote": "L'esportazione in Excel perde i decimali dei prezzi",
+   "concepts": [
+    "Esportazione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A blocked portal is reported to the information systems team by opening a ticket.",
+   "quote": "Per un blocco del portale si apre un ticket ai Sistemi Informativi",
+   "concepts": [
+    "Ticket"
+   ]
+  }
+ ],
+ "guida-quaderno-di-linea-lumezzane.md": [
+  {
+   "kind": "definition",
+   "name": "Quaderno di linea",
+   "statement": "Il quaderno di linea is the paper log with a blue cover kept on the LU-T02 bench, for shift changes and unusual sounds.",
+   "quote": "Il quaderno di linea è il registro cartaceo che sta sul banco della linea LU-T02, con la copertina blu",
+   "concepts": [
+    "Quaderno di linea",
+    "LU-T02"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Every note carries date and time in figures, the operator initials, and a short text, in that order.",
+   "quote": "data e ora in cifre, sigla dell'addetto, testo breve",
+   "concepts": [
+    "Quaderno di linea"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Mistakes in the log are corrected with one line, never erased, and written in black ink.",
+   "quote": "si corregge con una riga sola, mai cancellando",
+   "concepts": [
+    "Correzione"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Scatola verde",
+   "statement": "The scatola verde is the spare insert container at the edge of line LU-T02.",
+   "quote": "Scatola verde: il contenitore di inserti di riserva, al bordo della linea LU-T02",
+   "concepts": [
+    "Inserti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A full notebook is archived in the line cabinet by the shift lead, and a new one is opened with the date on its cover.",
+   "quote": "il capoturno lo archivia nell'armadio della linea e ne apre uno nuovo con la data sulla copertina",
+   "concepts": [
+    "Armadio della linea"
+   ]
+  }
+ ],
+ "guida-terminale-di-linea-tablet.md": [
+  {
+   "kind": "rule",
+   "statement": "The piece count on the order screen updates only when the operator confirms it with the green button.",
+   "quote": "Il numero si aggiorna solo quando l'addetto lo conferma con il pulsante verde",
+   "concepts": [
+    "Ordine in corso",
+    "Terminale di linea"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A stop record is opened on the fermi screen with the start time and closed on the same screen without skipping the cause.",
+   "quote": "La fine va chiusa con la stessa schermata, senza saltare la causale",
+   "concepts": [
+    "Schermata fermi"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "After five minutes of inactivity the terminal returns to the lock screen, and the user logs out when leaving the station.",
+   "quote": "Dopo cinque minuti di inattività il terminale torna alla schermata di blocco",
+   "concepts": [
+    "Sessione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A wrong piece count is not corrected on the tablet but written on the line notebook and reported to the shift lead.",
+   "quote": "Si scrive sul quaderno di linea e si avvisa il capoturno",
+   "concepts": [
+    "Quaderno di linea"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Pennino nero",
+   "statement": "Pennino nero is the black stylus clipped to the side of the terminal holder, for use with gloves.",
+   "quote": "il pennino nero attaccato al lato del supporto",
+   "concepts": [
+    "Terminale di linea"
+   ]
+  }
+ ],
+ "incident-listino-oleodinamica-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Il 4 novembre 2025 il listino oleodinamica è stato inviato a 14 destinatari con i prezzi del 2024.",
+   "quote": "il PDF del listino oleodinamica è stato inviato a 14 clienti e distributori con la tabella dei prezzi del 2024",
+   "concepts": [
+    "Listino oleodinamica"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La correzione del listino è stata inviata il 5 novembre 2025 a tutti i 14 destinatari.",
+   "quote": "Il Customer Service ha inviato la correzione il 5 novembre a tutti i 14 destinatari",
+   "concepts": [
+    "Listino oleodinamica"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il modello del listino non portava data né nome.",
+   "quote": "Il modello non portava data né nome",
+   "concepts": [
+    "Listino oleodinamica"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Da gennaio 2026 ogni listino porta nel nome del file la data di validità.",
+   "quote": "Da gennaio 2026 ogni listino porta nel nome del file la data di validità",
+   "concepts": [
+    "Listino"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Prima dell'invio di un listino, la Direzione Commerciale controlla la prima e l'ultima pagina.",
+   "quote": "la Direzione Commerciale controlla la prima e l'ultima pagina",
+   "concepts": [
+    "Listino"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "L'incidente del listino è stato chiuso il 12 dicembre 2025.",
+   "quote": "Chiuso il 12 dicembre 2025",
+   "concepts": [
+    "Listino oleodinamica"
+   ]
+  }
+ ],
+ "incidente-aria-compressa-lumezzane-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The suction filter of the compressor is checked every week by the maintenance squad and the date is written in the compressor register.",
+   "quote": "Il filtro di aspirazione è controllato ogni settimana dalla squadra di manutenzione",
+   "concepts": [
+    "Compressore",
+    "Filtro di aspirazione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Dust-producing jobs on the overhead crane are done with the bay doors closed.",
+   "quote": "si fanno con i portelloni del capannone chiusi",
+   "concepts": [
+    "Carro ponte"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The reading of the network pressure is part of the plurimandrino start checklist before the start.",
+   "quote": "la lettura della pressione della rete prima dell'avvio",
+   "concepts": [
+    "Checklist di avvio",
+    "Pressione di rete"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Registro del compressore",
+   "statement": "Registro del compressore is the logbook beside the compressor where the filter checks are dated.",
+   "quote": "con la data sul registro del compressore",
+   "concepts": [
+    "Registro del compressore"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The pressure dropped from 7 to 5.8 bar in the shop network at 14.05 on 9 September 2026.",
+   "quote": "il manometro della rete di officina scende da 7 a 5,8 bar",
+   "concepts": [
+    "Rete di officina"
+   ]
+  }
+ ],
+ "istruzione-bacheche-comunicazione-interna.md": [
+  {
+   "kind": "rule",
+   "statement": "Un avviso affisso deve riportare data, iniziali di chi lo ha scritto e turno interessato.",
+   "quote": "Un avviso affisso deve riportare la data, le iniziali di chi lo ha scritto e il turno interessato",
+   "concepts": [
+    "Bacheca di linea"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Un avviso resta esposto per trenta giorni, salvo diversa indicazione.",
+   "quote": "Un avviso resta esposto per trenta giorni, salvo diversa indicazione",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Il Filo",
+   "statement": "Notiziario mensile di stabilimento, pubblicato il primo lunedì del mese.",
+   "quote": "Il notiziario mensile \"Il Filo\" esce il primo lunedì del mese",
+   "concepts": [
+    "Il Filo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Gli articoli per Il Filo non superano quattrocento parole.",
+   "quote": "Gli articoli sono brevi: non più di quattrocento parole",
+   "concepts": [
+    "Il Filo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Un messaggio che contiene una decisione va ripetuto sulla bacheca di linea.",
+   "quote": "Un messaggio che contiene una decisione va ripetuto sulla bacheca di linea",
+   "concepts": []
+  }
+ ],
+ "lancio-raccordi-serie-oleo.md": [
+  {
+   "kind": "rule",
+   "statement": "Il lancio della serie OLEO è fissato per il 15 giugno 2026.",
+   "quote": "Il lancio è fissato per il 15 giugno 2026",
+   "concepts": [
+    "Serie OLEO"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Serie OLEO",
+   "statement": "La serie OLEO è una famiglia di raccordi a cono 24 gradi per circuiti fino a 400 bar.",
+   "quote": "raccordi a cono 24 gradi per circuiti oleodinamici fino a 400 bar",
+   "concepts": [
+    "Serie OLEO"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il prezzo di lancio è inferiore dell'8 per cento al listino fino al 31 agosto 2026.",
+   "quote": "Il prezzo di lancio è di 8 per cento sotto il listino fino al 31 agosto 2026",
+   "concepts": [
+    "Prezzo di lancio"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La Pianificazione riserva le ore di linea per il primo lotto da 3.000 pezzi.",
+   "quote": "riserva le ore di linea per il primo lotto da 3.000 pezzi",
+   "concepts": [
+    "Serie OLEO"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La decisione sul lancio sarà presa il 16 marzo 2026.",
+   "quote": "la decisione sarà presa il 16 marzo",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Un esito negativo del test presso il cliente pilota farebbe slittare il lancio di un mese.",
+   "quote": "il lancio slitta di un mese",
+   "concepts": [
+    "Cliente pilota"
+   ]
+  }
+ ],
+ "memo-accordo-nordik-hydraulik.md": [
+  {
+   "kind": "rule",
+   "statement": "L'accordo con Nordik Hydraulik AB decorre dal 1 luglio 2025 per 24 mesi.",
+   "quote": "L'accordo decorre dal 1 luglio 2025 per 24 mesi",
+   "concepts": [
+    "Nordik Hydraulik"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il volume minimo annuo di Nordik Hydraulik AB è di 120.000 euro di fatturato.",
+   "quote": "Il volume minimo annuo è di 120.000 euro di fatturato",
+   "concepts": [
+    "Nordik Hydraulik"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il distributore riceve uno sconto di distribuzione del 22 per cento sul listino.",
+   "quote": "Il distributore riceve uno sconto di distribuzione del 22 per cento sul listino",
+   "concepts": [
+    "Sconto di distribuzione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il contratto con Nordik si rinnova tacitamente per un anno, salvo disdetta tre mesi prima della scadenza.",
+   "quote": "Il contratto si rinnova tacitamente per un anno, salvo disdetta tre mesi prima della scadenza",
+   "concepts": [
+    "Nordik Hydraulik"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La prima verifica del volume minimo è prevista al 30 giugno 2026.",
+   "quote": "La prima verifica del volume minimo è prevista al 30 giugno 2026",
+   "concepts": [
+    "Nordik Hydraulik"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Elisa Bertazzi è il referente per Nordik Hydraulik.",
+   "quote": "Elisa Bertazzi è il referente per Nordik",
+   "concepts": [
+    "Nordik Hydraulik"
+   ]
+  }
+ ],
+ "memo-affitto-deposito-sarezzo.md": [
+  {
+   "kind": "rule",
+   "statement": "The Sarezzo warehouse lease expires on 31 March 2026 and renews tacitly for six years unless cancelled.",
+   "quote": "si rinnova tacitamente per sei anni, salvo disdetta",
+   "concepts": [
+    "Deposito di Sarezzo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The lease negotiation asks for a twelve-month notice period for early cancellation instead of six months.",
+   "quote": "Disdetta anticipata con preavviso di dodici mesi, invece dei sei proposti",
+   "concepts": [
+    "Contratto di locazione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The monthly rent would rise from 4,900 to 5,250 euro under the renewal proposed by the landlord.",
+   "quote": "il canone passa da 4.900 a 5.250 euro mensili",
+   "concepts": [
+    "Canone di locazione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A roof leak in 2025 damaged about forty cartons of packaging stock.",
+   "quote": "una infiltrazione ha danneggiato circa quaranta cartoni di imballi",
+   "concepts": [
+    "Deposito di Sarezzo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The lessor must reply to the first-refusal clause before the warehouse owner's deadline.",
+   "quote": "per non perdere la clausola di prelazione sull'immobile accanto",
+   "concepts": [
+    "Clausola di prelazione"
+   ]
+  }
+ ],
+ "memo-clausole-privacy-fornitori-informatici.md": [
+  {
+   "kind": "rule",
+   "statement": "The IT support contract must name the supplier as the data processor, with written instructions.",
+   "quote": "Nomina del fornitore come responsabile del trattamento, con le istruzioni scritte",
+   "concepts": [
+    "Responsabile del trattamento"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The IT support supplier accepted the processor appointment and the 48-hour breach notice without comment.",
+   "quote": "Netsolve ha accettato i punti 1 e 3 senza osservazioni",
+   "concepts": [
+    "Netsolve Lombardia"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The IT support supplier asked thirty days to list its sub-suppliers, which include a backup service in Ireland.",
+   "quote": "un servizio di backup in Irlanda",
+   "concepts": [
+    "Sub-fornitori"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The supplier model contract for IT vendors will be updated by January 2026.",
+   "quote": "entro gennaio 2026",
+   "concepts": [
+    "Modello contratto fornitori IT"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A personal-data breach must be notified by the IT supplier within 48 hours of discovery.",
+   "quote": "Notifica di violazione dei dati entro 48 ore dalla scoperta",
+   "concepts": [
+    "Violazione dei dati"
+   ]
+  }
+ ],
+ "memo-kanban-guanti-lumezzane.md": [
+  {
+   "kind": "rule",
+   "statement": "From 19 January 2026 gloves, assembly paste and thread plugs are reordered with a green Kanban card, not by voice.",
+   "quote": "Dal 19 gennaio i guanti da taglio, le paste di montaggio e i tappi per filettatura non si chiedono più a voce",
+   "concepts": [
+    "Kanban",
+    "Materiali di consumo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "When the container is empty the green card goes into the mail box at ground floor, and the warehouse delivers a full box by 10 the next day.",
+   "quote": "Il magazzino porta la cassetta piena il giorno dopo, entro le 10",
+   "concepts": [
+    "Cartellino verde",
+    "Magazzino materiali"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The card is not hung back on a full box, because a card on a full box confuses the stock count.",
+   "quote": "un cartellino appeso sopra una cassetta piena confonde l'inventario",
+   "concepts": [
+    "Cartellino verde"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Contenitore grigio con valvola",
+   "statement": "The grey valved container is the one holding assembly paste, which is not emptied by hand to the bottom.",
+   "quote": "il contenitore è quello grigio con la valvola",
+   "concepts": [
+    "Paste di montaggio"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The trial period of the green cards lasts four weeks, until 16 February 2026.",
+   "quote": "Il periodo di prova dura quattro settimane, fino al 16 febbraio",
+   "concepts": [
+    "Kanban"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The grey-lidded yellow box is for rejected parts and is never used for the green-card reorders.",
+   "quote": "la cassetta con il cartellino verde non è la stessa di quella per i pezzi scartati",
+   "concepts": [
+    "Cassetta gialla",
+    "Cartellino verde"
+   ]
+  }
+ ],
+ "memo-nuovo-ticket-sistemi-informativi.md": [
+  {
+   "kind": "rule",
+   "statement": "Dal 1 gennaio 2027 il portale dei ticket avrà cinque categorie.",
+   "quote": "Dal 1 gennaio 2027 il portale dei ticket avrà cinque categorie invece delle attuali tre",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le richieste di hardware senza numero di serie vengono rimandate indietro con una nota.",
+   "quote": "Le richieste di hardware senza numero di serie vengono rimandate indietro con una nota",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le richieste aperte prima del 1 gennaio 2027 restano nelle vecchie categorie fino alla chiusura.",
+   "quote": "restano nelle vecchie categorie fino alla chiusura",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il tecnico conferma la presa in carico di un ticket entro un'ora lavorativa.",
+   "quote": "il tecnico conferma la presa in carico entro un'ora lavorativa",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il corso per i capiturno sul nuovo portale dei ticket è fissato per il 10 dicembre 2026 a Reggio Emilia.",
+   "quote": "è fissato per il 10 dicembre, in aula a Reggio Emilia, e dura due ore",
+   "concepts": []
+  }
+ ],
+ "memo-parcheggio-reggio-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "From 1 April 2026 forklifts left at the end of a shift go to the bay next to the charging column, not in front of hall 2.",
+   "quote": "i carrelli elevatori fermi a fine turno non restano più davanti alle porte del capannone 2",
+   "concepts": [
+    "Carrelli elevatori",
+    "Capannone 2"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Bay number 3 is reserved for the emergency forklift, which is never moved to free a space.",
+   "quote": "La piazzola 3 è riservata al carrello di emergenza, che non deve mai essere spostato per liberare posto",
+   "concepts": [
+    "Piazzola 3",
+    "Carrello di emergenza"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "On Saturdays the yard stays clear from 6 to 12 for the supplier deliveries at hall 2.",
+   "quote": "il piazzale resta libero dalle 6 alle 12",
+   "concepts": [
+    "Piazzale",
+    "Fornitori"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Piazzola",
+   "statement": "A piazzola is one of the six numbered forklift parking bays at the end of the yard, marked with white stripes.",
+   "quote": "Le piazzole numerate sono sei",
+   "concepts": [
+    "Piazzola"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Bicycles and scooters are kept under the north canopy with a chain lock.",
+   "quote": "restano nell'area coperta sotto la tettoia nord, con il lucchetto a catena",
+   "concepts": [
+    "Tettoia nord"
+   ]
+  }
+ ],
+ "memo-sala-relax-lumezzane.md": [
+  {
+   "kind": "rule",
+   "statement": "La sala relax di Lumezzane è aperta tutti i giorni dalle 6 alle 22 dal 1 dicembre 2025.",
+   "quote": "è aperta tutti i giorni dalle 6 alle 22",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "La prenotazione del tavolo lungo della sala relax dura al massimo quaranta minuti.",
+   "quote": "La prenotazione dura al massimo quaranta minuti",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Gli oggetti dimenticati nella sala relax restano alla portineria di Lumezzane per un mese.",
+   "quote": "dove restano per un mese",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "La macchina del caffè della sala relax costa 340 euro al mese.",
+   "quote": "che costa 340 euro al mese",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "La sala relax non è un ufficio e non si lasciano documenti.",
+   "quote": "non è un ufficio e non si lasciano documenti",
+   "concepts": []
+  }
+ ],
+ "nota-budget-formazione-esterna-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The external training budget for 2026 starts at 84,000 euro.",
+   "quote": "Il budget iniziale per i corsi esterni è di 84.000 euro per il 2026",
+   "concepts": [
+    "Budget formazione esterna"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Grinding courses held in Reggio Emilia ran 40 per cent above the forecast in the first quarter.",
+   "quote": "I corsi di rettifica organizzati a Reggio Emilia sono stati il 40 per cento in più del previsto",
+   "concepts": [
+    "Corsi di rettifica"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "In July, 9,500 euro were moved from travel costs to internal teaching.",
+   "quote": "Sono stati spostati 9.500 euro dalla voce trasferte alla voce docenze interne",
+   "concepts": [
+    "Assestamento luglio"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Schio internal tutor taught two training modules on bench inspection sheets.",
+   "quote": "il tutor di Schio ha tenuto due moduli di addestramento sulle schede di controllo al banco",
+   "concepts": [
+    "Tutor di Schio"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Language courses for the German and Spanish sales subsidiaries are charged to the commercial budget.",
+   "quote": "I corsi di lingua per le filiali tedesca e spagnola sono nel budget commerciale",
+   "concepts": [
+    "Budget commerciale"
+   ]
+  }
+ ],
+ "nota-mercato-oleodinamica-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Il segmento dei raccordi per oleodinamica mobile è cresciuto di circa il 6 per cento in valore nel 2025.",
+   "quote": "è cresciuto di circa il 6 per cento in valore nel 2025",
+   "concepts": [
+    "Oleodinamica mobile"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "I fornitori asiatici restano più economici di circa il 15 per cento sul prezzo di listino.",
+   "quote": "restano più economici di circa il 15 per cento sul prezzo di listino",
+   "concepts": [
+    "Concorrenza asiatica"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il vantaggio di Ferralba è nei tempi di risposta e non nel prezzo.",
+   "quote": "Il nostro vantaggio è nei tempi di risposta, non nel prezzo",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le cifre di fatturato dei concorrenti non vanno citate verso l'esterno.",
+   "quote": "non vanno citate verso l'esterno",
+   "concepts": [
+    "Concorrenti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "I dati della nota sono stime e non misurazioni.",
+   "quote": "I dati sono stime e non misurazioni",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il mercato delle trasmissioni agricole è stabile.",
+   "quote": "Il mercato delle trasmissioni agricole è stabile",
+   "concepts": [
+    "Trasmissioni agricole"
+   ]
+  }
+ ],
+ "nota-pilota-flangia-campionatura.md": [
+  {
+   "kind": "rule",
+   "statement": "Test pieces made on the pilot cell carry the prefix PR-C on their label.",
+   "quote": "I pezzi di prova si contrassegnano con il prefisso PR-C sull'etichetta",
+   "concepts": [
+    "Cella pilota",
+    "Etichetta"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "What is tested on the pilot cell does not enter the production piece count.",
+   "quote": "ciò che si prova qui non entra nel conteggio dei pezzi di produzione",
+   "concepts": [
+    "Conteggio pezzi"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Flangia F-214",
+   "statement": "Flangia F-214 is the new flange version with a 12 mm through hole and a chamfer on the outer edge, under sampling on the pilot cell.",
+   "quote": "La flangia F-214, nuova versione con foro passante di 12 mm e smusso sul bordo esterno",
+   "concepts": [
+    "Flangia F-214"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Trial 4 is booked for 24 November 2026, with a new tool sharpened the day before.",
+   "quote": "La prova 4 è prenotata per il 24 novembre, con un nuovo utensile affilato il giorno prima",
+   "concepts": [
+    "Prova 4"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The arm movement is reviewed together with the qualified operator who takes the pilot shift.",
+   "quote": "Il movimento del braccio si rivede insieme all'operatore abilitato che fa il turno di pilota",
+   "concepts": [
+    "Campionature"
+   ]
+  }
+ ],
+ "piano-chiusure-fine-anno-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Gli uffici amministrativi di Schio restano chiusi dal 27 dicembre 2025 al 2 gennaio 2026.",
+   "quote": "Gli uffici amministrativi di Schio restano chiusi dal 27 dicembre 2025 al 2 gennaio 2026, compresi",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il buono pasto di Schio si usa anche nei giorni di apertura del reparto.",
+   "quote": "il buono pasto si usa anche nei giorni di apertura del reparto",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il reparto di produzione di Lumezzane lavora il 27 e il 29 dicembre 2025 con il turno 6-14.",
+   "quote": "Il reparto di produzione di Lumezzane lavora il 27 e il 29 dicembre con il turno 6-14",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "A Reggio Emilia durante le chiusure è presente un reperibile della manutenzione.",
+   "quote": "a Reggio Emilia un reperibile della manutenzione",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Presidio minimo",
+   "statement": "Personale rimasto in servizio durante le chiusure di fine anno, sede per sede.",
+   "quote": "Durante le chiusure resta un presidio minimo",
+   "concepts": []
+  }
+ ],
+ "piano-formazione-manutentori-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Entro dicembre 2026 ogni manutentore di Reggio Emilia deve saper sostituire un sensore di prossimità senza il supporto del fornitore.",
+   "quote": "sostituire un sensore di prossimità senza il supporto del fornitore",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il corso esterno sui controllori a logica programmabile dura sedici ore e si tiene dal 10 al 12 marzo 2026.",
+   "quote": "un corso di sedici ore su controllori a logica programmabile",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il corso esterno costa 4.800 euro per i tre partecipanti.",
+   "quote": "Il corso esterno costa 4.800 euro per i tre partecipanti",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le lezioni interne sulle presse si svolgono il primo martedì di ogni mese da aprile a luglio.",
+   "quote": "Le lezioni interne si svolgono il primo martedì di ogni mese da aprile a luglio",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Registro di ore",
+   "statement": "Registro personale delle ore di affiancamento sul campo di ciascun manutentore.",
+   "quote": "con un registro di ore per ogni persona",
+   "concepts": []
+  }
+ ],
+ "piano-pulizia-trucioli-schio.md": [
+  {
+   "kind": "rule",
+   "statement": "The sump of grinder 2 is cleaned every Tuesday at 14.30 by two operators from the 14-22 shift.",
+   "quote": "Ogni martedì alle 14.30 due addetti del turno 14-22 eseguono la pulizia",
+   "concepts": [
+    "Rettifica in tondo 2",
+    "Vasca trucioli"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The sump is emptied only with the dry vacuum, never by blowing compressed air into the chips.",
+   "quote": "La vasca si svuota solo con l'aspiratore a secco",
+   "concepts": [
+    "Aspiratore a secco",
+    "Trucioli"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The basket filter is put back before the coolant is switched on again.",
+   "quote": "Il filtro a cestello si estrae, si svuota nel cassone e si rimonta prima di riaccendere il refrigerante",
+   "concepts": [
+    "Filtro a cestello",
+    "Refrigerante"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The check photos are saved in the stabilimento terminal folder with the grinder name and the date.",
+   "quote": "Le foto vanno in una cartella del terminale dello stabilimento",
+   "concepts": [
+    "Terminale di stabilimento"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Cassone",
+   "statement": "The cassone is the skip beside the grinding area where chips and filter residue are emptied during this plan.",
+   "quote": "si svuota nel cassone",
+   "concepts": [
+    "Cassone"
+   ]
+  }
+ ],
+ "piano-social-video-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Il piano social non ha obiettivi di vendita diretta.",
+   "quote": "Il piano non ha obiettivi di vendita diretta",
+   "concepts": [
+    "Piano social"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "LinkedIn riceve tre post a settimana, di cui uno dedicato a un cliente o a una storia di prodotto.",
+   "quote": "tre post a settimana, di cui uno dedicato a un cliente o a una storia di prodotto",
+   "concepts": [
+    "LinkedIn"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il budget del piano è di 9.000 euro per i sei mesi.",
+   "quote": "Il budget è di 9.000 euro per i sei mesi",
+   "concepts": [
+    "Budget social"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Ogni post passa dalla revisione di Silvia Orlandi almeno un giorno prima della pubblicazione.",
+   "quote": "Ogni post passa dalla revisione di Silvia Orlandi almeno un giorno prima della pubblicazione",
+   "concepts": [
+    "Revisione post"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Le immagini di clienti si pubblicano solo con il loro nulla osta scritto.",
+   "quote": "Le immagini di clienti si pubblicano solo con il loro nulla osta scritto",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Nessun post contiene prezzi o tempi di consegna.",
+   "quote": "Nessun post contiene prezzi o tempi di consegna",
+   "concepts": []
+  }
+ ],
+ "post-mortem-campione-eco-b.md": [
+  {
+   "kind": "rule",
+   "statement": "Il campione delle boccole ECO-B era stato promesso a Trasmissioni Adriatiche per il 1 ottobre 2025.",
+   "quote": "era stato promesso a Trasmissioni Adriatiche per il 1 ottobre 2025",
+   "concepts": [
+    "Boccola ECO-B"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il campione è arrivato al cliente il 22 ottobre, con tre settimane di ritardo.",
+   "quote": "È arrivato al cliente il 22 ottobre, con tre settimane di ritardo",
+   "concepts": [
+    "Boccola ECO-B"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il ritardo ha una radice organizzativa: nessuno possedeva il calendario dei campioni.",
+   "quote": "nessuno possedeva il calendario dei campioni",
+   "concepts": [
+    "Calendario campioni"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Ogni data promessa per un campione va inserita nel foglio il giorno in cui è concordata.",
+   "quote": "Ogni data promessa per un campione va inserita nel foglio il giorno in cui è concordata",
+   "concepts": [
+    "Calendario campioni"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Calendario campioni",
+   "statement": "Il Calendario campioni è il foglio condiviso dei campioni promessi ai clienti.",
+   "quote": "Creare un foglio condiviso \"Calendario campioni\"",
+   "concepts": [
+    "Calendario campioni"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il foglio è stato aperto il 17 novembre 2025.",
+   "quote": "Il foglio è stato aperto il 17 novembre",
+   "concepts": [
+    "Calendario campioni"
+   ]
+  }
+ ],
+ "post-mortem-migrazione-archivio-contratti.md": [
+  {
+   "kind": "rule",
+   "statement": "About 4,100 scanned contracts were moved from the old NAS to the new document archive.",
+   "quote": "Circa 4.100 contratti scansionati sono stati trasferiti dal vecchio NAS",
+   "concepts": [
+    "Archivio contratti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "After the transfer, 212 files had accented names that could not be read.",
+   "quote": "212 file avevano nomi con lettere accentate non leggibili",
+   "concepts": [
+    "Migrazione archivio"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Two supplier contracts for treatments could not be found for about three days.",
+   "quote": "Due contratti di fornitura di trattamenti non sono stati trovati per circa tre giorni",
+   "concepts": [
+    "Contratti di trattamento"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Each later migration batch will have a ten per cent sample check.",
+   "quote": "Controllo a campione del dieci per cento su ogni lotto di migrazione successivo",
+   "concepts": [
+    "Controllo a campione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The old NAS stays switched off and is not erased until the end of the year.",
+   "quote": "Il vecchio NAS resta spento e non viene cancellato fino alla fine dell'anno",
+   "concepts": [
+    "NAS"
+   ]
+  }
+ ],
+ "post-mortem-perdita-pressa-reggio.md": [
+  {
+   "kind": "definition",
+   "name": "Staffa 3B",
+   "statement": "Staffa 3B is the bracket that holds the high-pressure hose on the frame of press 3.",
+   "quote": "La staffa 3B, che lo tiene sul telaio",
+   "concepts": [
+    "Pressa 3",
+    "Flessibile ad alta pressione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The visual check of the hoses under press 3 is monthly and is run by the 14-22 shift lead.",
+   "quote": "Il controllo a vista dei flessibili sotto la pressa 3 diventa mensile",
+   "concepts": [
+    "Pressa 3",
+    "Capoturno"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The result of the hose check is written on the maintenance sheet with its date.",
+   "quote": "Il risultato va sul foglio di manutenzione con la data",
+   "concepts": [
+    "Foglio di manutenzione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "When a press leaks, the shift lead stops it from the panel, isolates the hydraulic supply and hangs a red tag on the machine.",
+   "quote": "isola l'alimentazione idraulica e appende il cartellino rosso sulla macchina",
+   "concepts": [
+    "Cartellino rosso",
+    "Alimentazione idraulica"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "After a hose replacement the press runs ten empty cycles before going back into service.",
+   "quote": "una prova a vuoto di dieci cicli",
+   "concepts": [
+    "Pressa 3"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The bracket 3B has been put back to its design position and fixed with a counter plate.",
+   "quote": "è stata riportata nella posizione di progetto e fissata con la contropiastra",
+   "concepts": [
+    "Staffa 3B"
+   ]
+  }
+ ],
+ "post-mortem-rete-wifi-reggio.md": [
+  {
+   "kind": "rule",
+   "statement": "Il 14 settembre 2025 un access point del corridoio C si è spento alle 19.10.",
+   "quote": "Il 14 settembre alle 19.10 un access point nel corridoio C si è spento",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le tabelle di produzione del turno di sera sono rimaste bloccate per tre ore e quaranta minuti.",
+   "quote": "sono rimaste bloccate sui terminali di linea per tre ore e quaranta minuti",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Lo switch alimentava due telecamere installate il 12 settembre 2025 e il limite del nodo è stato superato.",
+   "quote": "il limite del nodo è stato superato",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il tecnico di rete che chiude un ticket di installazione allega la misura di carico.",
+   "quote": "Il tecnico di rete che chiude un ticket di installazione allega la misura di carico",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "La lista dei reperibili va aggiornata entro il 30 settembre 2025.",
+   "quote": "Davide Serra aggiorna la lista dei reperibili entro il 30 settembre",
+   "concepts": []
+  }
+ ],
+ "post-mortem-rottura-fresa-reggio-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The tool sheet is hung at the top of the line next to the machine, with the piece counter written in marker.",
+   "quote": "La scheda utensile viene appesa in cima alla linea, accanto alla macchina",
+   "concepts": [
+    "Scheda utensile",
+    "Linea di rifinitura 2"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The piece counter is updated at each lot change and signed by the shift lead.",
+   "quote": "Il contatore si aggiorna a ogni cambio di lotto e il capoturno lo firma",
+   "concepts": [
+    "Contatore pezzi"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Fresa a disco",
+   "statement": "The fresa a disco is the disc cutter on finishing line 2 used for slotting shafts.",
+   "quote": "la fresa a disco della linea di rifinitura 2 si è rotta",
+   "concepts": [
+    "Fresa a disco"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The broken part is kept as a sample for quality control, with its tag.",
+   "quote": "Il pezzo sbeccato è stato tenuto come campione per il controllo qualità, con il cartellino",
+   "concepts": [
+    "Campione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The tool sheet was not kept on the machine, and the counter check was assigned to the operator on the line.",
+   "quote": "la scheda stava nel cassetto del banco e non sulla macchina",
+   "concepts": [
+    "Scheda utensile"
+   ]
+  }
+ ],
+ "procedura-dpi-ordine-aperto.md": [
+  {
+   "kind": "rule",
+   "statement": "Each call-off for personal protective equipment covers a single article.",
+   "quote": "Ogni chiamata riguarda un solo articolo",
+   "concepts": [
+    "Chiamata di prelievo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Ear plugs are ordered in packs of 200 pairs, so a call for 150 pairs is rounded up.",
+   "quote": "I tappi auricolari sono venduti a confezioni da 200 paia",
+   "concepts": [
+    "Tappi auricolari"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Monouso suits cannot be returned, and a wrong size is noted on the delivery slip.",
+   "quote": "Le tute monouso non si riportano indietro",
+   "concepts": [
+    "Tuta monouso"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The supplier confirmed in writing in March 2025 how quantity differences are handled.",
+   "quote": "Il fornitore ha confermato per iscritto questa modalità nel marzo 2025",
+   "concepts": [
+    "Zanetti Protezione Industriale"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The framework contract for protective equipment was renewed for 2026 without price changes.",
+   "quote": "Il contratto quadro è stato rinnovato per il 2026 senza modifiche di prezzo",
+   "concepts": [
+    "Contratto quadro DPI"
+   ]
+  }
+ ],
+ "procedura-richieste-offerta-cm02.md": [
+  {
+   "kind": "rule",
+   "statement": "Ogni richiesta di offerta viene registrata nel CRM Rubrica il giorno stesso, con la fonte e il nome del cliente.",
+   "quote": "viene registrata nel CRM Rubrica il giorno stesso, con la fonte e il nome del cliente",
+   "concepts": [
+    "CRM Rubrica"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Un'offerta senza fonte non viene conteggiata nelle statistiche commerciali.",
+   "quote": "Un'offerta senza fonte non viene conteggiata nelle statistiche commerciali",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Per gli articoli di serie l'offerta parte entro due giorni lavorativi dalla registrazione.",
+   "quote": "Per gli articoli di serie l'offerta parte entro due giorni lavorativi dalla registrazione",
+   "concepts": [
+    "Richiesta di offerta"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "RdO",
+   "statement": "RdO è la richiesta di offerta inviata dal cliente per articoli di serie o a disegno.",
+   "quote": "richiesta di offerta (RdO)",
+   "concepts": [
+    "RdO"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Uno sconto tra il 5 e il 12 per cento richiede la firma del Direttore Commerciale.",
+   "quote": "uno sconto tra il 5 e il 12 per cento richiede la firma del Direttore Commerciale",
+   "concepts": [
+    "Sconto"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "L'offerta usa il modello OFF-3, con validità di 30 giorni.",
+   "quote": "L'offerta usa il modello OFF-3, con validità di 30 giorni",
+   "concepts": [
+    "Modello OFF-3"
+   ]
+  }
+ ],
+ "progetto-cella-pilota-2-avanzamento.md": [
+  {
+   "kind": "rule",
+   "statement": "The second pilot cell will be used only for samples, not for production runs.",
+   "quote": "La cella sarà usata solo per campionature e non per serie",
+   "concepts": [
+    "Cella pilota 2"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The control software supplier for the second pilot cell is six weeks late.",
+   "quote": "Il fornitore del software di controllo ha un ritardo di sei settimane",
+   "concepts": [
+    "Software di controllo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The fallback plan adapts the program already used on LU-PIL at an estimated extra cost of 12,000 euro.",
+   "quote": "con un costo aggiuntivo stimato in 12.000 euro",
+   "concepts": [
+    "LU-PIL"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Commissioning without parts in June stopped twice because of the lubrication system.",
+   "quote": "due fermate per il sistema di lubrificazione",
+   "concepts": [
+    "Collaudo a vuoto"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Changes to sample priorities in the pilot cell must be communicated in advance.",
+   "quote": "ogni spostamento va comunicato in anticipo",
+   "concepts": [
+    "Campionature"
+   ]
+  }
+ ],
+ "progetto-illuminazione-montaggio-schio.md": [
+  {
+   "kind": "rule",
+   "statement": "The Schio assembly lighting is replaced by 40 W LED fittings, one every two bays along the assembly line.",
+   "quote": "apparecchi LED da 40 W, uno ogni due campate lungo la linea di montaggio",
+   "concepts": [
+    "Area montaggio",
+    "Illuminazione LED"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The pilot runs on one bay only, from 14 July to 1 August 2026, and the light is measured with a borrowed lux meter.",
+   "quote": "Prova su una campata sola, dal 14 luglio al 1° agosto 2026",
+   "concepts": [
+    "Prova illuminazione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The second phase covers bays 3 and 4 in three nights, without stopping the afternoon shift.",
+   "quote": "la seconda fase copre le campate 3 e 4, in tre notti, senza fermare il turno del pomeriggio",
+   "concepts": [
+    "Turno del pomeriggio"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Overhead work on the trestle is planned together with the maintenance squad, and nobody climbs the ladders in the assembly area during shifts.",
+   "quote": "Nessuno sale sulle scale in area montaggio durante i turni",
+   "concepts": [
+    "Lavoro in quota"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Magazzino minuto",
+   "statement": "Magazzino minuto is the small parts store inside the assembly area, the only zone with a presence sensor.",
+   "quote": "con sensore di presenza solo nella zona del magazzino minuto",
+   "concepts": [
+    "Magazzino minuto"
+   ]
+  }
+ ],
+ "quasi-infortunio-ricambi-schio.md": [
+  {
+   "kind": "definition",
+   "name": "Trabattello blu",
+   "statement": "The blue scaffold tower is the only ladder allowed in the spare parts warehouse, kept in corridor C.",
+   "quote": "si usa il trabattello blu, che sta nel corridoio C",
+   "concepts": [
+    "Magazzino ricambi"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The load limit of the high shelves is 15 kg per tray.",
+   "quote": "Il limite di carico dei ripiani alti è di 15 kg per vassoio",
+   "concepts": [
+    "Scaffale alto"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Trays heavier than 10 kg go on the low shelf.",
+   "quote": "I vassoi con peso superiore a 10 kg vanno sullo scaffale basso",
+   "concepts": [
+    "Scaffale basso",
+    "Vassoio"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The stepladder is kept for ceiling work outside the warehouse and is not used on the high shelves.",
+   "quote": "La scala a pioli resta per i lavori sui soffitti, fuori dal magazzino",
+   "concepts": [
+    "Scala a pioli"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The fallen tray was withdrawn and the bearing checked, with no damage.",
+   "quote": "Il vassoio caduto è stato ritirato e il cuscinetto controllato: nessun danno",
+   "concepts": [
+    "Quasi infortunio"
+   ]
+  }
+ ],
+ "quotix-configuratore-preventivi.md": [
+  {
+   "kind": "definition",
+   "name": "Quotix",
+   "statement": "Quotix è un modulo web che costruisce un preventivo indicativo per raccordi e boccole.",
+   "quote": "Quotix è un modulo web che permette al cliente di costruire un preventivo indicativo",
+   "concepts": [
+    "Quotix"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il preventivo indicativo non sostituisce l'offerta della Direzione Commerciale.",
+   "quote": "non sostituisce l'offerta della Direzione Commerciale",
+   "concepts": [
+    "Preventivo indicativo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il canone del configuratore è di 740 euro al mese.",
+   "quote": "Il canone è di 740 euro al mese",
+   "concepts": [
+    "Quotix"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il contratto prevede un periodo di prova di 60 giorni senza canone.",
+   "quote": "Il contratto prevede un periodo di prova di 60 giorni senza canone",
+   "concepts": [
+    "Quotix"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il configuratore non conosce le scorte in tempo reale.",
+   "quote": "Il configuratore non conosce le scorte in tempo reale",
+   "concepts": [
+    "Quotix"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Ogni richiesta del configuratore può contenere al massimo 200 righe.",
+   "quote": "Il limite di 200 righe per richiesta",
+   "concepts": [
+    "Quotix"
+   ]
+  }
+ ],
+ "rapporto-audit-rifiuti-speciali-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The waste register at Reggio Emilia shows different March 2026 figures on paper and in the spreadsheet.",
+   "quote": "per il mese di marzo 2026 i due riportano dati diversi",
+   "concepts": [
+    "Registro di carico e scarico"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Two drums of spent oil were missing their CER code label during the audit.",
+   "quote": "due fusti non hanno l'etichetta con il codice CER",
+   "concepts": [
+    "Olio esausto"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The formulari for five chip shipments were not filed in the waste warehouse folder.",
+   "quote": "il formulario del trasportatore non è archiviato nella cartella del magazzino rifiuti",
+   "concepts": [
+    "Formulario trasportatore"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The waste register will be realigned within thirty days of the audit.",
+   "quote": "il registro sarà riallineato entro trenta giorni dall'audit",
+   "concepts": [
+    "Audit rifiuti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The follow-up of this waste audit is proposed for 2027 in the internal audit plan.",
+   "quote": "Il follow-up è proposto per il 2027 nel piano degli audit interni",
+   "concepts": [
+    "Piano audit interni 2027"
+   ]
+  }
+ ],
+ "rapporto-visita-trasmissioni-adriatiche.md": [
+  {
+   "kind": "rule",
+   "statement": "Giada Mancini ha visitato Trasmissioni Adriatiche ad Ancona il 14 maggio 2025.",
+   "quote": "Visita del 14 maggio 2025",
+   "concepts": [
+    "Trasmissioni Adriatiche"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il cliente ha chiesto di vedere la prossima generazione di alberi con scanalatura a doppia dentatura.",
+   "quote": "Il cliente ha chiesto di vedere la prossima generazione di alberi con scanalatura a doppia dentatura",
+   "concepts": [
+    "Trasmissioni Adriatiche"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il cliente propone un allineamento mensile da giugno con una sola persona di riferimento.",
+   "quote": "Ho proposto di partire con un allineamento mensile da giugno",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Non sono state promesse date al cliente durante la visita.",
+   "quote": "Non ho promesso date.",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il cliente ha già un fornitore in parallelo per il 30 per cento dei volumi.",
+   "quote": "il cliente ha già un fornitore in parallelo per il 30 per cento dei volumi",
+   "concepts": [
+    "Trasmissioni Adriatiche"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La scheda di controllo degli alberi va inviata al cliente entro dieci giorni.",
+   "quote": "Inviare a Coppola la scheda di controllo degli alberi entro dieci giorni",
+   "concepts": [
+    "Scheda di controllo"
+   ]
+  }
+ ],
+ "scheda-addestramento-carrellisti-lumezzane.md": [
+  {
+   "kind": "rule",
+   "statement": "Chi ha un attestato di un altro sito deve sostenere comunque la prova pratica locale.",
+   "quote": "Chi ha già un attestato di un altro sito deve comunque sostenere la prova pratica locale",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Scheda SC-LU-07",
+   "statement": "Scheda di addestramento dei carrellisti di Lumezzane, versione 2 del 3 giugno 2025.",
+   "quote": "Scheda SC-LU-07, versione 2 del 3 giugno 2025",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Un urto contro una scaffalatura dà sempre esito 1 nella prova.",
+   "quote": "Un urto contro una scaffalatura dà sempre 1, anche se il pallet è arrivato a destinazione",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Un esito 2 resta valido per quattro settimane.",
+   "quote": "Un 2 resta valido per quattro settimane",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il percorso della prova pratica ha cinque stazioni nel piazzale est.",
+   "quote": "sul percorso di cinque stazioni nel piazzale est",
+   "concepts": []
+  }
+ ],
+ "scheda-corso-antincendio-2026.md": [
+  {
+   "kind": "definition",
+   "name": "Scheda CF-26-01",
+   "statement": "Scheda del corso antincendio 2026 compilata a Lumezzane il 12 gennaio 2026.",
+   "quote": "Scheda CF-26-01, compilata dal responsabile della formazione di Lumezzane il 12 gennaio 2026",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il corso antincendio 2026 dura dodici ore in due giornate.",
+   "quote": "Il corso dura dodici ore in due giornate",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Gli iscritti al corso antincendio 2026 sono nove.",
+   "quote": "Gli iscritti sono nove",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Per superare la verifica del corso antincendio bisogna rispondere correttamente a quindici quesiti su venti.",
+   "quote": "Per superare il corso bisogna rispondere correttamente a quindici quesiti e completare la prova",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "L'attestato del corso antincendio viene consegnato entro trenta giorni dalla verifica.",
+   "quote": "L'attestato viene consegnato entro trenta giorni dalla verifica",
+   "concepts": []
+  }
+ ],
+ "scheda-formazione-carrellisti-reggio.md": [
+  {
+   "kind": "definition",
+   "name": "Carico a sbalzo",
+   "statement": "Carico a sbalzo is the load measured from the front of the mast, which the forklift nameplate gives together with the capacity.",
+   "quote": "portata, altezza massima e carico a sbalzo",
+   "concepts": [
+    "Carrello elevatore"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The forklift in Reggio Emilia is rated 1,800 kg at 500 mm from the mast.",
+   "quote": "portata di 1.800 kg a 500 mm dal montante",
+   "concepts": [
+    "Carrello di Reggio Emilia"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Forklifts only drive on the routes marked with yellow stripes, and at walking pace in bays B and C.",
+   "quote": "si guida solo nei percorsi con la striscia gialla a terra",
+   "concepts": [
+    "Percorsi",
+    "Campata B",
+    "Campata C"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The forklift driving licence is repeated every five years or when the truck in use changes.",
+   "quote": "La formazione va ripetuta ogni cinque anni, oppure quando cambia il carrello in dotazione",
+   "concepts": [
+    "Patente interna"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The practical test lasts ten minutes and includes three manoeuvres, one of them reversing with a load.",
+   "quote": "Prova pratica di dieci minuti, con tre manovre",
+   "concepts": [
+    "Prova pratica"
+   ]
+  }
+ ],
+ "scheda-formazione-lettura-contratti.md": [
+  {
+   "kind": "rule",
+   "statement": "A trainee must answer four of five written questions to pass the contract reading course.",
+   "quote": "Si supera con quattro risposte corrette su cinque",
+   "concepts": [
+    "Verifica finale"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The course lasts three hours and was held in Reggio Emilia on 10 March 2026.",
+   "quote": "Durata tre ore, sessione del 10 marzo 2026 a Reggio Emilia",
+   "concepts": [
+    "Corso lettura contratti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The expiry date of a contract is checked when the contract is read, not when it is signed.",
+   "quote": "Si verifica la data di scadenza al momento della lettura, non alla firma",
+   "concepts": [
+    "Durata e rinnovo tacito"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Exercise 1 asks trainees to find the notice period in the framework contract for protective equipment.",
+   "quote": "sul contratto quadro DPI, individuare il preavviso di recesso",
+   "concepts": [
+    "Esercizio 1"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A notice period for cancellation is counted from the written communication, not from a verbal agreement.",
+   "quote": "Il preavviso si calcola dalla comunicazione scritta, non dall'accordo verbale",
+   "concepts": [
+    "Preavviso di recesso"
+   ]
+  }
+ ],
+ "scheda-formazione-primo-soccorso-schio.md": [
+  {
+   "kind": "rule",
+   "statement": "Each first-aid kit has a red lid and a control card inside, and its expiry dates are checked every month.",
+   "quote": "Ogni cassetta ha il coperchio rosso e la scheda di controllo all'interno",
+   "concepts": [
+    "Cassetta di pronto soccorso"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A substitute first-aider must complete the course and be available at least three mornings a week.",
+   "quote": "che ha superato il corso e che è disponibile almeno tre mattine a settimana",
+   "concepts": [
+    "Sostituti primo soccorso"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Maintenance staff count as substitutes only after completing the practical day.",
+   "quote": "Il personale della manutenzione conta come sostituto solo dopo aver fatto la giornata di esercitazione",
+   "concepts": [
+    "Squadra di manutenzione"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Medicazione compressiva",
+   "statement": "Medicazione compressiva is the pressure dressing taught as the first step to stop bleeding in the course.",
+   "quote": "controllo del sanguinamento con la medicazione compressiva",
+   "concepts": [
+    "Primo soccorso"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The yearly refresher is held in November, on 18 and 19 November 2026.",
+   "quote": "Le date del ripasso di novembre 2026 sono il 18 e il 19 novembre",
+   "concepts": [
+    "Ripasso primo soccorso"
+   ]
+  }
+ ],
+ "scheda-fornitore-imballi-bresciani.md": [
+  {
+   "kind": "rule",
+   "statement": "Imballi Bresciani produces its pallets and crates at Montichiari, with a capacity of about 1,200 pallets a week.",
+   "quote": "Imballi Bresciani ha lo stabilimento a Montichiari",
+   "concepts": [
+    "Imballi Bresciani"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Custom pallets for 300-millimetre flanges have reinforced slats.",
+   "quote": "pallet su misura per le flange da 300 millimetri, con i listelli rinforzati",
+   "concepts": [
+    "Pallet su misura"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The supplier does not accept returns of pallets damaged by forklifts beyond the loading dock edge.",
+   "quote": "Il fornitore non accetta resi di pallet danneggiati dai carrelli oltre il bordo della banchina",
+   "concepts": [
+    "Resi pallet"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Packaging purchases from this supplier came to about 96,000 euro in 2025.",
+   "quote": "Nel 2025 abbiamo acquistato imballi per circa 96.000 euro",
+   "concepts": [
+    "Imballi"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Two summer pallet lots with high humidity were replaced at no cost by the supplier.",
+   "quote": "il fornitore ha sostituito la fornitura senza costi",
+   "concepts": [
+    "Umidità pallet"
+   ]
+  }
+ ],
+ "scheda-fornitore-lubrificanti-mandrini.md": [
+  {
+   "kind": "rule",
+   "statement": "The yellow can beside the central tank is reserved for the spindle oil and no product is decanted between containers.",
+   "quote": "la tanica gialla del serbatoio centrale è riservata all'olio per mandrini",
+   "concepts": [
+    "Olio per mandrini",
+    "Tanica gialla"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The supplier delivers to the Lumezzane warehouse on Tuesdays and Thursdays and the warehouse refuses drums without a label.",
+   "quote": "non accetta fusti senza etichetta",
+   "concepts": [
+    "Magazzino di Lumezzane",
+    "Fusti"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Olio per mandrini",
+   "statement": "Olio per mandrini is the spindle oil sold in the blue drum with the black cap.",
+   "quote": "L'olio per mandrini è in fusto blu con tappo nero",
+   "concepts": [
+    "Olio per mandrini"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Bearing grease is applied with the lever gun and never in a larger amount than the machine card indicates.",
+   "quote": "mai in quantità superiore a quella indicata sulla scheda macchina",
+   "concepts": [
+    "Grasso per cuscinetti"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "When a new safety data sheet arrives, the warehouse replaces it the same day and tells the shift lead.",
+   "quote": "il magazzino la sostituisce il giorno stesso e ne informa il capoturno",
+   "concepts": [
+    "Scheda di sicurezza"
+   ]
+  }
+ ],
+ "scheda-polizza-rc-prodotto.md": [
+  {
+   "kind": "definition",
+   "name": "Franchigia",
+   "statement": "The deductible on this liability policy is 10,000 euro per claim, paid by the company.",
+   "quote": "Franchigia per sinistro di 10.000 euro, a carico della società",
+   "concepts": [
+    "Polizza RC prodotto"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The product liability policy runs from 1 February 2026 to 31 January 2027.",
+   "quote": "in vigore dal 1 febbraio 2026 al 31 gennaio 2027",
+   "concepts": [
+    "Polizza RC-2281-07"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The annual premium of the product liability policy is 38,400 euro, paid in two instalments.",
+   "quote": "Premio annuo di 38.400 euro, pagato in due rate",
+   "concepts": [
+    "Premio assicurativo"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A 2025 settlement of 4,200 euro for threaded fittings was paid directly by the company, below the deductible.",
+   "quote": "L'importo è rimasto sotto la franchigia, quindi è stato pagato direttamente dalla società",
+   "concepts": [
+    "Reclamo raccordi"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Renewal talks for the liability policy open with the broker at least forty days before expiry.",
+   "quote": "La trattativa di rinnovo si apre con il broker almeno quaranta giorni prima della scadenza",
+   "concepts": [
+    "Rinnovo polizza"
+   ]
+  }
+ ],
+ "scheda-prodotto-sito-come-fare.md": [
+  {
+   "kind": "rule",
+   "statement": "Le pressioni nelle schede prodotto si scrivono in bar.",
+   "quote": "Le pressioni si scrivono in bar, le temperature in gradi Celsius",
+   "concepts": [
+    "Scheda prodotto"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il titolo della scheda prodotto non contiene sigle interne.",
+   "quote": "Niente sigle interne nel titolo",
+   "concepts": [
+    "Scheda prodotto"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "La descrizione breve della scheda sta in non più di 600 caratteri.",
+   "quote": "La descrizione breve sta in non più di 600 caratteri",
+   "concepts": [
+    "Scheda prodotto"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Le bozze delle schede prodotto le approva Ilaria Fontana entro tre giorni lavorativi.",
+   "quote": "La bozza va a Ilaria Fontana, che la approva entro tre giorni lavorativi",
+   "concepts": [
+    "Ilaria Fontana"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "I disegni tecnici non si usano come immagini nelle schede prodotto.",
+   "quote": "Non si usano disegni tecnici come immagini",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le fotografie delle schede prodotto sono archiviate nella cartella Marketing/Schede/2026.",
+   "quote": "Le foto sono archiviate nella cartella Marketing/Schede/2026",
+   "concepts": []
+  }
+ ],
+ "segnalazione-allagamento-ufficio-tecnico-schio.md": [
+  {
+   "kind": "definition",
+   "name": "INC-SCH-2025-031",
+   "statement": "Numero della segnalazione dell'allagamento dell'ufficio tecnico di Schio dell'8 dicembre 2025.",
+   "quote": "Numero di segnalazione: INC-SCH-2025-031",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "La valvola generale è stata chiusa alle 6.52 dalla squadra di manutenzione.",
+   "quote": "La valvola generale è stata chiusa alle 6.52 dalla squadra di manutenzione",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il tubo del lavabo dei servizi aveva un'età superiore a dieci anni.",
+   "quote": "Il tubo aveva un'età superiore a dieci anni",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il personale è rimasto fuori dal primo piano fino alle 9 dell'8 dicembre 2025.",
+   "quote": "Il personale è rimasto fuori dal primo piano fino alle 9",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Ogni mattina il primo turno controlla la presenza di acqua nei servizi.",
+   "quote": "Ogni mattina il primo turno controlla la presenza di acqua nei servizi",
+   "concepts": []
+  }
+ ],
+ "segnalazione-incidente-olio-reggio.md": [
+  {
+   "kind": "rule",
+   "statement": "About 60 litres of hydraulic oil reached the yard before the drain was closed.",
+   "quote": "Circa 60 litri di olio sono finiti sul piazzale fino al pozzetto di raccolta",
+   "concepts": [
+    "Pozzetto di raccolta"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The ruptured hose had been in service for eight years and was not caught on the yard round.",
+   "quote": "Il flessibile era in servizio da otto anni",
+   "concepts": [
+    "Flessibile idraulico"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "All hydraulic hoses older than six years will be visually checked by March 2026.",
+   "quote": "Controllo visivo di tutti i flessibili delle centraline con più di sei anni di servizio, entro marzo 2026",
+   "concepts": [
+    "Centraline idrauliche"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The yard round sheet gained a new line for hoses after the incident.",
+   "quote": "Aggiunta della voce flessibili al foglio di giro del piazzale",
+   "concepts": [
+    "Foglio di giro"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "No one was injured when the hydraulic oil spilled in the yard.",
+   "quote": "Nessun ferito",
+   "concepts": [
+    "Sversamento olio"
+   ]
+  }
+ ],
+ "selezione-operatori-linea-schio.md": [
+  {
+   "kind": "rule",
+   "statement": "Una selezione di operatori si apre quando la Pianificazione segnala una copertura dei turni mancante da più di due settimane.",
+   "quote": "una linea di assemblaggio non copre i turni 6-14 e 14-22 per più di due settimane",
+   "concepts": [
+    "Pianificazione"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Le assenze di pochi giorni non danno luogo a una selezione.",
+   "quote": "Per le assenze di pochi giorni non si apre nulla",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Jolly di stabilimento",
+   "statement": "Operatore di Schio che copre le assenze brevi lavorando su chiamata.",
+   "quote": "jolly di stabilimento, Tiziana Rossetto, che lavora su chiamata",
+   "concepts": [
+    "Jolly di stabilimento"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il colloquio di selezione dura quaranta minuti e lo conducono due persone.",
+   "quote": "Il colloquio dura quaranta minuti ed è condotto da due persone",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Gli attestati di carrellista non sono richiesti per la selezione di Schio.",
+   "quote": "Gli attestati non sono un requisito",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il primo contratto degli operatori selezionati dura sei mesi.",
+   "quote": "Il primo contratto dura sei mesi",
+   "concepts": []
+  }
+ ],
+ "stampa-dal-terminale-lumezzane.md": [
+  {
+   "kind": "definition",
+   "name": "LU-STP-02",
+   "statement": "Stampante di reparto di Lumezzane collocata vicino alla linea LU-T01.",
+   "quote": "LU-STP-02, vicino alla linea LU-T01",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il rifornimento di toner e carta è affidato alla squadra di manutenzione e non agli operatori.",
+   "quote": "il rifornimento è affidato alla squadra di manutenzione",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "La carta A3 si stampa solo sulla stampante LU-STP-05.",
+   "quote": "La carta A3 va solo su LU-STP-05",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il foglio stampato va ritirato entro cinque minuti.",
+   "quote": "ritira il foglio entro cinque minuti",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le stampe si tengono in bacheca solo fino alla fine del turno.",
+   "quote": "Le stampe si tengono in bacheca solo fino alla fine del turno",
+   "concepts": []
+  }
+ ],
+ "verbale-avanzamento-illuminazione-led-reggio.md": [
+  {
+   "kind": "rule",
+   "statement": "The LED fixtures in bays 1 to 6 replace 58-watt fluorescent tubes.",
+   "quote": "I corpi LED da 150 watt hanno sostituito i tubi fluorescenti da 58 watt",
+   "concepts": [
+    "Corpi LED"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The sensor delivery pushed the lighting work in bays 7 to 12 to September.",
+   "quote": "Lo slittamento a settembre dipende dalla consegna dei sensori di movimento",
+   "concepts": [
+    "Sensori di movimento"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The regional grant for the lighting work is 27,000 euro.",
+   "quote": "Il bando regionale riconosce 27.000 euro",
+   "concepts": [
+    "Bando regionale"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The estimated consumption reduction after the LED retrofit is 41 per cent, pending two months of readings.",
+   "quote": "Il consumo stimato è in calo del 41 per cento",
+   "concepts": [
+    "Consumo energetico"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The stamping shop walkway stays closed on Saturdays while the lighting work runs.",
+   "quote": "la passerella del reparto stampaggio resta chiusa il sabato",
+   "concepts": [
+    "Passerella stampaggio"
+   ]
+  }
+ ],
+ "verbale-commerciale-marzo-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "Sono aperte 27 offerte per un valore di circa 1,9 milioni di euro.",
+   "quote": "Sono aperte 27 offerte per un valore di circa 1,9 milioni di euro",
+   "concepts": [
+    "Offerta"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Il listino 2025 sarà pubblicato il 1 aprile.",
+   "quote": "Il listino 2025 sarà pubblicato il 1 aprile",
+   "concepts": [
+    "Listino"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Elisa Bertazzi propone di non applicare aumenti sulle referenze in catalogo prima del 2024 finché il listino non è chiuso.",
+   "quote": "Elisa propone di non applicare aumenti sulle referenze già in catalogo prima del 2024",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Tre offerte sono ferme da più di un mese perché il cliente aspetta il campione.",
+   "quote": "tre offerte sono ferme da più di un mese perché il cliente aspetta il campione",
+   "concepts": [
+    "Offerta"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Elisa prepara l'offerta per Nordik Hydraulik entro il 20 marzo.",
+   "quote": "Elisa prepara l'offerta per Nordik Hydraulik entro il 20 marzo",
+   "concepts": [
+    "Nordik Hydraulik"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Le offerte aperte vanno aggiornate a sistema prima della riunione, con la data dell'ultimo contatto.",
+   "quote": "le offerte aperte siano aggiornate a sistema prima della riunione, con la data dell'ultimo contatto",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le filiali di Germania e Spagna chiedono un catalogo bilingue entro l'estate.",
+   "quote": "Le filiali di Germania e Spagna chiedono un catalogo bilingue entro l'estate",
+   "concepts": [
+    "Catalogo bilingue"
+   ]
+  }
+ ],
+ "verbale-consulenza-legale-vettore-transalpi.md": [
+  {
+   "kind": "rule",
+   "statement": "TransAlpi claims 38,000 euro for twelve damaged pallets of flanges shipped to Spain in September.",
+   "quote": "TransAlpi chiede un risarcimento di 38.000 euro per dodici pallet di flange danneggiati",
+   "concepts": [
+    "Contenzioso TransAlpi"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The CMR for the disputed shipment was signed at pickup without reservations.",
+   "quote": "Il CMR è stato firmato al ritiro senza riserve",
+   "concepts": [
+    "CMR"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "No admission of liability may be communicated to the carrier before the reply is sent.",
+   "quote": "Nessuna ammissione di responsabilità deve essere comunicata al vettore prima di questa risposta",
+   "concepts": [
+    "Risposta al vettore"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The reply to the carrier is due by 20 November 2026 and is sent only after the lawyer's opinion.",
+   "quote": "La risposta al vettore è preparata entro il 20 novembre 2026",
+   "concepts": [
+    "Risposta TransAlpi"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "It is not yet clear who chose the packaging method for the disputed shipment.",
+   "quote": "Non è ancora chiaro chi ha scelto la modalità di imballo per quella spedizione",
+   "concepts": [
+    "Imballo spedizione Spagna"
+   ]
+  }
+ ],
+ "verbale-fornitura-barre-trimestrale.md": [
+  {
+   "kind": "rule",
+   "statement": "The bar supplier will bring its new price proposal to its sales management by the end of October.",
+   "quote": "Gatti porterà la proposta alla direzione commerciale del fornitore entro fine ottobre",
+   "concepts": [
+    "Acciaierie Valtrompia"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Bars for Schio are shipped in lots of one tonne to reduce stock at the line.",
+   "quote": "le barre per Schio siano spedite a lotti da una tonnellata",
+   "concepts": [
+    "Barre 42CrMo4"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The June bar lot showed high hardness values at one end.",
+   "quote": "il lotto di giugno aveva valori alti a un'estremità",
+   "concepts": [
+    "Durezza"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Reggio Emilia laboratory will repeat hardness measurements on five bars for each lot.",
+   "quote": "ripeterà le misure su cinque barre per ciascun lotto",
+   "concepts": [
+    "Laboratorio Reggio Emilia"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "Round bars of 80 millimetres arrive in ten working days.",
+   "quote": "Le barre da 80 millimetri arrivano in dieci giorni lavorativi",
+   "concepts": [
+    "Barre tonde"
+   ]
+  }
+ ],
+ "verbale-manutenzione-rettifica-schio-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "The grinder 2 spindle lock nut is retightened with a torque wrench at the first useful stop and the torque is noted on the maintenance sheet.",
+   "quote": "con la chiave dinamometrica, e annota la coppia sul foglio di manutenzione",
+   "concepts": [
+    "Rettifica in tondo 2",
+    "Ghiera"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "For the next fifteen days the first piece of each long shaft is roughness-checked before it leaves the machine.",
+   "quote": "il primo pezzo di ogni alberino lungo viene misurato a mezzo di una prova di rugosità",
+   "concepts": [
+    "Rugosità",
+    "Alberi lunghi"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The supplier technician sends the report within the following week.",
+   "quote": "Il tecnico del fornitore manda la relazione entro la settimana successiva",
+   "concepts": [
+    "Fornitore mandrino"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The next check is on 6 May 2026 with roughness measured on the first five parts.",
+   "quote": "Prossima verifica: 6 maggio, con la rugosità misurata sui primi cinque pezzi",
+   "concepts": [
+    "Verifica rugosità"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Segno ondulato",
+   "statement": "Segno ondulato is the faint wave pattern left on a shaft surface when the grinder vibrates in cycle.",
+   "quote": "sul pezzo resta un segno ondulato leggero",
+   "concepts": [
+    "Vibrazioni"
+   ]
+  }
+ ],
+ "verbale-portale-hr-it-2026.md": [
+  {
+   "kind": "rule",
+   "statement": "Il modulo digitale dei corsi parte per tutte e tre le sedi dal 1 febbraio 2027.",
+   "quote": "Il modulo digitale dei corsi parte per tutte e tre le sedi dal 1 febbraio 2027",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Fino al 1 febbraio 2027 le schede cartacee dei corsi restano valide.",
+   "quote": "Fino a quella data le schede cartacee restano valide",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il server del portale interno sarà aggiornato nel secondo trimestre 2027.",
+   "quote": "previsto per il secondo trimestre 2027",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il terminale di Schio non ha il browser aggiornato.",
+   "quote": "dal terminale di Schio, che non ha il browser aggiornato",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Modulo corsi",
+   "statement": "Modulo del portale interno che registra i corsi di formazione per sede.",
+   "quote": "il modulo dei corsi",
+   "concepts": []
+  }
+ ],
+ "verbale-produzione-reggio-marzo-2025.md": [
+  {
+   "kind": "rule",
+   "statement": "The shift lead of the 22-6 shift notes on the shift sheet the exact time when the press 4 pressure drops below working value.",
+   "quote": "di annotare sul foglio di turno l'ora esatta in cui la pressione scende sotto il valore di lavoro",
+   "concepts": [
+    "Pressa 4",
+    "Foglio di turno"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Campata C",
+   "statement": "Campata C is the rack bay near the emergency exit that holds spare stamping dies since March 2025.",
+   "quote": "Gli stampi di riserva sono stati spostati nella campata C",
+   "concepts": [
+    "Rastrelliera stampi"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "A die without a tag must be reported to the shift lead and stays in its bay until identified.",
+   "quote": "Gli stampi senza cartellino vanno segnalati al capoturno e restano fermi nella campata finché non vengono identificati",
+   "concepts": [
+    "Stampo",
+    "Capoturno"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Monday sequence with shorter flange lots stays valid until the end of April 2025.",
+   "quote": "La prova è valida fino a fine aprile",
+   "concepts": [
+    "Lotto",
+    "Flangia"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The Monday walk-round passes line 3 at 8 o'clock and the post must be tidy before then.",
+   "quote": "il giro del lunedì passa dalla linea 3 alle 8",
+   "concepts": [
+    "Giro del lunedì",
+    "Linea 3"
+   ]
+  },
+  {
+   "kind": "rule",
+   "statement": "The next allargata meeting is set for Thursday 20 March 2025 at 7.45 in front of the board in bay B.",
+   "quote": "Prossima riunione: giovedì 20 marzo 2025 alle 7.45",
+   "concepts": [
+    "Riunione di produzione"
+   ]
+  }
+ ],
+ "verbale-selezione-manutentori-reggio.md": [
+  {
+   "kind": "rule",
+   "statement": "Sette candidati sono stati sentiti per due posizioni di manutentore a Reggio Emilia.",
+   "quote": "Sono stati sentiti sette candidati per due posizioni",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Il candidato con formazione elettrica fa il primo mese di affiancamento con la squadra del turno di notte.",
+   "quote": "fa il primo mese di affiancamento con la squadra del turno di notte",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le schede di manutenzione delle presse non risultano aggiornate dal 2022.",
+   "quote": "le schede di manutenzione delle presse non sono aggiornate dal 2022",
+   "concepts": []
+  },
+  {
+   "kind": "rule",
+   "statement": "Le ore di affiancamento vanno registrate sul foglio del turno, non su carta libera.",
+   "quote": "le ore di affiancamento siano registrate sul foglio del turno, non su carta libera",
+   "concepts": []
+  },
+  {
+   "kind": "definition",
+   "name": "Prova di diagnosi",
+   "statement": "Prova pratica in cui il candidato individua un guasto su un variatore di velocità di prova.",
+   "quote": "la prova di diagnosi su un variatore di velocità preparato da Carlo Piazza",
+   "concepts": []
+  }
+ ]
+}

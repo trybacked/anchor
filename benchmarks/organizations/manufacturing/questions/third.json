@@ -1,0 +1,98 @@
+[
+ {
+  "id": "h01",
+  "text": "Se oggi decidessimo di rottamare tutto quello che sta in Purgatorio, per quanti lotti servirebbe la firma del Direttore Operations e per quanti basterebbe il Responsabile di Produzione? Dammi per ogni stabilimento (codice) i due conteggi, in quest'ordine.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h02",
+  "text": "Quante ore di fermo non pianificato ha fatto la Nonna in ciascun trimestre del 2026? Mi servono il numero del trimestre e le ore con due decimali.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h03",
+  "text": "Com'è andata la puntualità di consegna nel 2026, trimestre per trimestre? Numero del trimestre e percentuale con un decimale.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h04",
+  "text": "Qual è stato il tasso di scarto del 2026 in ciascuno stabilimento? Codice stabilimento e percentuale con due decimali.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h05",
+  "text": "Dello spedito netto del 2026, quanto è roba fatta in ciascuno stabilimento? Codice stabilimento e importo in euro con due decimali.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h06",
+  "text": "Mi dai la resa al primo passaggio del 2026 per stabilimento? Codice stabilimento e percentuale con un decimale.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h07",
+  "text": "Quali fornitori hanno oggi la riqualifica scaduta pur essendo ancora il fornitore principale di articoli attivi? Per ciascuno dammi codice fornitore e numero di quegli articoli.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h08",
+  "text": "Quanti ordini ha terminato la pilota in ogni trimestre del 2026, e con quanti pezzi buoni? Numero del trimestre, ordini, pezzi.",
+  "category": "combined",
+  "answer_with": "sql"
+ },
+ {
+  "id": "h09",
+  "text": "In quale comune vengono fabbricati i bancali di legno che compriamo da Imballi Bresciani?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h10",
+  "text": "Quando abbiamo spostato i vecchi contratti scannerizzati nel nuovo archivio, a quanti documenti si è rovinato il nome?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h11",
+  "text": "Di quanto è in ritardo chi ci deve consegnare il programma che comanda la seconda cella per i prototipi?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h12",
+  "text": "A Reggio, dopo la rottura della fresa: chi deve mettere la firma sul conteggio dei pezzi lavorati dall'utensile a ogni nuovo lotto?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h13",
+  "text": "Stiamo organizzando i turni per la fiera: quanti colleghi come minimo devono presidiare il nostro spazio in ogni momento della giornata?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h14",
+  "text": "Un rivenditore svedese vuole ordinare da noi: sotto quale numero di pezzi per singolo codice non può scendere?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h15",
+  "text": "Nella trattativa per il capannone di Sarezzo, con quanti mesi di anticipo chiediamo di poter comunicare che lo lasciamo in anticipo?",
+  "category": "everyday",
+  "answer_with": "text"
+ },
+ {
+  "id": "h16",
+  "text": "Quanti soldi ci riconosce la Regione per le nuove luci dei capannoni di Reggio?",
+  "category": "everyday",
+  "answer_with": "text"
+ }
+]

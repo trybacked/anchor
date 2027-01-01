@@ -17,12 +17,13 @@ from dataclasses import dataclass, field
 from ..documents import Chunk, Document, ParsedDocument, chunk, parse
 from ..errors import DocumentError, ModelError
 from ..llm.base import Attachment
-from ..ontology.model import Evidence
+from ..ontology.model import Domain, Evidence
 from ..ontology.naming import match_key
-from . import prompts
+from . import prompts, reconcile
 from .context import BuildContext
 
 _MAX_EVIDENCE = 4
+_GLOSSARY_BATCH = 250
 _MAX_QUOTE = 400
 _TYPOGRAPHY = str.maketrans(
     {"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-", "\u00a0": " ", "\u00ad": ""}
@@ -56,6 +57,7 @@ class Concept:
     definition: str
     synonyms: list[str] = field(default_factory=list)
     evidence: list[Evidence] = field(default_factory=list)
+    domain: str | None = None
     linked: bool = False
 
 
@@ -66,6 +68,7 @@ class Relation:
     object: str
     description: str
     evidence: list[Evidence]
+    domain: str | None = None
 
 
 @dataclass
@@ -75,6 +78,8 @@ class DocumentedMetric:
     formula: str
     unit: str
     evidence: list[Evidence]
+    synonyms: list[str] = field(default_factory=list)
+    domain: str | None = None
     implemented: bool = False
 
 
@@ -83,6 +88,8 @@ class DocumentedRule:
     statement: str
     concepts: list[str]
     evidence: list[Evidence]
+    always: bool = False
+    domain: str | None = None
 
 
 @dataclass
@@ -98,6 +105,18 @@ class Knowledge:
         self.relations += other.relations
         self.metrics += other.metrics
         self.rules += other.rules
+
+    def place(self, domain: str | None) -> Knowledge:
+        """The same knowledge, holding in one part of the organization."""
+        for concept in self.concepts:
+            concept.domain = domain
+        for relation in self.relations:
+            relation.domain = domain
+        for metric in self.metrics:
+            metric.domain = domain
+        for rule in self.rules:
+            rule.domain = domain
+        return self
 
 
 def normalize(text: str) -> str:
@@ -220,6 +239,7 @@ def _grounded(
                     formula=metric.formula.strip(),
                     unit=metric.unit.strip(),
                     evidence=proof,
+                    synonyms=[s.strip() for s in metric.synonyms if s.strip()],
                 )
             )
         else:
@@ -232,6 +252,7 @@ def _grounded(
                     statement=rule.statement.strip(),
                     concepts=[c.strip() for c in rule.concepts if c.strip()],
                     evidence=proof,
+                    always=rule.applies == "always",
                 )
             )
         else:
@@ -308,11 +329,12 @@ def _combine(members: list[Concept], canonical: str | None = None) -> Concept:
         definition=max((m.definition for m in members), key=len),
         synonyms=synonyms,
         evidence=_merge_evidence(*(m.evidence for m in members)),
+        domain=members[0].domain,
     )
 
 
-def _merge_same_names(concepts: list[Concept]) -> list[Concept]:
-    """Merge concepts that share a name or synonym after normalization."""
+def _same_names(concepts: list[Concept]) -> list[list[Concept]]:
+    """Group concepts of one domain that share a name or synonym after normalization."""
     parent = list(range(len(concepts)))
 
     def root(index: int) -> int:
@@ -321,12 +343,12 @@ def _merge_same_names(concepts: list[Concept]) -> list[Concept]:
             index = parent[index]
         return index
 
-    owner: dict[str, int] = {}
+    owner: dict[tuple[str | None, str], int] = {}
     for index, concept in enumerate(concepts):
         for name in (concept.name, *concept.synonyms):
-            key = match_key(name)
-            if not key:
+            if not match_key(name):
                 continue
+            key = concept.domain, match_key(name)
             if key in owner:
                 parent[root(index)] = root(owner[key])
             else:
@@ -334,52 +356,98 @@ def _merge_same_names(concepts: list[Concept]) -> list[Concept]:
     groups: dict[int, list[Concept]] = {}
     for index, concept in enumerate(concepts):
         groups.setdefault(root(index), []).append(concept)
-    return [_combine(members) for members in groups.values()]
+    return list(groups.values())
 
 
-def _merge_synonyms(ctx: BuildContext, concepts: list[Concept]) -> list[Concept]:
-    """Ask the model which differently named concepts are the same thing."""
-    if len(concepts) < 3:
-        return concepts
-    listing = "\n".join(f"- {c.name}: {c.definition[:200]}" for c in concepts[:300])
-    try:
-        reply = ctx.ask(
-            system=prompts.system(
-                prompts.CONSOLIDATE,
-                language=ctx.options.language,
-                instructions=ctx.options.instructions,
-            ),
-            prompt=f"Glossary:\n{listing}",
-            output=prompts.GlossaryGroups,
-        )
-    except ModelError as error:
-        if error.status in (401, 403):
-            raise
-        ctx.warn("Glossary consolidation failed; near-duplicate concepts may remain.")
-        return concepts
-    by_key = {match_key(c.name): c for c in concepts}
-    merged_keys: set[str] = set()
+def _merge_same_names(
+    ctx: BuildContext,
+    concepts: list[Concept],
+    names: dict[str, str],
+    measures: set[tuple[str | None, str]],
+) -> list[Concept]:
+    """One concept per meaning. Names defined differently by several documents are settled.
+
+    Names in ``measures`` are settled as metrics and need no second opinion here.
+    """
+    groups = _same_names(concepts)
+    disputed = [
+        ctx.uses_model
+        and reconcile.disagree(group)
+        and not all(c.kind == "metric" and (c.domain, match_key(c.name)) in measures for c in group)
+        for group in groups
+    ]
+    conflicts = [(g[0].name, g) for g, open in zip(groups, disputed, strict=True) if open]
+    settled = iter(reconcile.settle(ctx, names, conflicts))
     result: list[Concept] = []
-    for group in reply.groups:
-        members = []
-        for name in dict.fromkeys([group.canonical, *group.members]):
-            key = match_key(name)
-            if key in by_key and key not in merged_keys:
-                members.append(by_key[key])
-        if len(members) < 2:
+    for group, open in zip(groups, disputed, strict=True):
+        meanings = next(settled) if open else []
+        if not meanings:
+            result.append(_combine(group))
             continue
-        merged_keys.update(match_key(m.name) for m in members)
-        canonical = group.canonical if match_key(group.canonical) in by_key else None
-        result.append(_combine(members, canonical))
-    result += [c for c in concepts if match_key(c.name) not in merged_keys]
+        for meaning in meanings:
+            concept = _combine([group[index] for index in meaning.members], meaning.name)
+            concept.definition = meaning.definition
+            result.append(concept)
     return result
 
 
-def extract(ctx: BuildContext, documents: list[ParsedDocument]) -> Knowledge:
+def _merge_synonyms(ctx: BuildContext, concepts: list[Concept]) -> list[Concept]:
+    """Ask the model which differently named concepts of a domain are the same thing."""
+    by_domain: dict[str | None, list[Concept]] = {}
+    for concept in concepts:
+        by_domain.setdefault(concept.domain, []).append(concept)
+    batches = [
+        members[i : i + _GLOSSARY_BATCH]
+        for members in by_domain.values()
+        if len(members) > 2
+        for i in range(0, len(members), _GLOSSARY_BATCH)
+    ]
+
+    def ask(batch: list[Concept]) -> list[prompts.SynonymGroup]:
+        listing = "\n".join(f"- {c.name}: {c.definition[:200]}" for c in batch)
+        try:
+            return ctx.ask(
+                system=prompts.system(
+                    prompts.CONSOLIDATE,
+                    language=ctx.options.language,
+                    instructions=ctx.options.instructions,
+                ),
+                prompt=f"Glossary:\n{listing}",
+                output=prompts.GlossaryGroups,
+            ).groups
+        except ModelError as error:
+            if error.status in (401, 403):
+                raise
+            ctx.warn("Glossary consolidation failed; near-duplicate concepts may remain.")
+            return []
+
+    merged: set[int] = set()
+    result: list[Concept] = []
+    replies = ctx.map(ask, batches, stage="compiling", step="glossary")
+    for batch, groups in zip(batches, replies, strict=True):
+        by_key = {match_key(c.name): c for c in batch}
+        for group in groups:
+            members = []
+            for name in dict.fromkeys([group.canonical, *group.members]):
+                member = by_key.get(match_key(name))
+                if member is not None and id(member) not in merged:
+                    members.append(member)
+            if len(members) < 2:
+                continue
+            merged.update(map(id, members))
+            canonical = group.canonical if match_key(group.canonical) in by_key else None
+            result.append(_combine(members, canonical))
+    return result + [c for c in concepts if id(c) not in merged]
+
+
+def extract(
+    ctx: BuildContext, documents: list[ParsedDocument], domains: Sequence[Domain] = ()
+) -> Knowledge:
     """Read every document and return consolidated, grounded knowledge."""
     knowledge = Knowledge(documents=documents)
     if not documents:
         return knowledge
+    domain_of = {document: domain.id for domain in domains for document in domain.documents}
     uses_model = ctx.uses_model
     locators = {document.id: Locator(document) for document in documents}
     by_id = {document.id: document for document in documents}
@@ -426,7 +494,7 @@ def extract(ctx: BuildContext, documents: list[ParsedDocument]) -> Knowledge:
                 raise
             return None, 0, error
         found, lost = _grounded(findings, None if scanned else locators[document.id], document)
-        return found, lost, None
+        return found.place(domain_of.get(document.id)), lost, None
 
     if jobs:
         results = ctx.map(read, jobs, stage="compiling", step="documents")
@@ -443,36 +511,64 @@ def extract(ctx: BuildContext, documents: list[ParsedDocument]) -> Knowledge:
             if found is not None:
                 knowledge.merge(found)
 
-    knowledge.concepts = _merge_same_names(knowledge.concepts)
+    names = {document.id: document.name for document in documents}
+    measures = {(metric.domain, match_key(metric.name)) for metric in knowledge.metrics}
+    knowledge.concepts = _merge_same_names(ctx, knowledge.concepts, names, measures)
     if uses_model:
         knowledge.concepts = _merge_synonyms(ctx, knowledge.concepts)
-    knowledge.metrics = _unique_metrics(knowledge.metrics)
+    knowledge.metrics = _unique_metrics(ctx, knowledge.metrics, names)
     knowledge.rules = _unique_rules(knowledge.rules)
     knowledge.documents = [by_id[document.id] for document in documents]
     return knowledge
 
 
-def _unique_metrics(metrics: list[DocumentedMetric]) -> list[DocumentedMetric]:
-    merged: dict[str, DocumentedMetric] = {}
+def _merge_metrics(members: list[DocumentedMetric]) -> DocumentedMetric:
+    return DocumentedMetric(
+        name=members[0].name,
+        definition=max((m.definition for m in members), key=len),
+        formula=max((m.formula for m in members), key=len),
+        unit=next((m.unit for m in members if m.unit), ""),
+        evidence=_merge_evidence(*(m.evidence for m in members)),
+        synonyms=list(dict.fromkeys(s for m in members for s in m.synonyms)),
+        domain=members[0].domain,
+    )
+
+
+def _unique_metrics(
+    ctx: BuildContext, metrics: list[DocumentedMetric], names: dict[str, str]
+) -> list[DocumentedMetric]:
+    """One metric per meaning in each domain, holding the calculation in force."""
+    by_name: dict[tuple[str | None, str], list[DocumentedMetric]] = {}
     for metric in metrics:
-        key = match_key(metric.name)
-        known = merged.get(key)
-        if known is None:
-            merged[key] = metric
+        by_name.setdefault((metric.domain, match_key(metric.name)), []).append(metric)
+    groups = list(by_name.values())
+    disputed = [ctx.uses_model and reconcile.disagree(group) for group in groups]
+    conflicts = [(g[0].name, g) for g, open in zip(groups, disputed, strict=True) if open]
+    settled = iter(reconcile.settle(ctx, names, conflicts))
+    result: list[DocumentedMetric] = []
+    for group, open in zip(groups, disputed, strict=True):
+        meanings = next(settled) if open else []
+        if not meanings:
+            result.append(_merge_metrics(group))
             continue
-        known.evidence = _merge_evidence(known.evidence, metric.evidence)
-        known.definition = max(known.definition, metric.definition, key=len)
-        known.formula = max(known.formula, metric.formula, key=len)
-        known.unit = known.unit or metric.unit
-    return list(merged.values())
+        for meaning in meanings:
+            metric = _merge_metrics([group[index] for index in meaning.members])
+            if match_key(meaning.name) != match_key(metric.name):
+                metric.synonyms.insert(0, metric.name)
+            metric.name = meaning.name
+            metric.definition = meaning.definition
+            metric.formula = meaning.formula or metric.formula
+            result.append(metric)
+    return result
 
 
 def _unique_rules(rules: list[DocumentedRule]) -> list[DocumentedRule]:
-    merged: dict[str, DocumentedRule] = {}
+    merged: dict[tuple[str | None, str], DocumentedRule] = {}
     for rule in rules:
-        key = normalize(rule.statement)
+        key = rule.domain, normalize(rule.statement)
         if key in merged:
             merged[key].evidence = _merge_evidence(merged[key].evidence, rule.evidence)
+            merged[key].always = merged[key].always or rule.always
         else:
             merged[key] = rule
     return list(merged.values())

@@ -1,0 +1,7 @@
+{
+  "name": "Car dealership",
+  "sector": "Automotive retail",
+  "origin": "defog-ai/sql-eval and defog-ai/defog-data, Apache-2.0",
+  "today": "2026-12-31",
+  "excluded": {}
+}

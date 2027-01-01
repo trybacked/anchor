@@ -10,6 +10,7 @@ choose, and serves it to agents. New here? Start with the [quickstart](quickstar
 | [Quickstart](quickstart.md) | Run the stack, connect a database, add a PDF, choose a model, build and ask. |
 | [Concepts](concepts.md) | Terms, relationships, metrics, rules and evidence. How a build works. |
 | [Examples](../examples/README.md) | A synthetic store, its policy and runnable scripts. |
+| [Evidence](../benchmarks/README.md) | When agents answer better with Anchor, when they do not, and how to repeat the test. |
 
 ## Build ontologies
 
@@ -28,7 +29,7 @@ choose, and serves it to agents. New here? Start with the [quickstart](quickstar
 | [REST API](api.md) | Every operation, errors, pagination, streaming. [OpenAPI](openapi.json). |
 | [Python SDK](python.md) · [TypeScript SDK](typescript.md) | Typed clients with the same wire protocol. |
 | [CLI](cli.md) | The `anchor` command. |
-| [MCP](mcp.md) | Six read-only tools for Cursor, Claude Desktop and other agents. |
+| [MCP](mcp.md) | Three read-only tools for Cursor, Claude Desktop and other agents. |
 
 ## Operate
 

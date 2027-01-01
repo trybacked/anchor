@@ -79,8 +79,13 @@ def citation(evidence: Evidence, names: dict[str, str]) -> str:
     return f'"{evidence.quote}" ({source}{where})'
 
 
-def describe(ontology: Ontology, terms: Collection[str] | None = None) -> str:
-    """The ontology as text. ``terms`` narrows it to those terms and their joins."""
+def describe(
+    ontology: Ontology,
+    terms: Collection[str] | None = None,
+    rules: Collection[str] | None = None,
+) -> str:
+    """The ontology as text. ``terms`` narrows it to those terms and their joins, ``rules``
+    to those rules."""
     catalog = ontology.catalog
     selected = [t for t in ontology.terms if terms is None or t.id in terms]
     chosen = {t.id for t in selected}
@@ -135,6 +140,10 @@ def describe(ontology: Ontology, terms: Collection[str] | None = None) -> str:
             head = f"- {m.id}: {m.name}"
             if m.unit:
                 head += f" [{m.unit}]"
+            if m.synonyms:
+                head += f" (also: {', '.join(m.synonyms)})"
+            if m.origin == "model" and m.sql:
+                head += " (suggested, not in any document)"
             if m.description:
                 head += f" — {m.description}"
             if m.formula:
@@ -143,13 +152,15 @@ def describe(ontology: Ontology, terms: Collection[str] | None = None) -> str:
                 head += "\n  SQL: " + " ".join(m.sql.split())
             lines.append(head)
         sections.append("## Metrics\n\n" + "\n".join(lines))
-    rules = [
-        rule
-        for rule in ontology.rules
-        if terms is None or not rule.terms or chosen.intersection(rule.terms)
-    ]
-    if rules:
-        sections.append("## Business rules\n\n" + "\n".join(f"- {r.statement}" for r in rules))
+    kept = [rule for rule in ontology.rules if rules is None or rule.id in rules]
+    if kept:
+        statements = {rule.id: rule.statement for rule in ontology.rules}
+        lines = []
+        # What always applies comes first: it is what a reader must not miss.
+        for rule in sorted(kept, key=lambda rule: not rule.always):
+            newer = statements.get(rule.superseded_by or "")
+            lines.append(f"- {rule.statement}" + (f" (REPLACED by: {newer})" if newer else ""))
+        sections.append("## Business rules\n\n" + "\n".join(lines))
     definitions = []
     for term in selected:
         if not term.evidence and term.tables:

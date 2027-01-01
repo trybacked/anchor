@@ -123,6 +123,8 @@ export interface Attribute extends Fields {
 export interface Metric extends Fields {
   id: string;
   name: string;
+  /** Acronyms and other names it goes by. */
+  synonyms?: string[];
   description?: string;
   term?: string | null;
   /** How the business states the calculation. */
@@ -131,6 +133,8 @@ export interface Metric extends Fields {
   sql?: string | null;
   tables?: string[];
   unit?: string | null;
+  /** The part of the organization where it holds. Null is all of it. */
+  domain?: string | null;
   /** True only when the SQL compiled against the source. */
   verified?: boolean;
   evidence?: Evidence[];
@@ -145,6 +149,7 @@ export interface Term extends Fields {
   synonyms?: string[];
   tables?: string[];
   attributes?: Attribute[];
+  domain?: string | null;
   evidence?: Evidence[];
   origin?: string;
   metrics?: Metric[];
@@ -169,7 +174,41 @@ export interface Rule extends Fields {
   id: string;
   statement: string;
   terms?: string[];
+  domain?: string | null;
+  /** Holds for every figure about its data, even when a question does not mention it. */
+  always?: boolean;
   evidence?: Evidence[];
+  /** Id of the rule that replaces this one, when a newer document says so. */
+  superseded_by?: string | null;
+}
+
+/** What the ontology says about a question. */
+export interface Context extends Fields {
+  /** Ready to show to a model. */
+  text: string;
+  terms: string[];
+  metrics: string[];
+  rules: string[];
+  tables: string[];
+  passages: string[];
+  /** Parts of the organization the question names. Nothing from the others is shown. */
+  domains: string[];
+  /** Terms and metrics the question mentions, as `term:<id>` or `metric:<id>`. */
+  named: string[];
+  /** Words of the question found nowhere: the organization has not defined them. */
+  unknown: string[];
+  /** Whether something relevant was left out to respect the budget. */
+  truncated: boolean;
+  build_id: string;
+}
+
+/** The ontology at a glance. */
+export interface Overview extends Fields {
+  /** Ready to show to a model. */
+  text: string;
+  /** Whether the text holds the whole ontology. If not, it is a map of it. */
+  complete: boolean;
+  build_id: string;
 }
 
 /** The published document: `format` is `anchor.ontology/v1`. */

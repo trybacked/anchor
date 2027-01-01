@@ -75,6 +75,16 @@ ANSWER = {
     "sources": [],
     "metadata": {},
 }
+CONTEXT = {
+    "query": "How many orders?",
+    "text": "Defined here: Orders.",
+    "terms": ["t"],
+    "named": ["term:t"],
+    "unknown": [],
+    "truncated": False,
+    "build_id": "j",
+}
+OVERVIEW = {"text": "The whole ontology.", "complete": True, "build_id": "j"}
 MODELS = {
     "chat": {"provider": "anthropic", "model": "claude-sonnet-5-6", "api_key_set": True},
     "embedding": None,
@@ -112,6 +122,8 @@ ROUTES = {
     ("GET", "/v1/ontology/metrics"): (200, page(METRIC)),
     ("GET", "/v1/ontology/rules"): (200, page(RULE)),
     ("POST", "/v1/search"): (200, page(TERM)),
+    ("GET", "/v1/overview"): (200, OVERVIEW),
+    ("POST", "/v1/context"): (200, CONTEXT),
     ("POST", "/v1/ask"): (200, ANSWER),
     ("GET", "/v1/settings/models"): (200, MODELS),
     ("PUT", "/v1/settings/models"): (200, MODELS),
@@ -225,6 +237,9 @@ def exercise_python():
         assert client.rules().items[0].terms == ["t"]
         assert client.ontology() == ONTOLOGY
         assert client.search("orders").total == 1
+        assert client.overview().complete and client.overview(2000).complete
+        assert client.context("How many orders?").named == ["term:t"]
+        assert client.context("How many orders?", 2000).text == CONTEXT["text"]
         assert client.ask("orders").answer == ANSWER["answer"]
         assert [e.type for e in client.stream("orders")] == ["progress", "result"]
         assert client.export() == EXPORT
@@ -301,12 +316,14 @@ def test_cli_and_mcp(gateway):
     )
     assert json.loads(result.stdout) == {"authenticated": True, "ready": True}
     assert "anchor_test_example" not in result.stdout + result.stderr
-    _, ready = asyncio.run(build_server().call_tool("check_readiness", {}))
-    assert ready["ready"] is True
-    _, metrics = asyncio.run(build_server().call_tool("list_metrics", {}))
-    assert metrics["items"][0]["id"] == "m"
-    assert [call[1] for call in gateway] == ["/v1/readiness"] * 2 + [
-        "/v1/ontology/metrics?skip=0&limit=50"
+    (read,) = asyncio.run(build_server().call_tool("get_overview", {}))
+    assert read.text == OVERVIEW["text"]
+    (found,) = asyncio.run(build_server().call_tool("get_context", {"question": "How many?"}))
+    assert found.text == CONTEXT["text"]
+    assert [call[1] for call in gateway] == [
+        "/v1/readiness",
+        "/v1/overview",
+        "/v1/context",
     ]
 
 

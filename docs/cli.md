@@ -10,7 +10,7 @@ anchor --help
 ```
 
 It reads `ANCHOR_API_KEY` and `ANCHOR_BASE_URL` from the environment and prints JSON, one
-document per result. **Secrets are never accepted as arguments**: the database URL comes from
+document per result. `overview` and `context` print the text itself. **Secrets are never accepted as arguments**: the database URL comes from
 `DATABASE_URL`, provider keys from `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `ANCHOR_LLM_API_KEY`.
 
 ## A complete session
@@ -26,6 +26,7 @@ anchor models available --provider anthropic
 anchor models set --model <model id> --effort high
 anchor build --wait --instructions "B2B SaaS. Amounts are in EUR."
 anchor metrics
+anchor context "What was net revenue last quarter?"
 anchor ask "What was net revenue last quarter?" --show-sql
 anchor export ontology.yaml
 ```
@@ -47,6 +48,8 @@ anchor export ontology.yaml
 | `readiness` · `doctor` | |
 | `terms` · `get ID` · `relationships` · `metrics` · `rules` · `ontology` | The published ontology. |
 | `search QUERY [--limit N]` | |
+| `overview [--budget N]` | The ontology at a glance, as an agent reads it: whole when it fits in `N` characters (default 30000), otherwise a map. Plain text. |
+| `context QUESTION [--budget N]` | What an agent needs to know for a question, in at most `N` characters (default 8000). Plain text, no model. |
 | `ask QUESTION [--show-sql] [--show-rows]` | Prints the answer and the terms used. SQL and rows only on request. |
 | `stream QUESTION` | The same, with progress events. |
 | `export [FILE] [--digest SHA256]` | Save the published YAML. Refuses to overwrite and creates the file private to you. |

@@ -1,0 +1,11 @@
+{
+  "name": "E-wallet",
+  "sector": "Payments",
+  "origin": "defog-ai/sql-eval and defog-ai/defog-data, Apache-2.0",
+  "today": "2026-12-31",
+  "excluded": {
+    "q08": "No rows in the period: any query that returns nothing would pass.",
+    "q14": "The definition gives an average of user averages, the reference one over rows.",
+    "q15": "The reference counts payments received by users as if by merchants."
+  }
+}

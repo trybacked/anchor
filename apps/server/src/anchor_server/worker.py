@@ -25,6 +25,7 @@ from anchor_engine import (
     ProfileOptions,
     build,
 )
+from anchor_engine.retrieval.passages import to_bytes
 
 from . import source_admission
 from .errors import ApiError
@@ -183,6 +184,7 @@ class Worker:
                     job_id,
                     result.document,
                     vectors=result.embeddings.to_bytes() if result.embeddings else None,
+                    passages=to_bytes(result.passages) if result.passages else None,
                     report=report,
                 )
         except CancelledError:

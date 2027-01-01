@@ -194,6 +194,10 @@ def is_sensitive(name: str, values: Sequence[str] = (), type: str = "") -> bool:
     )
 
 
+# Columns with at most this many different values keep all of them as examples.
+_ENUMERATED = 12
+
+
 def profile_column(
     column: Column,
     values: Sequence[str | None],
@@ -216,6 +220,9 @@ def profile_column(
     if distinct is None and complete:
         distinct = len(counts)
     kept: list[str] = []
+    if examples and distinct is not None and distinct <= _ENUMERATED:
+        # A short list of codes is only useful complete.
+        examples = max(examples, distinct)
     if examples and not sensitive:
         for value, _ in counts.most_common():
             if len(value) <= _EXAMPLE_CHARS and "\n" not in value:

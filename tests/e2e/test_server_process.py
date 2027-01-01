@@ -23,6 +23,9 @@ from cryptography.fernet import Fernet
 import anchor_engine
 from anchor import Anchor, APIError
 
+pytestmark = pytest.mark.skipif(
+    sys.platform == "win32", reason="stops the server with SIGTERM, as a container runtime does"
+)
 ROOT = Path(__file__).resolve().parents[2]
 POLICY = ROOT / "examples" / "store" / "policy.pdf"
 

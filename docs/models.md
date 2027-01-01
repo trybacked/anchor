@@ -93,12 +93,20 @@ structured output Anchor requires; builds then fail with `model_invalid_output`.
 | Step | Requests |
 | --- | --- |
 | Read documents | One per passage of about 6,000 characters; one per scanned PDF. |
+| Tell the parts of the organization apart | One for up to 80 documents, then one more for every 80. |
 | Merge glossaries | One when several names may mean the same thing. |
+| Find replaced rules | One for each group of rules that look alike and come from different documents. |
 | Describe tables | One per table. |
-| Describe relationships | One per batch of relationships. |
-| Propose metrics | One, plus one repair for each query that does not compile. |
-| Embeddings (optional) | Batched; one vector per term and metric. |
+| Describe relationships | One per batch of 40. |
+| Propose metrics | One for each group of related tables, plus one repair for each query that does not compile. |
+| Embeddings (optional) | Batched; one vector per term, metric, rule and document passage. |
+| `get_overview`, `get_context` | None. With an embedding model, one short embedding for each context. |
 | Answer a question | Usually two: plan, then answer. More if a query is repaired. |
+
+As a measure: 7 or 8 documents with 11 to 13 tables took 24 to 29 requests, and 338 documents
+with 74 tables 455 requests, 0.57 million input and 0.19 million output tokens. Requests do not
+grow with the organization: half of them had fewer than 4,000 characters in both cases, and the
+longest went from 38,000 to 51,000.
 
 Requests run four at a time by default (`ANCHOR_BUILD_CONCURRENCY`). Each build reports its
 `usage`: requests and input and output tokens. Rate limits and transient provider errors are
@@ -140,8 +148,8 @@ With no model configured nothing is sent anywhere: builds are deterministic and 
 ## Embeddings and search
 
 Without an embedding model, search is keyword-based (BM25 over names, synonyms, descriptions
-and columns). With one, Anchor also embeds every term and metric at build time and combines both
-rankings. Vectors are stored with the build; changing the embedding model requires a rebuild.
+and columns). With one, Anchor also embeds every term, metric, rule and passage at build time and
+combines both rankings. Vectors are stored with the build; changing the embedding model requires a rebuild.
 
 ## Verify before production
 

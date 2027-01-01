@@ -1,0 +1,80 @@
+[
+ {
+  "id": "q01",
+  "text": "What is the total number of wallet transactions sent by each user that is not a merchant? Return the user ID and total transaction count.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q02",
+  "text": "What is the total transaction amount for each coupon offered by merchant with ID 1? Return the coupon ID and total amount transacted with it.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q03",
+  "text": "What is the total session duration in seconds for each user between 2023-06-01 inclusive and 2023-06-08 exclusive? Return the user ID and their total duration as an integer sorted by total duration with the longest duration first",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q04",
+  "text": "What is the marketing opt-in preference for each user? Return the user ID and boolean opt-in value",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q05",
+  "text": "What is the LUB for each user.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q06",
+  "text": "What is the MRR for each merchant? Return the merchant name, category, revenue amount, and revenue rank.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q07",
+  "text": "For users in the US and Canada, how many total notifications were sent in each of the last 3 weeks excluding the current week? How many of those were sent on weekends?",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q09",
+  "text": "Which merchant created the highest number of coupons within the same month that the merchant was created (coupon or merchant can be created earlier than the other)? Return the number of coupons along with the merchant's id and name.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q10",
+  "text": "What is the PMDAU (Per Month Daily Active Users) for wallet transactions in the last 2 months excluding the current month?",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q11",
+  "text": "Which users from the US have unread promotional notifications? Return the username and the total number of unread promotional notifications.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q12",
+  "text": "How many active retail merchants have issued coupons? Return the merchant name and the total number of coupons issued.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q13",
+  "text": "What is the TUC in the past month, inclusive of 1 month ago? Return the total count.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q16",
+  "text": "What was the STR for wallet transactions in the previous month?",
+  "category": "definition",
+  "answer_with": "sql"
+ }
+]

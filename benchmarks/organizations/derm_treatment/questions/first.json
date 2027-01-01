@@ -1,0 +1,92 @@
+[
+ {
+  "id": "q01",
+  "text": "Which states do doctors who have prescribed biologic drugs reside in? Return the distinct states.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q02",
+  "text": "What is the average weight in kg of patients treated with the drug named 'Drugalin'? Return the average weight.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q03",
+  "text": "I want the adverse events that have been reported for treatments involving topical drugs. Give me the description, treatment id, drug id and name.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q04",
+  "text": "How many patients have been diagnosed with 'Psoriasis vulgaris' and treated with a biologic drug? Return the distinct count of patients.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q05",
+  "text": "What is the NPI for each year? Return the year, number of new patients, and NPI",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q06",
+  "text": "Return each doctor's doc_id, specialty, number of distinct drugs prescribed, and SDR",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q07",
+  "text": "How many treatments did the patient Alice have in the last 6 months, not including the current month?",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q08",
+  "text": "What are the PMPD and PMTC for each of the last 12 months, not including the current month",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q09",
+  "text": "How many distinct patients had treatments in each of the last 3 months, not including the current month? Out of these, how many had treatments with biologic drugs? Return the month, patient count, and biologic treatment count.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q11",
+  "text": "How many patients have a Gmail or Yahoo email address?",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q12",
+  "text": "Return the first name, last name and specialty of doctors whose first name starts with 'J' or last name contains 'son', case-insensitive.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q13",
+  "text": "What is the PIC for female patients?",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q14",
+  "text": "What is the CAW for male patients",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q15",
+  "text": "Calculate the average DDD for each drug. Return the drug name and average DDD value.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q16",
+  "text": "What is the overall D7D100PIR across all treatments? Return the percentage value.",
+  "category": "definition",
+  "answer_with": "sql"
+ }
+]

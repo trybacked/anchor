@@ -5,6 +5,12 @@ Licensed under the Apache License, Version 2.0.
 This distribution contains no third-party source code. Its dependencies are
 installed from their own packages and retain their own licenses.
 
+Four of the test organizations in benchmarks/organizations (broker,
+car_dealership, derm_treatment, ewallet) are made from the data, definitions
+and questions of Defog's public benchmark, https://github.com/defog-ai/sql-eval
+and https://github.com/defog-ai/defog-data, licensed under Apache-2.0. The
+script benchmarks/tools/import_defog.py shows what was changed.
+
 Release candidates up to 1.0.0-rc.1 ran NVIDIA Auto Ontology
 (https://github.com/NVIDIA/auto-ontology, Apache-2.0) as their engine. This
 release replaces it with Anchor's own engine and neither includes nor

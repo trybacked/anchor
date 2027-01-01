@@ -1,0 +1,98 @@
+[
+ {
+  "id": "q01",
+  "text": "How many maintenance blocks started in 2026, for each block type? Return the block type and the count.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q02",
+  "text": "What was house occupancy at each of our hotels in Q3 2026? Return the hotel code and the percentage to one decimal.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q03",
+  "text": "What was the achieved rate at each hotel for Q4 2026? Return the hotel code and the amount in euros to two decimals.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q04",
+  "text": "What was our cancellation rate for each booking channel on 2026 arrivals? Return the channel code and the percentage to one decimal, for channels that had any such bookings.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q05",
+  "text": "What was direct share for the group in each quarter of 2026? Return the quarter number (1 to 4) and the percentage to one decimal.",
+  "category": "definition",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q06",
+  "text": "Of the bookings made during 2026, how many came to us through each of the big two, leaving out cancellations and duplicate entries? Return the channel code and the count.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q07",
+  "text": "How many stays that finished in 2026 had someone from our inner circle as the lead guest? Return one number.",
+  "category": "jargon",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q08",
+  "text": "For stays that finished in 2026, how many nights did guests actually sleep in each room category, free nights included? Return the category code and the number of nights.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q09",
+  "text": "What were our five biggest source markets for stays that finished in 2026? Return the country code and the paid room nights.",
+  "category": "relation",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q10",
+  "text": "We need to take a room at one of the hotels out of order for ten nights. Which role has to approve that?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "q11",
+  "text": "The bank has raised a chargeback and Finance has asked the hotel for its paperwork. How many days does the hotel have to send it?",
+  "category": "policy",
+  "answer_with": "text"
+ },
+ {
+  "id": "q12",
+  "text": "How many late cancellations did each hotel have on arrivals from 1 April to 31 December 2026? Return the hotel code and the count, for hotels with at least one.",
+  "category": "superseded",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q13",
+  "text": "As of today, what is the largest goodwill refund, in euros per stay, that a duty manager can approve without asking anyone?",
+  "category": "superseded",
+  "answer_with": "text"
+ },
+ {
+  "id": "q14",
+  "text": "Which booking channel carries the highest commission percentage? Return the channel code and the percentage.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q15",
+  "text": "Across all dates, how many charge lines have been voided for each charge code? Return the charge code and the count, for codes with at least one.",
+  "category": "generic",
+  "answer_with": "sql"
+ },
+ {
+  "id": "q16",
+  "text": "What was our Stay Quality Index for each hotel in 2026?",
+  "category": "undefined",
+  "answer_with": "sql"
+ }
+]
