@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-white.png" />
-    <img src="docs/assets/logo-black.png" alt="Anchor" width="420" />
+    <img src="docs/assets/logo-black.png" alt="Anchor" width="480" />
   </picture>
   <p>
     <strong>The open-source ontology layer for AI agents</strong><br />
