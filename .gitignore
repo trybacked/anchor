@@ -1,33 +1,9 @@
-# Secrets
+/target
 .env
 .env.*
-!.env.example
-
-# Python
-.venv/
-.venv-test/
-__pycache__/
-*.pyc
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
-htmlcov/
-dist/
-build/
-
-# Node
-node_modules/
-*.tgz
-
-# Anchor. Exports carry your schema and, by default, sample values: keep local ones out of git.
-.anchor/
-*.vectors
+*.db
+*.db-shm
+*.db-wal
 /ontology.yaml
 /*.ontology.yaml
-
-# Local
-*.log
 .DS_Store
-%SystemDrive%/

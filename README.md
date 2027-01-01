@@ -1,201 +1,155 @@
-<p align="center">
+<div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-white.png" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/logo-black.png" />
     <img src="docs/assets/logo-black.png" alt="Anchor" width="420" />
   </picture>
-</p>
+  <p>
+    <strong>The open-source ontology layer for AI agents</strong><br />
+    Anchor reads a database and the documents that explain it, and gives every agent the same definitions
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Rust-2024-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
+    <img src="https://img.shields.io/badge/AI-OpenAI_%7C_Claude-000000?style=for-the-badge" alt="OpenAI or Claude" />
+    <img src="https://img.shields.io/badge/Agents-MCP-1B4D3E?style=for-the-badge&logo=modelcontextprotocol&logoColor=white" alt="MCP" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge" alt="License: Apache 2.0" /></a>
+  </p>
+</div>
 
-<p align="center">
-  <strong>The open-source ontology layer for AI agents.</strong><br />
-  Give your agents a shared understanding of your business.
-</p>
+Does *net revenue* leave out pending orders and subtract refunds? The schema does not say, but the finance policy does. Anchor reads both. It ties each business word to its tables, keeps the sentence and the page that prove it, writes the SQL of each measure and tries it on your database.
 
-<p align="center">
-  Anchor reads your database and the documents that explain it, and builds a searchable ontology of<br />
-  business terms, relationships, metrics and rules. Bring your own OpenAI or Claude key, pick the model,<br />
-  and every agent gets the same definitions, each traced to the column or the page it came from.
-</p>
+The result is one YAML file you can read, review in a pull request and give to your agents.
 
-<p align="center">
-  <a href="docs/typescript.md"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript SDK" /></a>
-  <a href="docs/python.md"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python SDK" /></a>
-  <a href="docs/mcp.md"><img src="https://img.shields.io/badge/MCP-stdio-000000?style=for-the-badge&amp;logo=modelcontextprotocol&amp;logoColor=white" alt="MCP over stdio" /></a>
-  <a href="docs/api.md"><img src="https://img.shields.io/badge/REST_API-v1-1B4D3E?style=for-the-badge&amp;logo=openapiinitiative&amp;logoColor=white" alt="REST API v1" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge" alt="License: Apache 2.0" /></a>
-</p>
+## Start
 
-<p align="center">
-  <a href="docs/quickstart.md"><strong>Quickstart</strong></a> · <a href="docs/README.md">Documentation</a> · <a href="examples/README.md">Examples</a> · <a href="docs/models.md">Models</a> · <a href="docs/cloud.md">Anchor Cloud (Coming Soon)</a>
-</p>
+You need [Rust](https://rustup.rs) 1.90 or later. On Windows, also Visual Studio Build Tools with "Desktop development with C++".
 
-## What it does
+```bash
+git clone https://github.com/trybacked/anchor.git
+cd anchor
+cargo install --path crates/anchor-cli
 
-```mermaid
-flowchart LR
-    db[(Database)] --> engine
-    docs[PDF · Word · Excel<br/>PowerPoint · Markdown] --> engine
-    key[Your OpenAI or Claude key<br/>and the model you choose] -.-> engine
-    engine[Anchor engine] --> ontology[Ontology<br/>terms · relationships<br/>metrics · rules]
-    ontology --> agents[Agents and apps<br/>SDK · REST · MCP · CLI]
+anchor example                               # a made-up store: a database and its policy
+anchor build --database store/store.db --documents store/policy.md
+anchor inspect ontology.yaml
 ```
 
-Does *net revenue* exclude pending orders and subtract refunds? The schema does not say, but the
-finance policy does. Anchor reads both. It links each business definition to the tables and
-columns behind it, keeps the sentence and page that prove it, writes SQL for the metrics and
-checks that SQL against your database before publishing. Every agent then consults one answer.
+This needs no key: without a model Anchor uses the structure, the data and the glossaries it finds. With a model it reads the documents in full and writes the SQL:
 
-| | |
-| --- | --- |
-| **Any model** | Connect an OpenAI or Anthropic key, or any OpenAI-compatible endpoint, and choose the model per workspace. [How models are used](docs/models.md). |
-| **Databases and documents** | PostgreSQL sources, plus PDF, Word, PowerPoint, Excel, HTML, Markdown and text. Build from either or both. [Documents](docs/documents.md). |
-| **Grounded** | Every definition taken from a document carries a verbatim quote. Quotes that are not in the document are dropped, not published. |
-| **Verified metrics** | Proposed SQL must pass a read-only gate and compile against the source. SQL that fails is never published; a documented metric then keeps its formula only. |
-| **Works without a model** | No key? The deterministic mode still catalogs the schema, confirms joins on data and lifts glossaries out of documents. |
-| **Yours** | Self-hosted, Apache-2.0. Keys are encrypted at rest and never returned. Data values can be kept out of prompts entirely. |
-
-## Quickstart
-
-Start one workspace with a synthetic store to try it on. You need Docker and
-[uv](https://docs.astral.sh/uv/).
-
-```sh
-docker compose up -d --wait
-
-export ANCHOR_BASE_URL=http://127.0.0.1:8000
-export ANCHOR_API_KEY="$(docker compose exec -T api cat /run/anchor/api_key)"
-export DATABASE_URL="$(docker compose exec -T api cat /run/anchor/demo_url)"
+```bash
+export ANTHROPIC_API_KEY=...                 # or OPENAI_API_KEY
+anchor models                                # the models your key can use
+export ANCHOR_LLM_MODEL=<one of them>
+anchor build --database store/store.db --documents store/policy.md --force
+anchor ask ontology.yaml "What is net revenue?" --database store/store.db
 ```
 
-Install the `anchor` command, register the database named by `DATABASE_URL` and add the document
-that explains it:
+The answer for the store is 140.
 
-```sh
-uv tool install ./packages/python
-anchor connect
-anchor upload examples/store/policy.pdf
-```
+For PostgreSQL leave out `--database` and set `DATABASE_URL`, with a role that can only read.
 
-List the models your key can use, choose one and build. For OpenAI export `OPENAI_API_KEY` and
-pass `--provider openai`. The key is checked with the provider, stored encrypted on your server
-and never printed.
-
-```sh
-export ANTHROPIC_API_KEY=...
-anchor models available --provider anthropic
-anchor models set --model <model id>
-anchor build --wait --timeout 1800
-anchor ask "What is net revenue for completed orders after refunds?"
-```
-
-No key yet? `anchor build --mode deterministic --wait` builds from the schema and the document's
-glossary alone. The [quickstart](docs/quickstart.md) walks through each step, and
-[`examples/local_engine.py`](examples/local_engine.py) runs the engine with no server at all.
-
-## Use it from code
-
-```python
-import os
-from anchor import Anchor
-
-with Anchor() as anchor:
-    sources = anchor.sources().items
-    source = sources[0] if sources else anchor.connect(os.environ["DATABASE_URL"])
-    build = anchor.build(source.id).wait()
-    if build.status != "ready":
-        raise RuntimeError(build.error or build.status)
-    print(anchor.ask("Which customers generate the most revenue?").answer)
-```
-
-```ts
-import Anchor from "@trybacked/anchor";
-
-const anchor = new Anchor();
-const source = await anchor.connect({ url: process.env.DATABASE_URL! });
-await anchor.upload("finance/revenue-policy.pdf");
-
-const build = await anchor.build({ sourceId: source.id }).wait();
-if (build.status !== "ready") throw new Error(build.error ?? build.status);
-
-const { answer } = await anchor.ask("Which customers generate the most revenue?");
-console.log(answer);
-```
-
-Both SDKs speak the same [REST API](docs/api.md). Agents in Cursor or Claude Desktop reach the
-ontology through six read-only [MCP tools](docs/mcp.md).
-
-## What gets built
+## What it gives
 
 ```yaml
 metrics:
 - id: net_revenue
   name: Net revenue
-  term: payment
   formula: amount paid on completed orders minus amount refunded
-  sql: SELECT SUM(p.amount - COALESCE(r.amount, 0)) AS value FROM public.orders AS o JOIN ...
-  verified: true          # compiled against the source before publishing
+  sql: SELECT sum(p.amount) - ...
+  verified: true          # the database accepted it
   evidence:
   - source: doc.policy
     quote: Net revenue is defined as the amount paid on completed orders minus the amount refunded.
-    page: 1
+    section: Glossary
 ```
 
-The ontology is one YAML document in an open format, [`anchor.ontology/v1`](docs/ontology-format.md).
-Each publication is immutable and identified by its SHA-256, so you can export it, review it in a
-pull request and [diff two versions](docs/typescript.md#compare-two-exports) in CI.
+| | |
+| --- | --- |
+| **Terms** | What each word means, its synonyms and the tables that hold it |
+| **Relationships** | How tables join. Keys nobody declared are found, and confirmed on the data |
+| **Measures** | The formula of the business and the SQL. SQL that the database refuses is never kept |
+| **Rules** | What always applies, what applies to one subject, and which rule replaced an older one |
+| **Evidence** | The words of the document. A definition whose quote is not in the document is dropped |
 
-## Repository
+It reads SQLite and PostgreSQL, and PDF, Word, PowerPoint, Excel, CSV, HTML, Markdown and text. From a database, documents or both. Every field is described in the [ontology format](docs/ontology-format.md).
+
+## For agents
+
+`anchor mcp` serves an ontology through the [Model Context Protocol](https://modelcontextprotocol.io). In Claude Desktop, Cursor and similar:
+
+```json
+{
+  "mcpServers": {
+    "anchor": {
+      "command": "anchor",
+      "args": ["mcp", "/path/to/ontology.yaml", "--documents", "/path/to/documents"]
+    }
+  }
+}
+```
+
+An agent gets `get_overview`, the whole ontology or a map of it when it is large, and `get_context`, what matters for one question. With a model and a database there is also `ask_question`, which writes and runs the query. Nothing it offers changes anything. [More on agents](docs/mcp.md).
+
+## The command
+
+| To | Run |
+| -- | --- |
+| Build | `anchor build --database store.db --documents policies/` |
+| Use no model, even with a key at hand | `anchor build --structure-only` |
+| Keep data values out of prompts and of the file | `anchor build --no-samples` |
+| Say something the files do not | `anchor build --instructions "Amounts are in euros"` |
+| Find a word, or all that matters for a question | `anchor search`, `anchor context` |
+| Answer from the data | `anchor ask` |
+| See what changed between two builds | `anchor diff old.yaml new.yaml` |
+| See a document as Anchor reads it | `anchor parse policy.pdf` |
+
+`anchor --help` lists the rest. With `--json` the result goes to stdout as one JSON value. Exit codes: 0 ok, 1 failure, 2 usage, 3 setup, 4 not found.
+
+| Variable | |
+| -- | --- |
+| `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `ANCHOR_LLM_API_KEY` | The key. The last one wins |
+| `ANCHOR_LLM_MODEL` | The model. Without it, or `--model`, no model is used |
+| `ANCHOR_LLM_PROVIDER` | `openai`, `anthropic` or `openai-compatible`, when the model does not make it clear |
+| `ANCHOR_LLM_BASE_URL` | A gateway or a server of yours that speaks the OpenAI API |
+| `DATABASE_URL` | PostgreSQL. Never accepted as an argument, where others could read it |
+
+## When it helps
+
+Anchor does not make an agent more accurate than a complete, well-kept prompt. It gives the same definitions without anybody writing and updating that prompt for each agent. It is worth it with many documents, with several agents or teams, and where departments use one word for different things.
+
+For one small company with a few pages of documentation, put them in the prompt.
+
+## Where the data goes
+
+| Data | Leaves the computer |
+| ---- | ------------------- |
+| Database and files | No. The database is only read, and only through read-only connections |
+| Names of tables and columns, parts of documents, up to five values for each column | Yes, to the provider you chose, only when a model is named. `--no-samples` leaves the values out |
+| Values of columns that look personal | No, when building: they are recognized and left out |
+| The rows that answer a question | Yes, to the provider, when you use `ask` |
+| The ontology file | It is yours. It holds definitions, structure and, unless you say otherwise, a few values |
+
+There is no telemetry. SQL written by a model is parsed first: one `SELECT`, over known tables, without functions that write, wait or open files.
+
+## Limits
+
+- Scanned PDFs have no text to read: run OCR first.
+- Search works on words, not on vectors. Ask in the language of the ontology.
+- A model can be wrong. Review the file before others rely on it: that is why it is a file.
+
+## Code
 
 ```
-packages/engine       anchor-engine   The engine: ontology model, model providers, documents,
-                                      sources, build pipeline, retrieval and answers. A library and CLI.
-apps/server           anchor-server   REST API and build worker on PostgreSQL. Multi-tenant capable.
-packages/python       trybacked-anchor  Python SDK and the `anchor` CLI.
-packages/typescript   @trybacked/anchor Node.js SDK, offline snapshots and `anchor-diff`.
-packages/mcp          anchor-mcp      Read-only MCP server for agents.
-deploy/               Compose bootstrap. The stack itself is compose.yaml and Dockerfile.
-examples/             A synthetic store, its revenue policy and runnable scripts.
-docs/                 Guides, reference and the OpenAPI contract.
-tests/                One tree: engine, server, sdk and end-to-end.
+crates/
+  anchor-engine   databases, documents, build, search and answers. A library
+  anchor-cli      the `anchor` command and its MCP server
+docs/             architecture, ontology format, agents
+examples/         the made-up store, for SQLite and PostgreSQL
 ```
 
-[Architecture](docs/architecture.md) explains how the pieces fit and why.
+[Architecture](docs/architecture.md) says how the parts fit and what must always be true. [Contributing](CONTRIBUTING.md) says how to change them.
 
-## Status
+Anchor was first written in Python, with a server and SDKs. Its last state is [here](https://github.com/trybacked/anchor/tree/0259a64), and [Migration](MIGRATION.md) says what changed.
 
-`1.0.0-rc.2`. The engine, server, SDKs and CLI are covered by an automated suite that runs against
-scripted models, mocked provider APIs and a real PostgreSQL. Requests to the live OpenAI and
-Anthropic APIs are implemented from their current documentation but are **not** exercised by that
-suite: run the [acceptance checks](docs/acceptance.md) with your own key before relying on a
-model in production. Packages are installed from this repository; they are not published to
-PyPI or npm yet.
+## License
 
-## Deployment options
-
-| | [Self-hosted](docs/self-hosting.md) | [Anchor Cloud](docs/cloud.md) (Coming Soon) |
-| --- | --- | --- |
-| Infrastructure | Your own: Docker Compose, Railway or any container host | Managed |
-| Models | Your key, your choice of model | Managed |
-| SDKs, REST, MCP | Yes | Yes |
-| Updates | Manual | Managed |
-
-## Documentation
-
-[Index](docs/README.md) · [Concepts](docs/concepts.md) · [Models](docs/models.md) ·
-[Documents](docs/documents.md) · [Sources](docs/sources.md) · [API](docs/api.md) ·
-[Configuration](docs/configuration.md) · [Security](docs/security.md) ·
-[Upgrading from rc.1](MIGRATION.md)
-
-## Contributing
-
-Start with the [development guide](CONTRIBUTING.md). Include a test for behavior changes and
-update the SDK examples they touch. Report vulnerabilities [privately](SECURITY.md).
-
-## License and acknowledgements
-
-© 2026 [Backed](https://backed.app). Licensed under [Apache-2.0](LICENSE).
-
-Earlier release candidates embedded [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology).
-This release replaces it with Anchor's own engine and contains no NVIDIA code. The idea of
-compiling a database into an ontology owes a debt to that project; no affiliation or endorsement
-is implied. See [NOTICE](NOTICE).
+© 2026 [Backed](https://backed.app). Licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE).

@@ -1,5 +1,6 @@
 \set ON_ERROR_STOP on
--- Fresh, isolated demo cluster only. The Docker bootstrap supplies reader_password.
+-- The made-up store for PostgreSQL, with a role that can only read. For a server kept for tests:
+--   psql -v reader_password=choose-one -f examples/store/init.sql
 SELECT 'CREATE DATABASE anchor_demo'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'anchor_demo') \gexec
 \connect anchor_demo

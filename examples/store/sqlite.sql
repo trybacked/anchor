@@ -1,5 +1,4 @@
--- The synthetic store for SQLite, used by examples/local_engine.py.
--- Same six tables and rows as init.sql, which sets up the PostgreSQL demo.
+-- The made-up store that `anchor example` writes. init.sql has the same tables and rows for PostgreSQL.
 CREATE TABLE customers (
     customer_id integer PRIMARY KEY,
     name text NOT NULL,

@@ -6,25 +6,23 @@ Please report suspected vulnerabilities **privately**. Use GitHub's
 [private vulnerability reporting](https://github.com/trybacked/anchor/security/advisories/new)
 for this repository. Do not open a public issue.
 
-Include the revision or version, sanitized steps to reproduce, the impact you expect and, for a
-running server, the `X-Request-ID` and `X-Anchor-Version` of an affected response. Never include
-customer records, credentials, provider keys or database contents.
+Include the version (`anchor --version`) or the revision, sanitized steps to reproduce and the
+impact you expect. Never include customer records, credentials, provider keys or database contents.
 
 We aim to acknowledge a report within a few working days and to keep you informed until it is
 resolved.
 
 ## Supported versions
 
-Anchor is in release-candidate phase. Fixes land on `main` and in the newest release candidate.
+Fixes land on `main`. The Python version (up to `0259a64`) is no longer maintained.
 
 ## Scope
 
-In scope: this repository's engine, server, SDKs, CLI, MCP server and deployment files.
-Particularly relevant: bypasses of the read-only SQL gate or of source admission, disclosure of
-stored credentials or of another tenant's data, secrets in logs or error messages, and
-server-side request forgery through model endpoints or sources.
+In scope: the engine and the `anchor` command, including its MCP server. Particularly relevant:
+bypasses of the read-only SQL gate, secrets in output or error messages, data values sent to a
+provider with `--no-samples`, and files that make the document readers crash or use up memory.
 
-Out of scope: vulnerabilities in a model provider, in PostgreSQL or in Docker, and deployments
-that expose the API to untrusted networks against the [guidance](docs/security.md).
+Out of scope: vulnerabilities in a model provider or in PostgreSQL, and an MCP client that is
+given access to data its user should not see.
 
 How Anchor protects data is described in [docs/security.md](docs/security.md).

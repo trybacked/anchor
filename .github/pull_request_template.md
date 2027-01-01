@@ -9,7 +9,6 @@
 ## Checklist
 
 - [ ] A test covers the behavior change
-- [ ] `uv run ruff check . && uv run mypy && uv run pytest -q` pass
-- [ ] `docs/openapi.json` regenerated if routes or wire models changed (`make openapi`), and both SDKs updated
-- [ ] Docs, `CHANGELOG.md` and `MIGRATION.md` updated where users are affected
+- [ ] `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace` pass
+- [ ] Docs and `CHANGELOG.md` updated where users are affected
 - [ ] No credentials, customer data or provider output in code, tests, logs or error messages

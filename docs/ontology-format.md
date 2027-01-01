@@ -1,21 +1,21 @@
 # Ontology format
 
-A published ontology is one YAML document. `format` is `anchor.ontology/v1`. The same content is
-returned as JSON by `GET /v1/ontology`.
+An ontology is one YAML document. `format` is `anchor.ontology/v1`.
 
 The document is canonical: fields at their default are omitted, lists are in a stable order, and
-the SHA-256 of the bytes is the publication's `digest`. Read it with any YAML parser, with
-`anchor_engine.from_yaml`, or with `@trybacked/anchor` for [diffing](typescript.md#compare-two-exports).
+the SHA-256 of the bytes is its `digest`. Read it with any YAML parser or with
+`Ontology::from_yaml`, and compare two of them with `anchor diff`.
 
 ```yaml
 format: anchor.ontology/v1
 name: store
-generated_at: '2026-12-31T11:13:17Z'
+generated_at: "2027-01-01T05:03:34Z"
 generator:
-  engine: 1.0.0rc2
+  engine: 2.0.0
   mode: llm                       # or deterministic
   chat: {provider: anthropic, model: <model id>}
 sources: [...]
+domains: [...]                    # only when parts of the organization speak differently
 catalog:
   tables: [...]
   foreign_keys: [...]
@@ -38,6 +38,20 @@ What the ontology was built from. Evidence and tables refer to these ids.
 | `name` | string | Database name or file name. |
 | `dialect` | string | Databases: `postgres` or `sqlite`. |
 | `media_type`, `sha256`, `pages` | | Documents. |
+
+## `domains`
+
+Parts of the organization that keep a vocabulary of their own: the companies of a group,
+autonomous divisions, countries. Absent when there is one vocabulary for all.
+
+| Field | | |
+| --- | --- | --- |
+| `id`, `name` | string | |
+| `aliases` | string[] | Shorter names people use for it. |
+| `schemas` | string[] | Database schemas that hold its data. |
+| `documents` | string[] | Source ids of the documents that speak only for it. |
+
+A term, metric or rule with a `domain` holds only there. Without one it holds everywhere.
 
 ## `catalog`
 
@@ -78,6 +92,7 @@ never has examples. With sampling disabled there are no examples at all.
 | `kind` | `entity` \| `event` \| `bridge` \| `lookup` \| `concept` | A `concept` has no table. |
 | `description` | string | |
 | `synonyms` | string[] | |
+| `domain` | string | The part of the organization where it holds. |
 | `tables` | string[] | Table ids the term represents. |
 | `attributes[]` | | See below. |
 | `evidence[]` | | See [evidence](#evidence). |
@@ -104,20 +119,29 @@ and `role`, one of `identifier`, `foreign_key`, `dimension`, `measure`, `timesta
 | Field | | |
 | --- | --- | --- |
 | `id`, `name`, `description` | string | |
+| `synonyms` | string[] | Acronyms and other names it goes by. |
+| `domain` | string | The part of the organization where it holds. |
 | `term` | string | The term the metric belongs to, if any. |
 | `formula` | string | How the business states the calculation. |
 | `sql` | string | One read-only `SELECT` returning the metric as a single value. |
 | `tables` | string[] | Tables the SQL reads. |
 | `unit` | string | |
-| `verified` | boolean | `true` only when the SQL compiled against the source. |
+| `verified` | boolean | `true` only when the database accepted the SQL. |
 | `evidence[]`, `origin` | | |
 
-A metric has SQL, a formula, or both. Published SQL is always `verified`. A metric with only a
+A metric has SQL, a formula, or both. SQL is kept only when `verified`. A metric with only a
 formula is defined by a document but could not be computed from this schema.
 
 ## `rules[]`
 
-`id`, `statement`, `terms` (the term ids the rule mentions) and `evidence[]`.
+| Field | | |
+| --- | --- | --- |
+| `id`, `statement` | string | |
+| `terms` | string[] | The term ids the rule mentions. |
+| `domain` | string | The part of the organization where it holds. |
+| `always` | boolean | Holds for every figure about its data, also when a question does not mention it. Default `false`. |
+| `superseded_by` | string | The id of the rule that replaced this one, when a newer document says so. |
+| `evidence[]` | | |
 
 ## Evidence
 
@@ -127,15 +151,16 @@ formula is defined by a document but could not be computed from this schema.
 | `quote` | string | Verbatim text from the document. |
 | `page` | integer | PDF page or slide number. |
 | `section` | string | The heading the quote sits under. |
-| `verified` | boolean | `false` only for scanned documents, whose text cannot be searched. Default `true`. |
+| `verified` | boolean | `false` when the quote could not be searched in the text. Default `true`. |
 
 ## Integrity
 
-Before publishing, the engine checks that ids are unique and that every reference resolves:
+Before it gives an ontology, the engine checks that ids are unique and that every reference resolves:
 tables to sources, keys and attributes to columns, terms to tables, relationships to terms and
-keys, metrics to terms and tables, rules to terms, evidence to sources. A document that fails
-is not published. `inspect` runs the same checks on a file and prints a summary:
+keys, metrics to terms and tables, rules to terms and to the rules that replaced them, entries to
+domains, domains to schemas and documents, evidence to sources. An ontology that fails
+is not written. `inspect` runs the same checks on a file and prints a summary:
 
 ```sh
-anchor-engine inspect ontology.yaml
+anchor inspect ontology.yaml
 ```

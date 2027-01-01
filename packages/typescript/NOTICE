@@ -1,6 +1,0 @@
-Anchor by Backed
-Copyright 2026 Backed
-
-The snapshot store, its tests and the SSE parser are adapted from the
-Apache-2.0 Anchor preview (trybacked/anchor, rewrite/native). The document
-model and the examples were rewritten for the anchor.ontology/v1 format.

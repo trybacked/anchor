@@ -6,6 +6,5 @@ This distribution contains no third-party source code. Its dependencies are
 installed from their own packages and retain their own licenses.
 
 Release candidates up to 1.0.0-rc.1 ran NVIDIA Auto Ontology
-(https://github.com/NVIDIA/auto-ontology, Apache-2.0) as their engine. This
-release replaces it with Anchor's own engine and neither includes nor
-downloads NVIDIA code. No affiliation with or endorsement by NVIDIA is implied.
+(https://github.com/NVIDIA/auto-ontology, Apache-2.0) as their engine. Since
+then Anchor has its own engine and neither includes nor downloads NVIDIA code. No affiliation with or endorsement by NVIDIA is implied.
